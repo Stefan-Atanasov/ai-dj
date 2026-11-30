@@ -97,4 +97,8 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
    - ~20 phantom history entries from before the 11-30 fix.
 7. **Booth, not done yet:** the player could write `replanning` + `mood` into state/forecast, so the booth knows exactly when a mood switch has landed (now it uses a 15-25 s timer).
 8. **Unfinished helpers:** `scripts\restart_player.py` and `dj health` (stutter counters, priorities, background CPU, recent restarts) were planned but not written. `tests\run_all.py` doesn't exist yet.
-9. **GitHub repo:** the host suggested one; C:\AI-DJ is not under git yet and `gh` is not installed. Keep secrets and bulk data out: `.env`, `data\ytm_cookies.txt`, `data\booth_key.txt`, the virtualenvs, `data\stems`, renders, music. Make it private.
+9. **GitHub:** **public** repo https://github.com/Stefan-Atanasov/ai-dj (MIT).
+   - Commits are under the host's name only: `Stefan Atanasov <243114191+Stefan-Atanasov@users.noreply.github.com>` (repo-local git config) and **no Claude co-author lines** (host's rule).
+   - `.gitignore` keeps out the secrets, music, stems, renders, live state, guest data and **`data/analysis/` (lyrics are copyrighted)**. Before every push, check that no codes, emails or lyrics are staged.
+   - `gh` is not installed; pushing works through Git Credential Manager.
+   - GitHub's web-made "Initial commit" carries the host's Gmail. Rewriting it needs a force-push: only if the host says so.
