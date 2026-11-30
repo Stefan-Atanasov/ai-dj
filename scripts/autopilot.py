@@ -28,7 +28,7 @@ def _not_k(t): return t.get("v") != "k" and not t.get("foreign")
 def _old(t): return t.get("y") in ("2000s", "1990s", "1980s")      # by era only: 2010s/2020s hits always welcome
 def _club(t): return t.get("m") in ("C", "W") and not t.get("foreign") and not _old(t)   # retro = its own block (user: Scandal -> Kato na 17 "don't match vibe")
 def _kyuchek(t): return (t.get("m") == "K" or t.get("v") == "k") and not t.get("foreign")
-def _retro(t): return not t.get("foreign") and (t.get("tier") == "R" or t.get("m") == "R" or t.get("y") == "2000s")
+def _retro(t): return not t.get("foreign") and (t.get("tier") == "R" or t.get("m") == "R" or _old(t))
 
 
 _LANG: dict = {"mt": None, "d": {}}
@@ -357,7 +357,7 @@ class Planner:
         want_anchor = self.s.get("since_anchor", 0) >= anchor_every - 1
         anchors = [t for t in pool if t.get("p", 0) >= ANCHOR_POP and not (name == "Welcome" and t.get("tier") == "S")]
         if name == "Retro singalong":  # the 1990s-2000s canon first, 2010s anthems only as backup
-            old = [t for t in pool if t.get("tier") == "R" or t.get("y") == "2000s"]
+            old = [t for t in pool if t.get("tier") == "R" or _old(t)]
             anchors = [t for t in anchors if t.get("tier") == "R"] or anchors
             pool = old or pool
         if want_anchor and cur and anchors:   # an anthem only if it doesn't yank the energy (audit: 0.99 -> 0.06)

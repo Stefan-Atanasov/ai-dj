@@ -52,3 +52,5 @@ data/*.md
 # local switches (machine state, not code)
 data/tx2_on
 data/web_tags_v2.json
+data/tag_overrides_on
+data/blendmap_on

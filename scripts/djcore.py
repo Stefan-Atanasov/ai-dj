@@ -199,7 +199,7 @@ def load_library() -> list[dict]:
             t["b_lib"], t["b"] = t.get("b"), f["b"]
             if f.get("g") is not None:
                 t["g"] = f["g"]
-    if os.environ.get("AIDJ_TAG_OVERRIDES") == "1":
+    if os.environ.get("AIDJ_TAG_OVERRIDES") == "1" or (DATA / "tag_overrides_on").exists():
         apply_tag_overrides(tracks)
     return tracks
 
@@ -211,7 +211,7 @@ _OVERRIDE_FIELDS = {"y": {"1980s", "1990s", "2000s", "2010s", "2020s"}, "m": set
 def apply_tag_overrides(tracks: list[dict]) -> int:
     """Evidence-backed tag fixes from scripts/web_tags.py v2 (data/tag_overrides.json {id: {field: value, why}}).
     Only y / m / foreign with valid values; never v (kyuchek feel is a rhythm property, not a web fact).
-    Called by load_library only when env AIDJ_TAG_OVERRIDES=1 (default off). t['_was'] = {field: [old, new]};
+    Called by load_library only with env AIDJ_TAG_OVERRIDES=1 or the file data/tag_overrides_on. t['_was'] = {field: [old, new]};
     save_library writes the old values back, so an override never ends up in library.json (tag_library re-saves
     load_library() output)."""
     ov = read_json(TAG_OVERRIDES, {}) or {}
