@@ -42,7 +42,8 @@ _RHY: dict | None = None
 #    overlap ("grid"); a residual spread > 60 ms caps B's pre-roll at 2 bars
 #  * render_mix: drum handovers keep B's melody/vocals out until the last bar, key clashes cross the melody stems
 #    within 1 bar, A's vocal stem fades over 1 bar, level rider <= 3 dB, A built from the original file
-TX2 = os.environ.get("AIDJ_TX2", "0") == "1"
+# transitions v2: env AIDJ_TX2=1, or the file data/tx2_on (survives watchdog restarts; delete it + restart = off)
+TX2 = os.environ.get("AIDJ_TX2", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "tx2_on").exists()
 _BEATS: dict[int, tuple[float, list[float], list[float]]] = {}
 
 
@@ -141,7 +142,8 @@ def grid_fit(a_id: int, b_id: int, h: float, b_h: float, t0: float, t1: float, t
         tpn = tp
         if np.ptp(x) > 6 * pa:
             sl = float(np.polyfit(x, y, 1)[0])
-            if sl > 0 and abs(1.0 / sl / tempo_b - 1) <= 0.03:
+            # review 11-30: the fit may not push the stretch past the 6 % beat-match limit (8.6 % seen)
+            if sl > 0 and abs(1.0 / sl / tempo_b - 1) <= 0.03 and abs(1.0 / sl - 1) <= max(0.06, abs(tempo_b - 1)):
                 tpn = 1.0 / sl
         off = float(np.clip(np.mean(y - x / tpn), -0.08, 0.08))
         tp, bh = float(tpn), float(b_h - off * tpn)
@@ -493,7 +495,7 @@ def entries(b: dict, bn: dict) -> list[dict]:
 
 # ---------------------------------------------------------------- simulation + scoring
 def simulate(a_an: dict, b_an: dict, ex: dict, en: dict, typ: str, bar_a: float, tempo_b: float,
-             b_h: float | None = None, pre_cap: float | None = None) -> dict:
+             b_h: float | None = None, pre_cap: float | None = None, clash: bool = False) -> dict:
     """Approximate level (dB) every 0.5 s around the handover from the two loudness curves and the
     type's gain envelopes; vocal overlap = A singing after the handover while B sings in its pre-roll."""
     h, at = ex["h"], en["at"]
@@ -520,6 +522,11 @@ def simulate(a_an: dict, b_an: dict, ex: dict, en: dict, typ: str, bar_a: float,
             gb = 1.0
         la = level_at(a_an, ta, ta + 0.5) if ta < a_an["len"] else -80
         lb = level_at(b_an, tb, tb + 0.5) if 0 <= tb < b_an["len"] else -80
+        if TX2 and clash and t >= 0.5 * bar_a and typ in ("intro_under_line", "outro_intro") and ta < a_an["len"]:
+            # render_mix TX2 key clash: A's melody + vocal stems are gone 1/2 bar after the handover, its drums
+            # carry the fade (data/rhythm.json = drums + bass; the bass left on the handover: -3 dB)
+            rc = rhythm_curve(a_an.get("id"))
+            la = 10 * math.log10(min(10 ** (la / 10), _pow_at(rc, ta, ta + 0.5)) + 1e-12) - 3 if rc else la - 6
         if not stems_ok or typ == "phrase_cut":
             pts.append(10 * math.log10(ga ** 2 * 10 ** (la / 10) + gb ** 2 * 10 ** (lb / 10) + 1e-12))
             continue
@@ -557,7 +564,8 @@ def simulate(a_an: dict, b_an: dict, ex: dict, en: dict, typ: str, bar_a: float,
         back = next((beat[j][0] for j in range(len(beat)) if sm[j] >= ref_beat - 8), beat[-1][0] + 0.5)
         beat_gap = max(0.0, back)
     # vocal overlap: A sings in [h, h+fade] AND B sings in its timeline mapped to that window
-    va = [(s, e) for s, e in (a_an.get("voice") or a_an["vocals"]["v"]) if e > h and s < h + fade]
+    va = [(s, e) for s, e in (a_an.get("voice") or a_an["vocals"]["v"]) if e > h and s < h + fade
+          and not (ex.get("vocal_out") and s >= h)]      # vocal_out: A's later lines are muted
     vb = [(h + (s - b_at_h) / tempo_b, h + (e - b_at_h) / tempo_b) for s, e in (b_an.get("voice") or b_an["vocals"]["v"])]
     ov = 0.0
     for s1, e1 in va:
@@ -578,6 +586,8 @@ def plan_lengths(typ: str, ex: dict, en: dict, bar_a: float, tempo_b: float) -> 
     if TX2 and en.get("lead_src") is not None:   # TX2 start entry: B's intro from its first downbeat to the handover
         pre = min(float(en["lead_src"]) / tempo_b, 8 * bar_a)
     if typ == "intro_under_line":   # A's instrumental tail keeps going under B's start (instruments only)
+        if TX2 and ex.get("vocal_out"):          # A's vocal stem leaves after its line: its band carries 4 bars
+            return pre, 4 * bar_a
         return pre, max(0.3, min(max(ex["gap"] - 0.5, 0.0), (8 if TX2 else 4) * bar_a))
     if typ == "drum_handover":
         return min(pre, 4 * bar_a), max(bar_a, min(ex["gap"], 2 * bar_a))
@@ -599,7 +609,12 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
     b_first_chorus = next((l["t"] for l in b_lines if l["chorus"]), None)
     rp_a, rp_b = replay(a["i"]), replay(b["i"])
     res = []
-    for ex in exits(a, a_an, start, target, early):
+    exs = exits(a, a_an, start, target, early)
+    # TX2 "vocal-out blend" (host 11-30: I Kissed A Girl -> Freed From Desire was cut): A has no instrumental
+    # break, so leave right after a sung line, drop A's VOCAL stem there and blend A's band under B's intro
+    vocal_out_ok = TX2 and match and not any(x["kind"] != "line" for x in exs)
+    clash = not cam_ok(a.get("k"), b.get("k"))
+    for ex in exs:
         for en in entries(b, b_an):
             for typ in TYPES:
                 if typ in ("intro_under_line", "outro_intro") and not match:
@@ -608,9 +623,11 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                     continue
                 if typ == "outro_intro" and not (ex["kind"] == "outro" and ex["gap"] >= 6 * bar_a and en["pre"] >= 6 * bar_a):
                     continue
-                if typ in ("intro_under_line", "drum_handover") and (ex["kind"] == "line" or en["pre"] < 0.8 * bar_a):
+                vo = vocal_out_ok and typ == "intro_under_line" and ex["kind"] == "line"
+                if typ in ("intro_under_line", "drum_handover") and ((ex["kind"] == "line" and not vo)
+                                                                     or en["pre"] < 0.8 * bar_a):
                     continue
-                ex_used = ex
+                ex_used = dict(ex, vocal_out=True) if vo else ex
                 if typ == "drum_handover":   # unmatched tempos: A's instrumental tail plays on ~2 bars first
                     k = int(min(max(0.0, ex["gap"] - 1.0), 2 * bar_a) // bar_a)
                     if ex["gap"] < bar_a:
@@ -628,14 +645,17 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                         bh1 = snap_down(float(en["d0"]) + bar_b, dbs, bts, bar_b)
                         en_used = dict(en, b_h=round(bh1, 3), lead_src=round(bh1 - float(en["d0"]), 3))
                     b_h = tx2_b_h(b, en_used, bar_a, tempo_b)
-                    sim = simulate(a_an, b_an, ex_used, en_used, typ, bar_a, tempo_b, b_h=b_h)
+                    sim = simulate(a_an, b_an, ex_used, en_used, typ, bar_a, tempo_b, b_h=b_h, clash=clash)
                     if match and typ in ("intro_under_line", "outro_intro"):
                         grid = grid_fit(a["i"], b["i"], ex_used["h"], b_h, -sim["pre"], min(sim["fade"], 2 * bar_a), tempo_b)
                         if grid and grid["spread"] > 60 and sim["pre"] > 2 * bar_a + 0.05:
                             # beats drift apart over a long pre-roll: keep only the last 2 bars of it
-                            sim = simulate(a_an, b_an, ex_used, en_used, typ, bar_a, tempo_b, b_h=b_h, pre_cap=2 * bar_a)
+                            sim = simulate(a_an, b_an, ex_used, en_used, typ, bar_a, tempo_b, b_h=b_h, pre_cap=2 * bar_a,
+                                           clash=clash)
                             grid = grid_fit(a["i"], b["i"], ex_used["h"], b_h, -sim["pre"], min(sim["fade"], 2 * bar_a),
                                             tempo_b)
+                        if grid and (grid["err"] > 50 or grid["spread"] > 100) and clash and not en["loud"]:
+                            continue   # review 11-30: key clash + unsynced + quiet intro = A vanishes, silence
                         if grid:
                             tempo_c, b_h = grid["tempo"], grid["b_h"]
                 else:
@@ -657,6 +677,10 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                     score -= 1.0
                 if grid:                                             # TX2: beats that don't line up in the overlap
                     score -= 0.01 * max(0.0, grid["spread"] - 60)
+                    if grid["err"] > 50 or grid["spread"] > 100:     # render swaps drums hard: nothing of A can stay
+                        score -= 1.0 + (1.0 if not cam_ok(a.get("k"), b.get("k")) else 0.0)
+                if vo:
+                    score -= 0.8                                     # A's singer is cut off by the stem, not a break
                 if b.get("p", 5) >= 9 and b_first_chorus is not None and en["at"] > b_first_chorus + 1:
                     score -= 3.0                                     # don't skip an anthem's first chorus
                 score -= 0.6 * last_types[-2:].count(typ)            # variety: a tie-breaker only (smooth > varied)

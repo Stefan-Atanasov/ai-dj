@@ -1,0 +1,1498 @@
+{
+ "_doc": "Truth labels for the web-tag eval WITHOUT any LLM -> C:\\AI-DJ\\data\\web_eval\\truth.json\nEra: decade agreed by >= 2 independent non-LLM signals, and no signal in an earlier decade:\n  yt   = YouTube Music distributor metadata via yt-dlp ('Released on' date, else the (P) year); compilation albums\n         ('hit', 'hitovi', 'collection', 'sezoni', 'best') dropped\n  p    = the (P) year in the same description, used only when it differs from 'Released on' (else it is the same source)\n  sp   = Spotify track page music:release_date (album release; compilations dropped the same way)\n  ytt  = a year in the title of an upload on the label's / artist's channel ('Official Video 1996', ', 2004')\n  up   = YouTube upload year of an official video (an upper bound)\n  man  = a page read by hand (URL recorded)\n  All dates are upper bounds on the first release (a reissue is later, never earlier), so the earliest signal\n  decides, and it must be confirmed by a second signal within 2 years.\nLanguage: the stored lyrics (LRCLIB) word statistics, code only (lyr_lang.py), or the lead artist's origin for\n  Serbian / Macedonian artists singing a Serbian title. Mixed duets are left out.\nStyle: only P (song lives in the WhiteGirl folder = English-pop bucket) and the host's own statement for \"6 bez 10\".\nKyuchek feel: no labels (needs ears/audio).",
+ "songs": {
+  "1185": {
+   "a": "Ork.Imperial",
+   "t": "6 bez 10",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [],
+   "style": "K",
+   "style_rule": "host, 2026-11-30: '6 bez 10' is a 9/8 kyuchek"
+  },
+  "421": {
+   "a": "Emilia, Dodo, Jay Maly, Costi",
+   "t": "Djeale",
+   "lib": {
+    "y": "2010s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2020,
+     "why": "YouTube Music hf6M_g2xxao 'Released on: 2020-01-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2020,
+     "why": "https://open.spotify.com/track/6kP4agJCA9NLpjETzWfQAs release_date 2020-01-01 (album 'Djeale')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2020,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "es",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 457, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 12, \"en\": 24, \"es\": 101}}"
+  },
+  "902": {
+   "a": "Sasa Matic, Aleksandra Prijovic, Grand Production",
+   "t": "Ko si ti",
+   "lib": {
+    "y": "2010s",
+    "m": "W",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2018,
+     "why": "YouTube Music h-BK_hg0Gqw 'Released on: 2018-05-25'"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "sr",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 230, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 46, \"en\": 5, \"es\": 8}}"
+  },
+  "1177": {
+   "a": "Ivana",
+   "t": "Kato na 17",
+   "lib": {
+    "y": "2000s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "ytt",
+     "year": 2004,
+     "why": "YouTube ymLAc_vbyx8 title 'IVANA - KATO NA 17 / Ивана - Като на 17, 2004' (PlanetaOfficial)"
+    },
+    {
+     "src": "man",
+     "year": 2006,
+     "why": "https://www.vbox7.com/user:ancheto0o?p=favorites&page=10 (upload 'Ивана - Като На 17' dated 19.08.2006, upper bound)"
+    }
+   ],
+   "era": "2000s",
+   "year": 2004,
+   "era_rule": ">=2 independent signals (man, ytt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 139, \"cyr\": 1.0, \"sc\": {\"bg\": 18, \"sr\": 0, \"en\": 0, \"es\": 0}}"
+  },
+  "1204": {
+   "a": "Сашка Васева",
+   "t": "Левовете в марки",
+   "lib": {
+    "y": "2000s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "ytt",
+     "year": 1996,
+     "why": "YouTube nIqUV-2bZig title 'SASHKA VASEVA - LEVOVETE V MARKI / Сашка Васева - Левовете в марки | Official Vi' (fgod)"
+    },
+    {
+     "src": "up",
+     "year": 2025,
+     "why": "YouTube official video nIqUV-2bZig uploaded 20250605"
+    },
+    {
+     "src": "man",
+     "year": 1996,
+     "why": "https://www.discogs.com/release/23725334 (Search API summary: 'Сашка Васева – Инфлация и Любов, Cassette, Album, Payner 9608144, 1996', track A1 Левовете В Марки)"
+    }
+   ],
+   "era": "1990s",
+   "year": 1996,
+   "era_rule": ">=2 independent signals (man, ytt) within 2 years of the earliest"
+  },
+  "675": {
+   "a": "Kondio",
+   "t": "Zhiv Sam",
+   "lib": {
+    "y": "2000s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music C4WynM2GIY4 'Released on: 2023-04-14'"
+    },
+    {
+     "src": "sp",
+     "year": 2011,
+     "why": "https://open.spotify.com/track/6ePcdfXPaaftzW4vbUD2Uw release_date 2011-01-01 (album 'Zhiv Sam')"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals"
+  },
+  "348": {
+   "a": "Donika, Alex Robov",
+   "t": "Тук и сега",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music 9fNXEcViRCE 'Released on: 2025-07-30'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/0sp8Qo5ovaqgnHwZZRZbyP release_date 2025-07-30 (album 'Тук и сега')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "874": {
+   "a": "Preslava, Aristos Constantinou",
+   "t": "Spomeni / Anamniseis",
+   "lib": {
+    "y": "2010s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music 3nfKaqaweUg 'Released on: 2023-06-16'"
+    },
+    {
+     "src": "sp",
+     "year": 2023,
+     "why": "https://open.spotify.com/track/4ihsE0B7tB0rIKdBRig7qq release_date 2023-06-16 (album 'Spomeni / Anamniseis')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2023,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 232, \"cyr\": 1.0, \"sc\": {\"bg\": 25, \"sr\": 1, \"en\": 0, \"es\": 0}}"
+  },
+  "757": {
+   "a": "MALINA",
+   "t": "Diamanti i pari",
+   "lib": {
+    "y": "2000s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music F10X7QKJnY0 (P) 2024"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/4odUmrCv9Mj9F4EFmIdq3S release_date 2024-07-08 (album 'Diamanti i pari')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 269, \"cyr\": 0.97, \"sc\": {\"bg\": 47, \"sr\": 8, \"en\": 0, \"es\": 0}}"
+  },
+  "325": {
+   "a": "Djordan",
+   "t": "Спирам те",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2016,
+     "why": "YouTube Music ZzLp6C1YvmQ 'Released on: 2016-12-05'"
+    },
+    {
+     "src": "sp",
+     "year": 2016,
+     "why": "https://open.spotify.com/track/7r3a9oBrvA62rBlHdtVnfl release_date 2016-12-05 (album 'Спирам те')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2016,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "571": {
+   "a": "Galin",
+   "t": "Сменям ти адреса",
+   "lib": {
+    "y": "2010s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2018,
+     "why": "YouTube Music yyN0nvnN4EM 'Released on: 2018-04-05'"
+    },
+    {
+     "src": "sp",
+     "year": 2018,
+     "why": "https://open.spotify.com/track/47A0lLg9m1tkXVjU70fJ2h release_date 2018-04-05 (album 'Сменям ти адреса')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2018,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 249, \"cyr\": 0.98, \"sc\": {\"bg\": 29, \"sr\": 1, \"en\": 0, \"es\": 0}}"
+  },
+  "886": {
+   "a": "Roksana",
+   "t": "Звъня му",
+   "lib": {
+    "y": "2000s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2022,
+     "why": "YouTube Music TutBrNV61xQ 'Released on: 2022-09-06'"
+    },
+    {
+     "src": "sp",
+     "year": 2022,
+     "why": "https://open.spotify.com/track/4DNN8eLANcu2UvPRtg2FQp release_date 2022-09-06 (album 'Звъня му')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2022,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "502": {
+   "a": "Galena",
+   "t": "Euphoria",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2022,
+     "why": "YouTube Music zEEX67M2tes 'Released on: 2022-05-30'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/0H3I3mEm9IsaCyH0AfvB94 release_date 2024-06-20 (album 'GALENAXX')"
+    }
+   ],
+   "era_note": "YouTube album 'Euphoria' != Spotify album 'GALENAXX'",
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 428, \"cyr\": 1.0, \"sc\": {\"bg\": 12, \"sr\": 0, \"en\": 0, \"es\": 0}}"
+  },
+  "98": {
+   "a": "Angel, Svetlana Vasileva",
+   "t": "Прав ти път",
+   "lib": {
+    "y": "2010s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2017,
+     "why": "YouTube Music l7cnwtWe5Ow 'Released on: 2017-01-15'"
+    },
+    {
+     "src": "sp",
+     "year": 2017,
+     "why": "https://open.spotify.com/track/14I66DjZvmreOgiwQ8HAkG release_date 2017-01-15 (album 'Да Ме Мислиш')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2017,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "663": {
+   "a": "Kamelia",
+   "t": "Топа на Европа",
+   "lib": {
+    "y": "2000s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music G5W2GeDgnmU 'Released on: 2024-07-27'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/3MofW2XEiLyTlySRe0hFTo release_date 2024-07-27 (album 'Топа на Европа')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "653": {
+   "a": "Ivayla, Galin",
+   "t": "Хотел",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music 68H-1EEpxbM 'Released on: 2025-12-11'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/0JLwDgYbf88hOMIf3S0kqv release_date 2025-12-11 (album 'Хотел')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 359, \"cyr\": 0.98, \"sc\": {\"bg\": 78, \"sr\": 6, \"en\": 0, \"es\": 0}}"
+  },
+  "835": {
+   "a": "Pepa",
+   "t": "Sinia prashka",
+   "lib": {
+    "y": "2000s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2013,
+     "why": "YouTube Music 483Cvw6X2DM 'Released on: 2013-08-20'"
+    },
+    {
+     "src": "p",
+     "year": 2004,
+     "why": "YouTube Music 483Cvw6X2DM (P) 2004"
+    },
+    {
+     "src": "sp",
+     "year": 2013,
+     "why": "https://open.spotify.com/track/2NuLLbTRLl4xTCafq2zC7t release_date 2013-08-20 (album 'Visoko naprejenie - summer')"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 291, \"cyr\": 1.0, \"sc\": {\"bg\": 51, \"sr\": 7, \"en\": 0, \"es\": 0}}"
+  },
+  "496": {
+   "a": "Gabrijela Pejcev",
+   "t": "Luda Po Tebe",
+   "lib": {
+    "y": "2020s",
+    "m": "W",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2019,
+     "why": "YouTube Music EkjlK3adK48 'Released on: 2019-02-22'"
+    },
+    {
+     "src": "sp",
+     "year": 2019,
+     "why": "https://open.spotify.com/track/74s8eLnpe1Im0Fdja0A3Pb release_date 2019-02-22 (album 'Luda Po Tebe')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2019,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 251, \"cyr\": 1.0, \"sc\": {\"bg\": 55, \"sr\": 22, \"en\": 0, \"es\": 0}}"
+  },
+  "21": {
+   "a": "Alisia",
+   "t": "Imame li vrazka",
+   "lib": {
+    "y": "2010s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music 18KU5LGqVa8 'Released on: 2023-04-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2010,
+     "why": "https://open.spotify.com/track/3XNlp4fJs4W7jbeYDfD3aD release_date 2010-01-01 (album 'Tvoya Totalno')"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 233, \"cyr\": 1.0, \"sc\": {\"bg\": 42, \"sr\": 1, \"en\": 0, \"es\": 0}}"
+  },
+  "143": {
+   "a": "Azis",
+   "t": "Удряй ме",
+   "lib": {
+    "y": "2000s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music 72yZQMetk_k 'Released on: 2023-04-01'"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals"
+  },
+  "798": {
+   "a": "Medi, Selina",
+   "t": "Мама миа",
+   "lib": {
+    "y": "2020s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music X_iaUllu5PI 'Released on: 2024-05-02'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/0fyYhq7mj0BjFWEAC92Zcc release_date 2024-05-02 (album 'Мама миа')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 201, \"cyr\": 1.0, \"sc\": {\"bg\": 27, \"sr\": 3, \"en\": 0, \"es\": 0}}"
+  },
+  "1053": {
+   "a": "Tsvetelina Yaneva",
+   "t": "Видимо изневерил",
+   "lib": {
+    "y": "2010s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "sp",
+     "year": 2015,
+     "why": "https://open.spotify.com/track/1SIFRRmePEXKEQhNKtqN3s release_date 2015-12-18 (album 'Видимо изневерил')"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals"
+  },
+  "404": {
+   "a": "Emilia",
+   "t": "Greshnitsa",
+   "lib": {
+    "y": "2000s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2012,
+     "why": "YouTube Music qxCdHhUaL0M 'Released on: 2012-06-20'"
+    },
+    {
+     "src": "sp",
+     "year": 2012,
+     "why": "https://open.spotify.com/track/5fUJ1ffAbYZBzByNGmCLcj release_date 2012-06-20 (album 'Smelite si imat vsichko')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2012,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "149": {
+   "a": "Bilyanish",
+   "t": "Po belyo",
+   "lib": {
+    "y": "2020s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music rsbLiu5NyRk 'Released on: 2024-08-28'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/1cQSWf9rXNMuOcVm15TP2w release_date 2024-08-28 (album 'Po belyo')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "1137": {
+   "a": "Yanitsa",
+   "t": "Bash maystorkata",
+   "lib": {
+    "y": "2010s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music x_6KjW7Um6I 'Released on: 2025-04-08'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/5YSChMZdqALtPIKDcfKnUH release_date 2025-04-08 (album 'Bash maystorkata')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 230, \"cyr\": 1.0, \"sc\": {\"bg\": 15, \"sr\": 0, \"en\": 0, \"es\": 0}}"
+  },
+  "195": {
+   "a": "Desi Slava",
+   "t": "Mnogo sam dobra",
+   "lib": {
+    "y": "2000s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2018,
+     "why": "YouTube Music w_JkibhSGgQ 'Released on: 2018-10-31'"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 300, \"cyr\": 1.0, \"sc\": {\"bg\": 59, \"sr\": 1, \"en\": 0, \"es\": 0}}"
+  },
+  "899": {
+   "a": "Sando & Mando",
+   "t": "Ei, Princeso",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2021,
+     "why": "YouTube Music h3Hfgv3BUM0 'Released on: 2021-09-24'"
+    },
+    {
+     "src": "sp",
+     "year": 2021,
+     "why": "https://open.spotify.com/track/640ncAxcgl27XZqDBdsFMk release_date 2021-09-24 (album 'Ei, Princeso')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2021,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "267": {
+   "a": "DJ Damyan, Selina",
+   "t": "Балканска двойка",
+   "lib": {
+    "y": "2020s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music n-Pzp28d8-4 'Released on: 2025-10-18'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/3kRvCzH2fulMLpmGZ9vks0 release_date 2025-10-18 (album 'Балканска двойка')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 259, \"cyr\": 1.0, \"sc\": {\"bg\": 27, \"sr\": 4, \"en\": 0, \"es\": 0}}"
+  },
+  "1030": {
+   "a": "Toni Storaro, Azis",
+   "t": "Колко сме пили",
+   "lib": {
+    "y": "2010s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2014,
+     "why": "YouTube Music qs3oHox9GHQ 'Released on: 2014-02-10'"
+    },
+    {
+     "src": "sp",
+     "year": 2014,
+     "why": "https://open.spotify.com/track/4NFoFjdLbPoPKUtlWuOFsJ release_date 2014-01-01 (album 'Живея само за тебе')"
+    }
+   ],
+   "era_note": "YouTube album 'Kolko Sme Pili' != Spotify album 'Живея само за тебе'",
+   "era_skip": "fewer than 2 agreeing signals"
+  },
+  "888": {
+   "a": "Roksana",
+   "t": "Ромале, Ромале",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2021,
+     "why": "YouTube Music PNIc6DwWUA8 'Released on: 2021-10-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2021,
+     "why": "https://open.spotify.com/track/2fiDcdgq7hImUbqnLdWLHh release_date 2021-10-01 (album 'Ромале, Ромале')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2021,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 207, \"cyr\": 1.0, \"sc\": {\"bg\": 31, \"sr\": 8, \"en\": 0, \"es\": 0}}"
+  },
+  "305": {
+   "a": "Djordan",
+   "t": "КУ-КУ",
+   "lib": {
+    "y": "2020s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music TpOywlrl1No 'Released on: 2025-12-13'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/5DhNN329T0nLSSE1mkjGmW release_date 2025-12-13 (album 'КУ-КУ')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 271, \"cyr\": 1.0, \"sc\": {\"bg\": 36, \"sr\": 4, \"en\": 0, \"es\": 0}}"
+  },
+  "749": {
+   "a": "Lorena, Galin",
+   "t": "Ноща гърми",
+   "lib": {
+    "y": "2010s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2018,
+     "why": "YouTube Music hq3c24y7WxM 'Released on: 2018-02-04'"
+    },
+    {
+     "src": "sp",
+     "year": 2018,
+     "why": "https://open.spotify.com/track/41NGv1wv6VVxJB7D1gurx7 release_date 2018-02-04 (album 'Ако Можеш')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2018,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 358, \"cyr\": 0.88, \"sc\": {\"bg\": 33, \"sr\": 1, \"en\": 13, \"es\": 0}}"
+  },
+  "892": {
+   "a": "Roksana, Niki",
+   "t": "Почва да ми писва",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music boVqH9nVKVs 'Released on: 2023-10-15'"
+    },
+    {
+     "src": "sp",
+     "year": 2023,
+     "why": "https://open.spotify.com/track/5Qb8WzxU8SSZyhCOjymSEi release_date 2023-10-15 (album 'Почва да ми писва')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2023,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "780": {
+   "a": "Medi",
+   "t": "Дум так",
+   "lib": {
+    "y": "2020s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music ZDZ7PJMBIfE 'Released on: 2024-04-15'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/2KJCqTUX8ZkDHChSpSxk5W release_date 2024-04-15 (album 'Дум Так')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 187, \"cyr\": 1.0, \"sc\": {\"bg\": 16, \"sr\": 4, \"en\": 0, \"es\": 0}}"
+  },
+  "877": {
+   "a": "Preslava, Galena",
+   "t": "Хващаме бас",
+   "lib": {
+    "y": "2010s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2026,
+     "why": "YouTube Music uxrF_-W3xLo 'Released on: 2026-05-06'"
+    },
+    {
+     "src": "sp",
+     "year": 2026,
+     "why": "https://open.spotify.com/track/6WTMZB0lrYzULDWUPmvAsb release_date 2026-05-06 (album 'Хващаме бас')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2026,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 343, \"cyr\": 1.0, \"sc\": {\"bg\": 53, \"sr\": 3, \"en\": 0, \"es\": 0}}"
+  },
+  "2": {
+   "a": "100 Kila",
+   "t": "Путки по масата",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2009,
+     "why": "YouTube Music 6zwin2IFVUE 'Released on: 2009-09-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2009,
+     "why": "https://open.spotify.com/track/2KS5Fc1BmwcaeGKBYVcEoU release_date 2009-01-01 (album 'Прехода на просветения')"
+    }
+   ],
+   "era": "2000s",
+   "year": 2009,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "936": {
+   "a": "Slavi Trifonov, Ku-Ku Band",
+   "t": "Prujinata",
+   "lib": {
+    "y": "2000s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2012,
+     "why": "YouTube Music LTvV4_oWn3I 'Released on: 2012-05-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2012,
+     "why": "https://open.spotify.com/track/1xjWCDQIuyHX4X6R2OQKJB release_date 2012-12-06 (album 'Edin Ot Mnogoto')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2012,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 156, \"cyr\": 0.98, \"sc\": {\"bg\": 25, \"sr\": 1, \"en\": 0, \"es\": 0}}"
+  },
+  "194": {
+   "a": "Desi Slava",
+   "t": "Mashup (DS Classics)",
+   "lib": {
+    "y": "2020s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2021,
+     "why": "YouTube Music PScp9dX5hHc 'Released on: 2021-01-18'"
+    },
+    {
+     "src": "sp",
+     "year": 2021,
+     "why": "https://open.spotify.com/track/74CsrTFv7zxeQ8BgSGSxMu release_date 2021-01-18 (album 'Mashup (DS Classics)')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2021,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 371, \"cyr\": 1.0, \"sc\": {\"bg\": 58, \"sr\": 4, \"en\": 0, \"es\": 0}}"
+  },
+  "127": {
+   "a": "Azis",
+   "t": "Habibi",
+   "lib": {
+    "y": "2010s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2015,
+     "why": "YouTube Music RZySEx8V2P8 'Released on: 2015-11-03'"
+    },
+    {
+     "src": "sp",
+     "year": 2016,
+     "why": "https://open.spotify.com/track/2mgwSyXHUz8ZjGc5hKPe2e release_date 2016-01-01 (album 'Habibi')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2015,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 271, \"cyr\": 1.0, \"sc\": {\"bg\": 40, \"sr\": 7, \"en\": 0, \"es\": 0}}"
+  },
+  "940": {
+   "a": "Slavi Trifonov, Ku-Ku Band",
+   "t": "Френската гимназия",
+   "lib": {
+    "y": "2000s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 1998,
+     "why": "YouTube Music Cj4YNIO7iCw 'Released on: 1998-12-04'"
+    },
+    {
+     "src": "sp",
+     "year": 1998,
+     "why": "https://open.spotify.com/track/2oBhrbPqimxVxk8KBWo9pq release_date 1998-12-04 (album 'Вавилон')"
+    }
+   ],
+   "era": "1990s",
+   "year": 1998,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "43": {
+   "a": "Alisia, Toni Storaro",
+   "t": "Боц",
+   "lib": {
+    "y": "2010s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2022,
+     "why": "YouTube Music oNLg_-yK7d8 'Released on: 2022-07-29'"
+    },
+    {
+     "src": "sp",
+     "year": 2022,
+     "why": "https://open.spotify.com/track/1jeH7hX7LylA16T7MosUO3 release_date 2022-07-29 (album 'Боц')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2022,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 296, \"cyr\": 0.99, \"sc\": {\"bg\": 45, \"sr\": 9, \"en\": 0, \"es\": 0}}"
+  },
+  "754": {
+   "a": "MALINA",
+   "t": "Situatsiya",
+   "lib": {
+    "y": "2000s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2010,
+     "why": "YouTube Music 4O9Pr3yoHVA 'Released on: 2010-07-08'"
+    },
+    {
+     "src": "sp",
+     "year": 2010,
+     "why": "https://open.spotify.com/track/6yIfHpP6GHDVvHn0RQlzCV release_date 2010-07-08 (album 'Situatsiya')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2010,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "30": {
+   "a": "Alisia",
+   "t": "Прощавай, мили",
+   "lib": {
+    "y": "2000s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music -EII_ewXjp0 'Released on: 2024-05-15'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/3o8AyQWzai4H3MAQheYrN7 release_date 2024-05-15 (album 'Прощавай, мили')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "1082": {
+   "a": "VANE$$A, Alex Robov",
+   "t": "Парадокс",
+   "lib": {
+    "y": "2020s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2022,
+     "why": "YouTube Music FBSvPSgN4as 'Released on: 2022-07-18'"
+    },
+    {
+     "src": "sp",
+     "year": 2022,
+     "why": "https://open.spotify.com/track/09lfTbsavbXDa3ZzIFzLh5 release_date 2022-07-18 (album 'Парадокс')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2022,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "1023": {
+   "a": "Toni Storaro",
+   "t": "Какво направи с мен",
+   "lib": {
+    "y": "2010s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music KJ5xZlRHizA 'Released on: 2023-04-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2014,
+     "why": "https://open.spotify.com/track/0vj989CGO3ThoqGScb0jxn release_date 2014-01-01 (album 'Живея само за тебе')"
+    }
+   ],
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 311, \"cyr\": 1.0, \"sc\": {\"bg\": 58, \"sr\": 0, \"en\": 0, \"es\": 0}}"
+  },
+  "372": {
+   "a": "Emanuela",
+   "t": "Vechno svarzani",
+   "lib": {
+    "y": "2000s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2019,
+     "why": "YouTube Music KOkVUbLOgO4 'Released on: 2019-12-02'"
+    },
+    {
+     "src": "sp",
+     "year": 2019,
+     "why": "https://open.spotify.com/track/6c5pgfWscGu7AGguiFiwC7 release_date 2019-12-02 (album 'Vechno svarzani')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2019,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "bg",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 285, \"cyr\": 1.0, \"sc\": {\"bg\": 31, \"sr\": 0, \"en\": 0, \"es\": 0}}"
+  },
+  "314": {
+   "a": "Djordan",
+   "t": "Недей, недей (Acoustic Version)",
+   "lib": {
+    "y": "2020s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music vreqrocxLpY 'Released on: 2024-02-14'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/7sktXCJDqaxJqRls1AyMeb release_date 2024-02-14 (album 'Недей, недей (Acoustic Version)')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "278": {
+   "a": "Djena",
+   "t": "Ne izleze chovek",
+   "lib": {
+    "y": "2010s",
+    "m": "L",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music L8qewpiPHwk 'Released on: 2025-02-19'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/5qo4cgy0aA9xpxM6PtEOVq release_date 2025-02-19 (album 'Ne izleze chovek')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "1127": {
+   "a": "Pitbull",
+   "t": "Hotel Room Service",
+   "lib": {
+    "y": "2000s",
+    "m": "P",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "up",
+     "year": 2009,
+     "why": "YouTube official video 2up_Eq6r6Ko uploaded 20091114"
+    },
+    {
+     "src": "sp",
+     "year": 2009,
+     "why": "https://open.spotify.com/track/0OPyDgTRuIdCJ9B4bYSths release_date 2009-08-31 (album 'Pitbull Starring In Rebelution')"
+    }
+   ],
+   "era": "2000s",
+   "year": 2009,
+   "era_rule": ">=2 independent signals (sp, up) within 2 years of the earliest",
+   "lang": "en",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 575, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 0, \"en\": 181, \"es\": 8}}",
+   "style": "P",
+   "style_rule": "file is in the WhiteGirl (English pop) folder"
+  },
+  "1114": {
+   "a": "Katy Perry",
+   "t": "Firework",
+   "lib": {
+    "y": "2010s",
+    "m": "P",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2010,
+     "why": "YouTube Music M51-spaR4qk 'Released on: 2010-01-01'"
+    },
+    {
+     "src": "sp",
+     "year": 2010,
+     "why": "https://open.spotify.com/track/3lXbHd0EoryoQh3vpevNEP release_date 2010-01-01 (album 'Teenage Dream')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2010,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "en",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 363, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 0, \"en\": 79, \"es\": 0}}",
+   "style": "P",
+   "style_rule": "file is in the WhiteGirl (English pop) folder"
+  },
+  "1133": {
+   "a": "Sean Paul",
+   "t": "Temperature",
+   "lib": {
+    "y": "2000s",
+    "m": "P",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2005,
+     "why": "YouTube Music W0g_9OGdH-o (P) 2005"
+    },
+    {
+     "src": "sp",
+     "year": 2005,
+     "why": "https://open.spotify.com/track/0svvvbTUgEy79F6Sxweyjo release_date 2005-09-27 (album 'The Trinity')"
+    }
+   ],
+   "era": "2000s",
+   "year": 2005,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "en",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 677, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 3, \"en\": 220, \"es\": 3}}",
+   "style": "P",
+   "style_rule": "file is in the WhiteGirl (English pop) folder"
+  },
+  "1110": {
+   "a": "Fly Project",
+   "t": "Toca Toca",
+   "lib": {
+    "y": "2010s",
+    "m": "P",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2015,
+     "why": "YouTube Music ewr364UmWZ4 'Released on: 2015-10-15'"
+    },
+    {
+     "src": "sp",
+     "year": 2013,
+     "why": "https://open.spotify.com/track/3HUDCgZgaY3ZVWohToy4LJ release_date 2013-01-01 (album 'Toca Toca (Remixes)')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2013,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "style": "P",
+   "style_rule": "file is in the WhiteGirl (English pop) folder"
+  },
+  "803": {
+   "a": "Mile Kitic",
+   "t": "Kilo dole kilo gore",
+   "lib": {
+    "y": "2000s",
+    "m": "K",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2019,
+     "why": "YouTube Music UnJ8xFkMWSU 'Released on: 2019-05-05'"
+    },
+    {
+     "src": "sp",
+     "year": 2017,
+     "why": "https://open.spotify.com/track/01i578p7Sge52gQt1NlaGs release_date 2017-10-16 (album 'Madjionicar')"
+    }
+   ],
+   "era_note": "YouTube album 'Kazanova' != Spotify album 'Madjionicar'",
+   "era_skip": "fewer than 2 agreeing signals",
+   "lang": "sr",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 289, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 95, \"en\": 5, \"es\": 2}}"
+  },
+  "964": {
+   "a": "Tea Tairovic, Azis",
+   "t": "Katastrofa",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2024,
+     "why": "YouTube Music NjGLtNY4Ak8 'Released on: 2024-09-12'"
+    },
+    {
+     "src": "sp",
+     "year": 2024,
+     "why": "https://open.spotify.com/track/1rzXrW3li33FCq6FwTm3qP release_date 2024-09-13 (album 'Katastrofa')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2024,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "901": {
+   "a": "Sasa Kovacevic",
+   "t": "Zivim da te volim",
+   "lib": {
+    "y": "2010s",
+    "m": "L",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2016,
+     "why": "YouTube Music Jdu6pxSRCxU 'Released on: 2016-07-13'"
+    },
+    {
+     "src": "sp",
+     "year": 2016,
+     "why": "https://open.spotify.com/track/2wFfEQ6QdzPWilJkWFnLe3 release_date 2016-07-13 (album 'Zivim da te volim')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2016,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest",
+   "lang": "sr",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 133, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 33, \"en\": 3, \"es\": 0}}"
+  },
+  "173": {
+   "a": "Ceca",
+   "t": "Ime I Prezime",
+   "lib": {
+    "y": "2010s",
+    "m": "L",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2019,
+     "why": "YouTube Music 8HQF40P4oGM 'Released on: 2019-03-13'"
+    },
+    {
+     "src": "p",
+     "year": 2013,
+     "why": "YouTube Music 8HQF40P4oGM (P) 2013"
+    },
+    {
+     "src": "sp",
+     "year": 2013,
+     "why": "https://open.spotify.com/track/619HEwSYEzdp7THFMonVKc release_date 2013-01-01 (album 'Poziv')"
+    }
+   ],
+   "era": "2010s",
+   "year": 2013,
+   "era_rule": ">=2 independent signals (p, sp) within 2 years of the earliest",
+   "lang": "sr",
+   "lang_rule": "lead artist Ceca (Svetlana Ražnatović), Serbia; Serbian title; lyrics have Serbian function words (no diacritics in the LRCLIB text)"
+  },
+  "1046": {
+   "a": "Toše Proeski",
+   "t": "Nesanica",
+   "lib": {
+    "y": "2000s",
+    "m": "L",
+    "foreign": true
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2019,
+     "why": "YouTube Music MljYJsNXE58 'Released on: 2019-03-06'"
+    },
+    {
+     "src": "p",
+     "year": 2007,
+     "why": "YouTube Music MljYJsNXE58 (P) 2007"
+    },
+    {
+     "src": "sp",
+     "year": 2007,
+     "why": "https://open.spotify.com/track/2km0A0QJExDtwM45tzmz4H release_date 2007-01-01 (album 'Igra Bez Granica')"
+    }
+   ],
+   "era": "2000s",
+   "year": 2007,
+   "era_rule": ">=2 independent signals (p, sp) within 2 years of the earliest",
+   "lang": "sr",
+   "lang_rule": "lyrics word statistics (code): {\"words\": 146, \"cyr\": 0.0, \"sc\": {\"bg\": 0, \"sr\": 42, \"en\": 4, \"es\": 5}}"
+  },
+  "121": {
+   "a": "Aria, Menil Velioski",
+   "t": "Imaš sve",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2020,
+     "why": "YouTube Music d7BUnocoqU4 'Released on: 2020-11-25'"
+    },
+    {
+     "src": "sp",
+     "year": 2020,
+     "why": "https://open.spotify.com/track/1sFyowZSQP4esLEkpJVc2M release_date 2020-11-25 (album 'Imaš sve')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2020,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "423": {
+   "a": "Emilia, Emir Đulović",
+   "t": "Sedam Dana",
+   "lib": {
+    "y": "2010s",
+    "m": "W",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2025,
+     "why": "YouTube Music Ye2qoUKM1pg 'Released on: 2025-07-16'"
+    },
+    {
+     "src": "sp",
+     "year": 2025,
+     "why": "https://open.spotify.com/track/7EGMJoXo4KVOMERqSK4f6W release_date 2025-07-16 (album 'Sedam Dana')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2025,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "548": {
+   "a": "Galena, Tea Tairovic",
+   "t": "Abracadabra",
+   "lib": {
+    "y": "2020s",
+    "m": "C",
+    "foreign": false
+   },
+   "signals": [
+    {
+     "src": "yt",
+     "year": 2023,
+     "why": "YouTube Music QXeJdzgdnfc 'Released on: 2023-06-25'"
+    },
+    {
+     "src": "sp",
+     "year": 2023,
+     "why": "https://open.spotify.com/track/4dEkUVNnb3flPRtdknJ1yw release_date 2023-06-25 (album 'Abracadabra')"
+    }
+   ],
+   "era": "2020s",
+   "year": 2023,
+   "era_rule": ">=2 independent signals (sp, yt) within 2 years of the earliest"
+  },
+  "1178": {
+   "a": "Kristali",
+   "t": "Telefoni",
+   "lib": {
+    "y": "2000s",
+    "m": "R",
+    "foreign": false
+   },
+   "signals": []
+  }
+ }
+}

@@ -1,0 +1,2757 @@
+{
+ "_doc": "Proposed tag fixes from web_tags.py v2 (evidence-backed). Applied by djcore.load_library ONLY when env AIDJ_TAG_OVERRIDES=1. Fields: y era, foreign. why/why2 = the checked sources.",
+ "26": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1798141_alisiya-beshe-li-ti-yako-alisia-beshe-li-ti-qko-official-4k-vide",
+  "why2": "https://www.radioveselina.bg/news/8690/alisija-udari-desetkata-s-kombinacija-4-v-1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "27": {
+  "y": "2020s",
+  "why": "https://tidal.com/credits/4024514?roleCategoryFilters=1",
+  "why2": "https://aktualnitenovini.com/alisiya-slozhi-tochka-na-edna-silna-godina-s-edinstvena-video/42303/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "28": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2088111_alisiya-lokumi-alisia-lokumi-official-4k-video-2025#1",
+  "why2": "https://www.radioveselina.bg/news/11370/alisija-izbuhna-s-lokumi",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "33": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1225905_alisiya-cyala-nosh-alisia-ciala-nosht-2020",
+  "why2": "https://music.yandex.com/album/13281614/track/75581460",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "39": {
+  "y": "2020s",
+  "why": "https://hitmixmusic.bg/blog/2021/12/31/%d0%b0%d0%bb%d0%b8%d1%81%d0%b8%d1%8f-%d0%b8-%d0%bb%d0%b5%d0%be-%d0%bf%d0%be%d1%81%d1%80%d0%b5%d1%89%d0%b0%d1%82-2022-%d0%b3%d0%be%d0%b4%d0%b8%d0%bd%d0%b0-%d1%81-%d0%b4%d1%83%d0%b5%d1%82%d0%bd%d0%b0/",
+  "why2": "https://signal.bg/%d0%b0%d0%bb%d0%b8%d1%81%d0%b8%d1%8f-%d0%b8-%d0%bb%d0%b5%d0%be-%d1%80%d0%b0%d0%b7%d1%87%d1%83%d0%b2%d1%81%d1%82%d0%b2%d0%b0%d1%85%d0%b0-%d1%81-%d0%bb%d1%8e%d0%b1%d0%be%d0%b2%d0%bd%d0%be-%d0%be%d0%b1/",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "44": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1134546_alisia-and-toni-storaro-koi-me-sreshtna-s-tebe-tekst-alisiya-i-t",
+  "why2": "https://bgvipnews.eu/author/petarangelovangelov/page/706/",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "45": {
+  "y": "2020s",
+  "why": "https://lupa.bg/news/toni-storaro-poludya-po-alisiya_244732news.html",
+  "why2": "https://www.radioveselina.bg/news/7227/alisija-i-toni-storaro-poludjaha-ot-ljubov",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "54": {
+  "y": "2020s",
+  "why": "https://www.andreasite.eu/%d0%b0%d0%bd%d0%b4%d1%80%d0%b5%d0%b0-%d0%bf%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b0%d0%b2%d0%b8-%d0%bd%d0%be%d0%b2%d0%b8%d1%8f%d1%82-%d1%81%d0%b8-%d1%85%d0%b8%d1%82-%d0%b5%d0%b3%d0%be/#respond",
+  "why2": "https://music.apple.com/ro/album/egoist/1525069171?i=1525069173#1",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "55": {
+  "y": "2010s",
+  "why": "https://de.m.wikipedia.org/wiki/Andrea_(S%C3%A4ngerin)#1",
+  "why2": "https://hitparade.ch/song/Andrea-[BG]/Haide,-opa-886042",
+  "year": 2010,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "58": {
+  "y": "2000s",
+  "why": "https://ipfs.io/ipfs/bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq/wiki/Andrea_discography.html#1",
+  "why2": "https://www.videoclip.bg/watch/1499763_andrea-ogun-v-kruvta-andrea-ogan-v-kravta-promotsiya-ogan-v-krav#1",
+  "year": 2008,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "59": {
+  "y": "2020s",
+  "why": "https://p-news.eu/%d0%b0%d0%bd%d0%b4%d1%80%d0%b5%d0%b0-%d1%89%d0%b5-%d0%bf%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b0%d0%b2%d0%b8-%d0%bd%d0%be%d0%b2%d0%b8%d1%8f-%d1%81%d0%b8-%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82-%d0%bf%d0%be/",
+  "why2": "https://www.qobuz.com/ie-en/interpreter/andrea/87699#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "64": {
+  "y": "2000s",
+  "why": "https://es.wikipedia.org/wiki/Men_si_tarsil#1",
+  "why2": "https://web.archive.org/web/20220611134758/https://de.wikipedia.org/wiki/Andrea_(S%C3%A4ngerin)#1",
+  "year": 2008,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "77": {
+  "y": "2010s",
+  "why": "https://www.slava.bg/news/50527.html",
+  "why2": "https://www.videoclip.bg/watch/209557_PREMIERA-Aneliq-Iskam-te-polydqvam-Oficialno-Video",
+  "year": 2013,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "79": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2065744_aneliya-vlyuben-do-ushi-anelia-vlyuben-do-ushi-official-video-20#1",
+  "why2": "https://fentv.bg/anelia-sas-zashemetyavashta-viziya-v-novoto-si-video/#comments",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "81": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b0%d0%bd%d0%b5%d0%bb%d0%b8%d1%8f-%d0%b5-%d0%b2-%d1%81%d1%82%d0%b8%d1%85%d0%b8%d1%8f%d1%82%d0%b0-%d1%81%d0%b8-%d1%80%d0%b0%d0%b7%d0%bf%d0%b0%d0%bb%d0%b8-%d0%bc%d1%80%d0%b5%d0%b6%d0%b0%d1%82%d0%b0/#comment-47705",
+  "why2": "https://www.videoclip.bg/watch/1984648_aneliya-do-subota-anelia-do-sybota-official-video-2025#1",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "83": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b0%d0%bd%d0%b5%d0%bb%d0%b8%d1%8f-%d0%b8-%d0%b4%d0%b5%d1%81%d0%b8-%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%b2-%d0%b5%d0%b4%d0%b8%d0%bd-%d0%b4%d1%8a%d0%bb%d0%b3%d0%be%d0%be%d1%87%d0%b0%d0%ba%d0%b2%d0%b0/",
+  "why2": "https://www.videoclip.bg/watch/2220238_aneliya-h-desi-slava-vyarno-s-originala-anelia-x-desi-slava-vyar#1",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "85": {
+  "y": "2010s",
+  "why": "https://hotnews.bg/article/2022041509184276378",
+  "why2": "https://signal.bg/%d0%b4%d1%83%d0%b5%d1%82%d0%bd%d0%b0-%d0%bf%d0%b5%d1%81%d0%b5%d0%bd-2012-%d0%b5-%d0%bd%d0%b5-%d0%b8%d1%81%d0%ba%d0%b0%d1%85-%d0%b4%d0%b0-%d1%82%d0%b5-%d0%bd%d0%b0%d1%80%d0%b0%d0%bd%d1%8f/#comments",
+  "year": 2012,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "86": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/artist/3187983-%D0%98%D0%BB%D0%B8%D1%8F%D0%BD/image/SW1hZ2U6MTE1MjE2MTE3#1",
+  "why2": "http://signal.bg/%d1%85%d1%83%d0%b1%d0%b0%d0%b2-%d0%b5-%d0%b6%d0%b8%d0%b2%d0%be%d1%82%d1%8a%d1%82-%d1%81-%d1%80%d0%b0%d0%b9%d0%bd%d0%b0-%d0%bd%d0%b0%d0%b2%d1%80%d1%8a%d1%85-%d0%bf%d1%80%d0%b0%d0%b7%d0%bd%d0%b8/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "88": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/7276/njamash-mene-si-kazaha-anelija-i-konstantin",
+  "why2": "https://sr.wikipedia.org/sr/%D0%90%D0%BD%D0%B5%D0%BB%D0%B8%D1%98%D0%B0_%D0%90%D1%82%D0%B0%D0%BD%D0%B0%D1%81%D0%BE%D0%B2%D0%B0#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "91": {
+  "y": "2020s",
+  "why": "https://music.apple.com/ca/artist/anelia/325174337#1",
+  "why2": "https://signal.bg/%d1%82%d0%be%d0%bf%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d1%8a%d1%82-%d0%b8-%d0%bd%d0%be%d0%b2%d0%be%d0%b8%d0%b7%d0%b3%d1%80%d1%8f%d0%b2%d0%b0%d1%89%d0%b0-%d1%84%d0%be%d0%bb%d0%ba-%d0%b7%d0%b2%d0%b5%d0%b7/",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "93": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2142720_aneliya-x-silvur-sled-100-godini-anelia-x-silver-sled-100-godini#1",
+  "why2": "https://signal.bg/%d0%b0%d0%bd%d0%b5%d0%bb%d0%b8%d1%8f-%d0%b8-%d1%81%d0%b8%d0%bb%d0%b2%d1%8a%d1%80-%d1%81-%d0%b8%d0%b7%d0%bd%d0%b5%d0%bd%d0%b0%d0%b4%d0%b2%d0%b0%d1%89%d0%b0-%d0%be%d0%b1%d1%89%d0%b0-%d0%b8%d0%b7%d0%bf/#back-to-top",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "109": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%bf%d1%80%d0%be%d0%bc%d0%be-%d0%b0%d1%80%d0%b8%d0%b0-%d0%ba%d0%bb%d0%b0%d1%81%d0%b0/",
+  "why2": "https://www.tera-reserve.com/en/artists/aria",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "115": {
+  "y": "2010s",
+  "why": "http://sofiabynight.com/2019/12/21/%d1%85%d0%b8%d1%82%d1%8a%d1%82-%d0%b0%d1%80%d0%b8%d0%b0-%d0%b8%d0%b7%d0%b1%d1%83%d1%85%d0%bd%d0%b0-%d0%b2-%d0%b4%d1%83%d0%b5%d1%82-%d1%81-%d0%b0%d0%bb%d0%b8%d1%81%d0%b8%d1%8f-%d0%bd%d0%be%d0%b2/#respond",
+  "why2": "https://informiran.net/balgariya/alisiya-praznuva-dnes-rozhden-den",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "126": {
+  "y": "2010s",
+  "why": "https://glasnews.bg/goreshto/azis-pusna-pesenta-tsiganche-i-prizova-stiga-tolkova-sram-395943/",
+  "why2": "https://muse.jhu.edu/pub/4/monograph/chapter/3265652#1",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "134": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/label/4645944-Digital-Media-JSC",
+  "why2": "http://www.orpheus-music.com/page.php?id=4211",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "133": {
+  "y": "2010s",
+  "why": "https://www.qobuz.com/se-en/album/motel-azis/ss72vpxyxy6va#1",
+  "why2": "https://pik.bg/%D0%B0%D0%B7%D0%B8%D1%81-%D1%81-%D0%B5%D0%BA%D1%81%D0%BA%D0%BB%D1%83%D0%B7%D0%B8%D0%B2%D0%BD%D0%B0-%D0%B8%D0%B7%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4-%D0%BF%D1%80%D0%B5%D0%B4-%D0%BF%D0%B8%D0%BA-tv-%D0%B7%D0%B0-%D0%BD%D0%BE%D0%B2%D0%B0%D1%82%D0%B0-%D1%81%D0%B8-%D0%BF%D0%B5%D1%81%D0%B5%D0%BD-%D0%BC%D0%BE%D1%82%D0%B5%D0%BB-%D0%B7%D0%B0-%D1%80%D0%B5%D0%BA%D0%BE%D1%80%D0%B4%D0%B0-%D0%BD%D0%B0-%D1%85%D0%B0%D0%B1%D0%B8%D0%B1%D0%B8-%D0%B8%D0%B7%D0%BD%D0%B5%D0%B2-news669460.html",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "137": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/sell/item/3757093699",
+  "why2": "https://www.mystreamcount.com/track/2ipImX16CUj1yJvL177F1I",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "141": {
+  "y": "2010s",
+  "why": "https://www.kinoafisha.info/articles/azisa-iz-skandalnogo-klipa-mrazish-teper-ne-uznat-stal-normalnym-muzhikom_id37626_a14975876/",
+  "why2": "https://news.rambler.ru/starlife/39487669-bylo-stalo-o-chem-seychas-poet-i-kak-vyglyadit-ispolnitel-kompozitsii-mrazish-epatazhnyy-i-derzkiy-azis/",
+  "year": 2011,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "142": {
+  "y": "2010s",
+  "why": "https://bg.wikipedia.org/?diff=7808774#2",
+  "why2": "https://blitz.bg/shoubiznes/gol-model-shashna-azis_news106742.html",
+  "year": 2011,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "146": {
+  "y": "2010s",
+  "why": "https://m.slava.bg/news/55403.html",
+  "why2": "https://hotnews.bg/article/2022041408373991949",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "156": {
+  "y": "2020s",
+  "why": "https://359news.eu/2025/09/19/biser-king-posrestha-noviyat-sezon-s-turbo-hit-parite-daj-mi/",
+  "why2": "https://p-news.eu/biser-king-izstrelya-noviya-si-hit-parite-daj-mi-czeliyat-lyulin-na-kraka-video/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "158": {
+  "y": "2010s",
+  "why": "https://bg.m.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%91%D0%BE%D1%80%D0%B8%D1%81_%D0%94%D0%B0%D0%BB%D0%B8#1",
+  "why2": "https://nova.bg/news/view/2016/05/20/148354/%D0%B0%D0%B7-%D0%B8%D0%B7%D0%B1%D1%80%D0%B0%D1%85-%D0%BD%D0%BE%D0%B2%D0%B0%D1%82%D0%B0-%D0%BF%D0%B5%D1%81%D0%B5%D0%BD-%D0%BD%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D0%B4%D0%B0%D0%BB%D0%B8/",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "159": {
+  "y": "2010s",
+  "why": "https://bg.wikipedia.org/?diff=7051075#5",
+  "why2": "https://hotnews.bg/article/2022041509184984869",
+  "year": 2012,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "160": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Pruskam-honorari-na-Boris-dali-s-live-premiera",
+  "why2": "https://www.qobuz.com/be-nl/album/pruskam-honorari-boris-dali/c3ssupje6mguc",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "161": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d1%89%d0%b5-%d1%81%d0%b8-%d0%b3%d0%be%d0%b2%d0%be%d1%80%d0%b8%d0%bc-%d0%bf%d0%b0%d0%ba-%d0%bd%d0%be%d0%b2%d0%b8%d1%8f%d1%82-%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82-%d0%bd%d0%b0/#comments",
+  "why2": "https://bg.wikipedia.org/?diff=7051075#5",
+  "year": 2014,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "164": {
+  "y": "2010s",
+  "why": "https://hotnews.bg/article/2022041316524040564",
+  "why2": "https://zh-tw.popnable.com/保加利亞/歌手/34-boris-dali/歌曲",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "165": {
+  "y": "2010s",
+  "why": "https://www.dnes.bg/balkanska/2015/12/14/emiliia-na-antidepresanti-i-s-nova-pesen.286467#1",
+  "why2": "https://hotnews.bg/article/2022041323225895304",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "167": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/ko/release/11864276-%D0%91%D0%BE%D1%80%D0%B8%D1%81-%D0%94%D0%B0%D0%BB%D0%B8-%D0%91%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D0%BD%D1%87%D0%B5/image/SW1hZ2U6MzM3ODE3MzY=",
+  "why2": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%93%D0%B0%D0%BB%D0%B5%D0%BD%D0%B0#1",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "174": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/artist/2373560-Stefan-Cvijovi%c4%87-Cvija#1",
+  "why2": "https://music.apple.com/sg/album/mene-to-ne-zanima/1578157412?i=1578157413&at=11l4DB&uo=4#1",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "170": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/artist/3187983-%D0%98%D0%BB%D0%B8%D1%8F%D0%BD?redirected=true#1",
+  "why2": "https://signal.bg/%d1%82%d1%80%d0%b8%d0%be-%d0%b1%d0%b8%d0%ba-%d1%81%d0%b5-%d0%b7%d0%b0%d0%b2%d1%8a%d1%80%d0%bd%d0%b0-%d1%81-%d0%b8%d0%b7%d0%bd%d0%b5%d0%bd%d0%b0%d0%b4%d0%b2%d0%b0%d1%89/#back-to-top",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "188": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Katastrofa-noviyat-lyubim-proekt-v-YouTube",
+  "why2": "https://sr.m.wikipedia.org/sr/%D0%94%D0%B5%D0%BD%D0%B8%D1%81_%D0%A2%D0%B5%D0%BE%D1%84%D0%B8%D0%BA%D0%BE%D0%B2",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "193": {
+  "y": "2010s",
+  "why": "http://signal.bg/%d0%b8-%d1%82%d0%be%d0%b2%d0%b0-%d1%89%d0%b5-%d0%bf%d1%80%d0%b5%d0%b6%d0%b8%d0%b2%d0%b5%d1%8f-%d0%bd%d0%be%d0%b2%d0%b0%d1%82%d0%b0-%d0%b1%d0%b0%d0%bb%d0%b0%d0%b4%d0%b0-%d0%bd%d0%b0/#back-to-top",
+  "why2": "https://hotnews.bg/article/2022041319034759948",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "195": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Mnogo-sum-dobra-zvuchi-za-bulgarite-v-chujbina-tozi-weekend",
+  "why2": "https://pik.bg/%D0%BD%D0%B0%D0%B9-%D1%81%D0%B5%D1%82%D0%BD%D0%B5-%D0%B4%D0%B5%D1%81%D0%B8-%D1%81%D0%BB%D0%B0%D0%B2%D0%B0-%D0%BF%D1%83%D1%81%D0%BD%D0%B0-%D0%BD%D0%BE%D0%B2%D0%B0-%D0%BF%D0%B5%D1%81%D0%B5%D0%BD---%D0%B2%D0%B7%D0%B5-%D1%81%D0%B8-%D0%B4%D1%83%D0%B1%D0%BB%D1%8C%D0%BE%D1%80%D0%BA%D0%B0-%D0%B7%D0%B0-%D1%80%D0%B5%D0%B6%D0%B8%D1%81%D1%8C%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%8F-%D1%81%D0%B8-%D0%B4%D0%B5%D0%B1%D1%8E%D1%82-%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE-news791215.html",
+  "year": 2018,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "196": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b4%d0%b5%d1%81%d0%b8-%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%b4%d0%b0%d0%b4%d0%b5-%d1%81%d1%82%d0%b0%d1%80%d1%82-%d0%bd%d0%b0-%d1%81%d1%83%d0%bf%d0%b5%d1%80-%d0%b7%d0%b0%d0%b1%d0%b0%d0%b2%d0%bb%d0%b5/",
+  "why2": "https://music.apple.com/cn/artist/%D0%B4%D0%B5%D1%81%D0%B8-%D1%81%D0%BB%D0%B0%D0%B2%D0%B0/355854717",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "198": {
+  "y": "2010s",
+  "why": "http://lupa.bg/news/desi-slava-se-zavrashta_6665news.html",
+  "why2": "http://planeta.tv/news/view/Visoka-otsenka-za-Desi-Slava-i-Vtornik-beshe",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "200": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Desi-Slava-s-nagradi-za-Pesen-i-Balada",
+  "why2": "http://folk.bg/article/premiera-desi-slava-s-raztursvashta-balada/324/gallery/seks-horoskop-za-uikenda-29-30-juni/43548/gallery/test-izberete-pulover-a-nie-shte-vi-kazhem-kakvo-shte-vi-napravi-po-silni-prez-zimata-na-2025-g/45357/",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "202": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1695906_desi-slava-dilar-na-lyubov-desi-slava-dilur-na-lyubov-official-v",
+  "why2": "https://www.radioveselina.bg/news/7353/desi-slava-predstavja-dilyr-na-ljubov",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "203": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Desi-Slava-predstavi-I-na-vsichki-kato-tebe",
+  "why2": "https://hotnews.bg/article/2022041319312968732",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "204": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Desi-Slava-posreshta-rozhdenia-si-den-s-nova-pesen",
+  "why2": "https://signal.bg/%d0%b4%d0%b5%d1%81%d0%b8-%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%bf%d0%be%d1%81%d1%80%d0%b5%d1%89%d0%b0-%d1%80%d0%be%d0%b6%d0%b4%d0%b5%d0%bd-%d0%b4%d0%b5%d0%bd-%d0%bd%d0%b5%d1%83%d0%b7%d0%bd%d0%b0%d0%b2/",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "205": {
+  "y": "2010s",
+  "why": "https://sr.wikipedia.org/sr/%D0%94%D0%B5%D1%81%D0%B8_%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0#1",
+  "why2": "https://bulevard.bg/pictures/534/31065/singalat-na-desislava-moyto-zayche",
+  "year": 2014,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "206": {
+  "y": "2020s",
+  "why": "https://bg.m.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B5%D1%81%D0%B8_%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0#2",
+  "why2": "https://www.qobuz.com/at-de/interpreter/desi-slava/4300826?page=1",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "207": {
+  "y": "2020s",
+  "why": "https://bg.wikipedia.org/wiki/%d0%94%d0%b8%d1%81%d0%ba%d0%be%d0%b3%d1%80%d0%b0%d1%84%d0%b8%d1%8f_%d0%bd%d0%b0_%d0%94%d0%b5%d1%81%d0%b8_%d0%a1%d0%bb%d0%b0%d0%b2%d0%b0#2",
+  "why2": "https://www.radioveronika.bg/article/desi-slava-zatvarya-godinata-s-pesen-za-silata-da-pusnesh-minaloto",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "210": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/articles/8972/takyv-e-zhivotyt-izpja-desi-slava",
+  "why2": "https://www.videoclip.bg/watch/1815288_desi-slava-takav-e-zhivotat-desi-slava-takuv-e-zhivotut-official",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "209": {
+  "y": "2020s",
+  "why": "https://hotpressbg.com/%d0%b4%d0%b5%d1%81%d0%b8%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d1%80%d0%b0%d0%b7%d0%ba%d1%80%d0%b8-%d1%87%d0%b0%d1%81%d1%82-%d0%be%d1%82-%d1%82%d0%b5%d0%ba%d1%81%d1%82%d0%b0-%d0%bd%d0%b0-%d1%81/",
+  "why2": "https://sr.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D0%B8_%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0#1",
+  "year": 2020,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "212": {
+  "y": "2020s",
+  "why": "https://trud.bg/a/articles/%D0%B4%D0%B5%D1%81%D0%B8-%D1%81%D0%BB%D0%B0%D0%B2%D0%B0-%D0%B8-%D0%B0%D0%B7%D0%B8%D1%81-%D1%81%D0%B5-%D1%81%D1%8A%D0%B1%D1%80%D0%B0%D1%85%D0%B0-%D1%81%D0%BB%D0%B5%D0%B4-18-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B8",
+  "why2": "https://www.discogs.com/ru/artist/861203-%D0%90%D0%B7%D0%B8%D1%81/image/SW1hZ2U6NDYyNzc5OQ==#1",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "214": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/5678-na-Galin-i-Emanuela-e-nai-gledaniqt-duet-na-2017-v-planetaofficial",
+  "why2": "https://signal.bg/%d0%b2%d1%8a%d0%bb%d0%bd%d0%b0-%d0%be%d1%82-%d1%81%d1%83%d0%bf%d0%b5%d1%80%d0%bb%d0%b0%d1%82%d0%b8%d0%b2%d0%b8-%d0%b7%d0%b0-%d0%b4%d1%83%d0%b5%d1%82%d0%b0-%d0%bd%d0%b0-%d0%b4%d0%b5%d1%81%d0%b8-%d1%81/",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "228": {
+  "y": "2010s",
+  "why": "https://sr.m.wikipedia.org/sr/%D0%94%D0%B5%D1%81%D0%B8%D1%82%D0%B0_(%D0%BF%D0%B5%D0%B2%D0%B0%D1%87%D0%B8%D1%86%D0%B0)",
+  "why2": "https://tidal.com/album/115540473",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "257": {
+  "y": "2010s",
+  "why": "https://www.whosampled.com/DJ-%D0%94%D0%B0%D0%BC%D1%8F%D0%BD/?ob=0",
+  "why2": "https://www.videoclip.bg/latest/page/16709#1",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "258": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ja/release/36971631-DJ-Damyan-Biser-King-%D0%91%D0%B0%D0%BD%D0%BA%D0%BE%D0%BC%D0%B0%D1%82-%D0%BA%D1%8E%D1%87%D0%B5%D0%BA/image/SW1hZ2U6MTQwNjI0Njg4",
+  "why2": "https://www.deezer.com/en/album/427116417",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "259": {
+  "y": "2020s",
+  "why": "https://signal.bg/dj-%d0%b4%d0%b0%d0%bc%d1%8f%d0%bd-%d0%be%d1%82%d0%bd%d0%be%d0%b2%d0%be-%d1%81%d0%b5-%d0%b2%d0%bf%d1%83%d1%81%d0%bd%d0%b0-%d0%b2-%d0%bd%d0%b5%d1%89%d0%be-%d1%81%d1%83%d0%bf%d0%b5%d1%80-%d0%b7%d0%b0/",
+  "why2": "https://www.qobuz.com/fi-en/album/-dj-damyan-and-biser-king-feat-sandrito/na1ok3ej0hubb",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "269": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Fenovete-haresaha-Chuy-me-na-Djena",
+  "why2": "https://www.discogs.com/es/sell/release/20999140?ev=&sort=seller,asc#1",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "278": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1922423_djena-ne-izleze-chovek-dzhena-ne-izleze-chovek-official-video-20#1",
+  "why2": "https://radioveronika.bg/article/ne-izleze-chovek-e-novata-pesen-na-dzhena",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "276": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/S-nov-videoklip-Dzhena-praznuva-14-godini-v-Payner",
+  "why2": "https://tidal.com/album/moyat-nomer/512181808",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "273": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b4%d0%b6%d0%b5%d0%bd%d0%b0-%d1%81-%d0%bd%d0%be%d0%b2%d0%be%d1%82%d0%be-%d1%81%d0%b8-%d0%be%d1%82%d0%ba%d1%80%d0%be%d0%b2%d0%b5%d0%bd%d0%b8%d0%b5-%d0%ba%d0%b0%d0%ba-%d0%b1%d0%be%d0%bb%d0%b8/#comments",
+  "why2": "https://www.qobuz.com/no-en/album/kak-boli-djena/pyw8hz46p0mqa",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "279": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/us/album/949141021",
+  "why2": "https://signal.bg/%d0%b3%d0%b0%d1%84-%d0%b2-youtube-%d0%bf%d1%80%d0%b0%d0%b2%d0%b8-%d0%b3%d0%be%d0%bb%d1%8f%d0%bc-%d0%bf%d1%80%d0%be%d0%b1%d0%bb%d0%b5%d0%bc-%d0%bd%d0%b0-%d0%b4%d0%b6%d0%b5%d0%bd%d0%b0/#jeg_forgotform",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "280": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/fi-en/interpreter/djena/2722195",
+  "why2": "http://planeta.tv/news/show/category/planeta_hd/P24",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "282": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1427062_djena-noshtite-na-teb-mi-uhayat-dzhena-noshite-na-teb-mi-uhayat-#1",
+  "why2": "https://music.apple.com/bg/artist/djena/647848333?uo=2",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "284": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/us/album/335518857",
+  "why2": "http://planeta.tv/news/view/Top-5-na-hitovete-v-PlanetaOfficial-prez-2022",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "283": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/9001/dzhena-vdiga-gradusite-s-otkacheno-vljubeni",
+  "why2": "https://www.radioveronika.bg/article/dzhena-s-lyatno-predlozhenie-otkacheno-vlyubeni",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "291": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Perfektna-vizia-morski-klip-i-poreden-hit-ot-Djena",
+  "why2": "https://tr.wikipedia.org/wiki/Cena#1",
+  "year": 2014,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "296": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Djena-preminava-granitsi-s-Dio-matia-Dve-ochi",
+  "why2": "https://www.radioveronika.bg/article/dzhena-i-sofiya-danezi-se-sybraha-v-duet",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "297": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Marmalad-na-Dzhordan-specheli-fenovete",
+  "why2": "https://tidal.com/album/512097615",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "302": {
+  "y": "2000s",
+  "why": "https://mysound.bg/album/756.html",
+  "why2": "https://www.qobuz.com/dk-en/album/samo-moya-djordan/ey1tymmnevybc",
+  "year": 2007,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "311": {
+  "y": "2010s",
+  "why": "https://sk.popnable.com/bulharsko/spev%C3%A1ci/1099-djordan/piesne?page=2",
+  "why2": "https://signal.bg/%d0%b4%d0%b6%d0%be%d1%80%d0%b4%d0%b0%d0%bd-%d1%84%d0%b8%d0%bd%d0%b0%d0%bb%d0%b8%d0%b7%d0%b8%d1%80%d0%b0-%d0%bd%d0%be%d0%b2-%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82/",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "312": {
+  "y": "2010s",
+  "why": "https://hotnews.bg/article/2022041323100821335",
+  "why2": "https://tidal.com/album/512512813",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "313": {
+  "y": "2010s",
+  "why": "https://www.wikiwand.com/bg/articles/%D0%94%D0%B6%D0%BE%D1%80%D0%B4%D0%B0%D0%BD_(%D0%BF%D0%B5%D0%B2%D0%B5%D1%86)",
+  "why2": "http://planeta.tv/news/view/Djordan-Radvam-se-che-publikata-ozeni-Ne-te-boli",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "320": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%b4%d0%b6%d0%be%d1%80%d0%b4%d0%b0%d0%bd-%d1%84%d0%b5%d0%b9%d1%81%d0%b1%d1%83%d0%ba%d1%8a%d1%82-%d0%bc%d0%b8-%d0%bf%d1%80%d0%b5%d0%b3%d1%80%d1%8f-%d0%be%d1%82-%d0%ba%d0%be%d0%bc%d0%bf%d0%bb%d0%b8/#comments",
+  "why2": "http://planeta.tv/news/view/Djordan-Radvam-se-che-Zlatoto-mi-vi-dokosna-i-q-haresahte-vednaga",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "323": {
+  "y": "2010s",
+  "why": "https://tidal.com/album/%D0%B2%D1%81%D0%B8%D1%87%D0%BA%D0%BE-%D1%81-%D1%82%D0%B5%D0%B1/512096854",
+  "why2": "https://hotnews.bg/article/2022041323474807834",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "328": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%b4%d0%b6%d1%83%d0%bb%d0%b8%d1%8f-%d1%81-%d0%bf%d1%8a%d1%80%d0%b2%d0%b0-%d1%84%d0%be%d1%82%d0%be%d1%81%d0%b5%d1%81%d0%b8%d1%8f-%d0%b2%d0%b8%d0%b6-%d1%81%d0%bd%d0%b8%d0%bc%d0%ba%d0%b8/",
+  "why2": "https://sr.m.wikipedia.org/sr/%D0%8F%D1%83%D0%BB%D0%B8%D1%98%D0%B0_(%D0%BF%D0%B5%D0%B2%D0%B0%D1%87%D0%B8%D1%86%D0%B0)",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "336": {
+  "y": "2010s",
+  "why": "https://www.videoclip.bg/watch/680226_dzhuliya-ft-aneliya-za-mene-krai-si",
+  "why2": "https://www.qobuz.com/fi-en/album/za-mene-kray-si-djulia/g8xh3l57pngua",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "329": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Na-Diavola-jenata-grabna-fenovete",
+  "why2": "https://signal.bg/%d0%b4%d0%b6%d1%83%d0%bb%d0%b8%d1%8f-%d0%bd%d0%b5%d1%89%d0%b0%d1%82%d0%b0-%d1%81%d0%b5-%d0%bf%d0%be%d0%bb%d1%83%d1%87%d0%b8%d1%85%d0%b0-%d1%82%d0%b0%d0%ba%d0%b0-%d0%ba%d0%b0%d0%ba%d1%82%d0%be-%d1%82/",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "338": {
+  "y": "2010s",
+  "why": "https://www.qobuz.com/be-nl/album/op-op-djulia/a422oiyhqfeia",
+  "why2": "https://signal.bg/%d0%b4%d0%b6%d1%83%d0%bb%d0%b8%d1%8f-%d0%b8-%d0%b4%d0%b5%d0%bd%d0%b8%d1%81-%d1%82%d0%b5%d0%be%d1%84%d0%b8%d0%ba%d0%be%d0%b2-%d0%be%d1%82%d0%bf%d1%80%d0%b8%d1%89%d0%b8%d1%85%d0%b0-%d0%b2%d1%8a%d0%bb/",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "339": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/V-glavnite-roli-Dzhulia-i-Kristian-Kirilov",
+  "why2": "https://tidal.com/album/511265089",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "337": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Za-mene-krai-si-na-Djulia-ft-Anelia-sus-silna-zaqvka-za-hit",
+  "why2": "https://www.videoclip.bg/watch/680226_dzhuliya-ft-aneliya-za-mene-krai-si",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "342": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/nay-ludiyat-kupon/510762242",
+  "why2": "https://thebulgarianreporter.eu/2024/09/10/%d0%b4%d0%be%d0%bd-%d0%bc%d0%b0%d1%80%d0%b8%d0%be-%d0%b8-%d0%bd%d0%b0%d1%81%d0%ba%d0%be-%d0%bc%d0%b5%d0%bd%d1%82%d0%b0%d1%82%d0%b0-%d1%81%d0%b5-%d0%b2%d0%bf%d1%83%d1%81%d0%ba%d0%b0%d1%82-%d0%b2/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "340": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Djulia-i-Kristian-Kirilov-s-glavni-roli-v-Ti-si",
+  "why2": "https://www.qobuz.com/fi-en/album/ti-si-djulia-kristian-kirilov/achzazc4ziwrb",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "341": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2138191_don-mario-ft-monkey-diagnoza-lud-don-mario-ft-monkey-diagnoza-lu#1",
+  "why2": "http://planeta.tv/news/view/S-Diagnoza-Lud-Don-Mario-posreshtna-svoya-rozhden-den",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "357": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/bez-analog/514538514",
+  "why2": "https://wikimore.private.coffee/bg.wikipedia.org/wiki/%D0%95%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0?__goaway_challenge=meta-refresh&__goaway_id=63cf69c09db7069ef621dd5c2ce8d3cd#2",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "360": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Emanuela-predstavi-Kazah-ti-predi-Dancing-Stars",
+  "why2": "https://bg.m.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%95%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "359": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2084033",
+  "why2": "https://aktualnitenovini.com/emanuela-s-nova-pesen-i-premierno-video-kam-kasaj/#content",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "363": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Emanuela-dobavi-nov-hit-v-repertoara-si",
+  "why2": "https://www.qobuz.com/fi-en/album/napravo-v-kosha-emanuela/gshcy92q6l3ec",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "364": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/us-en/album/parva-liga-emanuela/p9e5qrb14nheb",
+  "why2": "https://www.deezer.com/en/album/437979497",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "365": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%bf%d1%80%d0%be%d0%bc%d0%be-%d0%b5%d0%bc%d0%b0%d0%bd%d1%83%d0%b5%d0%bb%d0%b0-%d0%bf%d1%80%d0%b5%d0%b4%d0%b0%d1%82%d0%b5%d0%bb/",
+  "why2": "https://www.videoclip.bg/watch/993300_emanuela-predatel-emanuela-predatel-2019",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "366": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/521886324",
+  "why2": "http://planeta.tv/news/view/Sinite-ti-ochi-ni-predstavi-Emanuela",
+  "year": 2025,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "367": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/9449/siromah-novo-predlozhenie-ot-emanuela",
+  "why2": "https://radioveronika.bg/article/emanuela-predstavi-siromah",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "369": {
+  "y": "2020s",
+  "why": "https://music.apple.com/si/artist/emanuela/328119421",
+  "why2": "https://www.radioveselina.bg/articles/7910/emanuela-posveti-pesen-na-ljubimite-svekyrvi",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "370": {
+  "y": "2020s",
+  "why": "https://tracklist.live/discover/labels/Payner/releases?page=4",
+  "why2": "http://signal.bg/%d0%b2%d0%b8%d0%b4%d0%b5%d0%be%d0%ba%d0%bb%d0%b8%d0%bf%d0%be%d0%b2%d0%b5-4-%d1%82%d1%80%d0%b8%d0%bc%d0%b5%d1%81%d0%b5%d1%87%d0%b8%d0%b5-2022/#respond",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "371": {
+  "y": "2020s",
+  "why": "https://popnable.com/bulgaria/songs/468321-emanuela-v-chuzhdite-legla",
+  "why2": "https://www.qobuz.com/gb-en/album/v-chuzhdite-legla-emanuela/vwali0fbpelra",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "372": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Fenovete-Emanuela-svarzva-pop-folka-s-uspeha",
+  "why2": "https://tidal.com/album/511265093",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "373": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Emanuela-zatvardi-poziciite-si-s-Vtori-dom",
+  "why2": "https://www.radioveselina.bg/news/7570/emanuela-stana-barbi-vyv-vtori-dom",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "376": {
+  "y": "2000s",
+  "why": "https://www.qobuz.com/us-en/album/zapoznay-ya-s-men-emanuela/kca7qb5t7lxtb#1",
+  "why2": "https://sr.wikipedia.org/sr-ec/%D0%95%D0%BC%D0%B8%D0%BB%D0%B8%D1%98%D0%B0_%D0%A6%D0%B2%D0%B5%D1%82%D0%BA%D0%BE%D0%B2%D0%B0_%D0%95%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0#1",
+  "year": 2008,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "377": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b5%d0%bc%d0%b0%d0%bd%d1%83%d0%b5%d0%bb%d0%b0-%d1%80%d0%b0%d0%b7%d0%b1%d1%83%d0%bd%d0%b8-%d0%b4%d1%83%d1%85%d0%be%d0%b2%d0%b5%d1%82%d0%b5-%d1%81-%d0%bb%d1%8e%d1%82-%d0%b5%d0%ba%d1%88%d1%8a%d0%bd/",
+  "why2": "https://aktualnitenovini.com/emanuela-s-nov-singal-iznevyara/74845/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "379": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/release/15982998-Emanuela-Gia-%d0%9c%d0%b0%d0%bc%d0%b8%d0%bd%d0%be-%d0%a1%d0%b8%d0%bd%d1%87%d0%b5",
+  "why2": "http://planeta.tv/news/view/Emanuela-Skochih-ot-raz-v-tozi-duet",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "385": {
+  "y": "2020s",
+  "why": "https://signal.bg/%D0%B5%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0-%D0%B8-%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%D1%8F-%D1%81-%D0%B4%D1%8A%D0%BB%D0%B3%D0%BE%D0%BE%D1%87%D0%B0%D0%BA%D0%B2%D0%B0%D0%BD-%D0%B4%D1%83%D0%B5%D1%82/",
+  "why2": "https://tidal.com/album/kam-vratata/510504086",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "384": {
+  "y": "2020s",
+  "why": "https://hotpressbg.com/emanuela-atakuva-lyatoto-s-noviyat-si-hit-trohari/",
+  "why2": "https://aktualnitenovini.com/emanuela-predstavi-trohari-i-obyavi-kraj-na-skukata-video/62492/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "386": {
+  "y": "2020s",
+  "why": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%95%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0#1",
+  "why2": "https://signal.bg/%d0%b5%d0%bc%d0%b0%d0%bd%d1%83%d0%b5%d0%bb%d0%b0-%d0%b8-%d0%b0%d0%bd%d1%82%d0%be%d0%bd%d0%b8%d0%be-%d1%81%d0%b5-%d1%81%d1%8a%d0%b1%d1%80%d0%b0%d1%85%d0%b0-%d0%bd%d0%b0-%d0%b2%d0%b7%d1%80%d0%b8%d0%b2/",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "388": {
+  "y": "2020s",
+  "why": "https://bg.wikipedia.org/wiki/%d0%95%d0%bc%d0%b0%d0%bd%d1%83%d0%b5%d0%bb%d0%b0_(%d0%bf%d0%b5%d0%b2%d0%b8%d1%86%d0%b0)#2",
+  "why2": "https://tidal.com/album/521886053",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "389": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Fenovete-Cialo-liato-shte-se-slusha-Kupih-ti-surce",
+  "why2": "https://www.videoclip.bg/watch/1083685_emanuela-and-djordan-kupih-ti-sartse-emanuela-i-dzhordan-kupih-t",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "391": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/release/15982998-Emanuela-Gia-%d0%9c%d0%b0%d0%bc%d0%b8%d0%bd%d0%be-%d0%a1%d0%b8%d0%bd%d1%87%d0%b5",
+  "why2": "https://hitmixmusic.bg/blog/2020/06/18/gia-%d0%b4%d0%b5%d0%b1%d1%8e%d1%82%d0%b8%d1%80%d0%b0-%d0%bd%d0%b0-%d0%bf%d0%be%d0%bf-%d1%84%d0%be%d0%bb%d0%ba-%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%82%d0%b0-%d0%b2-%d0%b4%d1%83%d0%b5%d1%82-%d1%81-%d0%b5/",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "393": {
+  "y": "2010s",
+  "why": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B6%D0%B8%D0%BD%D0%B0_%D0%A1%D1%82%D0%BE%D0%B5%D0%B2%D0%B0#1",
+  "why2": "https://signal.bg/%d0%b0%d0%ba%d0%be-%d1%89%d0%b5-%d0%b4%d0%b0-%d0%b7%d0%b2%d1%8a%d0%bd%d0%b8%d1%88-%d0%b5-%d0%bd%d0%b0%d0%b9-%d0%b4%d0%be%d0%b1%d1%80%d0%b8%d1%8f%d1%82-%d0%ba%d0%bb%d0%b8%d0%bf-%d0%b7/",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "396": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/510519487",
+  "why2": "http://planeta.tv/news/view/Fenovete-za-Granitsi-Tozi-duet-shte-garmi-v-diskotekite",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "397": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/9708/emanuela-provokira-s-mazaljak",
+  "why2": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%95%D0%BC%D0%B0%D0%BD%D1%83%D0%B5%D0%BB%D0%B0#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "398": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/514539768",
+  "why2": "https://www.deezer.com/en/album/957790391",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "404": {
+  "y": "2010s",
+  "why": "https://hotnews.bg/article/2022041513495964724",
+  "why2": "https://signal.bg/%d0%b4%d0%b2%d0%b5-%d0%bf%d0%b5%d1%81%d0%bd%d0%b8-%d1%81%d1%82%d0%b0%d0%bd%d0%b0%d1%85%d0%b0-%d0%b1%d0%b0%d0%bb%d0%b0%d0%b4%d0%b8%d1%87%d0%b5%d0%bd-%d1%85%d0%b8%d1%82-2011/",
+  "year": 2011,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "405": {
+  "y": "2010s",
+  "why": "https://www.qobuz.com/gb-en/album/smelite-si-imat-vsichko-emilia/w5gtjtxzi3hcc#1",
+  "why2": "https://1000000igr.ru/product/47939/",
+  "year": 2012,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "406": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2138194_emilia-ako-druga-namerish-emiliya-ako-druga-namerish-2026#1",
+  "why2": "https://www.radioveselina.bg/news/11800/dvojna-iznenada-ot-emilija-duet-s-konstantin-i-nov-solov-proekt",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "408": {
+  "y": "2020s",
+  "why": "https://radioveronika.bg/article/emiliya-s-premiera-na-vzemah-davah",
+  "why2": "https://www.radioveselina.bg/news/10863/emilija-iznenada-s-vzemah-davah",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "409": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/29183680-Emilia-Turbulence",
+  "why2": "https://www.qobuz.com/se-en/album/turbulence-emilia/vzvurmpcco23b#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "411": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/29183680-Emilia-Turbulence",
+  "why2": "https://www.videoclip.bg/watch/1737827_emilia-proshtavam-ti-emiliya-proshavam-ti-2023",
+  "year": 2023,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "412": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%be%d1%84%d0%b8%d1%86%d0%b8%d0%b0%d0%bb%d0%bd%d0%be-%d0%be%d1%82-%d0%b5%d0%bc%d0%b8%d0%bb%d0%b8%d1%8f-%d1%81%d0%b1%d1%8a%d1%80%d0%ba%d0%b0-%d0%b0%d0%b4%d1%80%d0%b5%d1%81%d0%b0-%d0%b2%d0%b8/",
+  "why2": "https://www.radioveselina.bg/news/9654/emilija-jahna-tiktok-vylnata-i-napravi-sbyrka-adresa",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "416": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/37246872-%D0%95%D0%BC%D0%B8%D0%BB%D0%B8%D1%8F-x-%D0%94%D0%B5%D0%BD%D0%B8%D1%81-%D0%A2%D0%B5%D0%BE%D1%84%D0%B8%D0%BA%D0%BE%D0%B2-%D0%95%D0%B4%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BE",
+  "why2": "https://www.radioveselina.bg/novini/edinstveno-emilija-i-denis-zaedno-za-posledno",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "417": {
+  "y": "2020s",
+  "why": "https://ladyzone.bg/laifstail/artbox/emilija-za-tretija-si-duet-s-denis-teofikov-pak-shte-se-broish-e-proektat-na-zhivota-mi.html?utm_source=ladyzone&utm_medium=website-desktop&utm_campaign=in_article_slider#1",
+  "why2": "https://www.qobuz.com/dk-en/album/-emilia-denis-teofikov/ywrrml4w24xcc",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "419": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b5%d0%bc%d0%b8%d0%bb%d0%b8%d1%8f-%d0%b8-dj-%d0%b4%d0%b0%d0%bc%d1%8f%d0%bd-%d0%b8%d0%b7%d0%b1%d1%83%d1%85%d0%b2%d0%b0%d1%82-%d0%b2-%d0%bb%d1%83%d0%b4-%d1%81%d0%ba%d0%b0%d0%bd%d0%b4%d0%b0%d0%bb/",
+  "why2": "https://www.videoclip.bg/watch/2246527_emilia-x-dj-damyan-lud-skandal-emiliya-h-dj-damyan-lud-skandal-2#1",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "423": {
+  "y": "2020s",
+  "why": "https://www.radioveronika.bg/article/sedam-dana-sedem-dni-e-novata-pesen-na-emiliya-v-duet-s-emir-dzhulovich#main-menu",
+  "why2": "https://www.qobuz.com/be-nl/album/sedam-dana-emilia-emir-ulovic/i5tjaf9vbg7ma",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "426": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Emilia-v-kolaboratsia-s-tsarya-na-rumanskata-orientalska-muzika",
+  "why2": "https://www.mystreamcount.com/track/1FYv86feACEe9jmzS6bSsP",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "425": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/37247049-Emilia-Fiki-%D0%9D%D0%B0-%D0%B2%D1%81%D0%B8%D1%87%D0%BA%D0%B8%D1%82%D0%B5-%D0%B2-%D1%83%D1%81%D1%82%D0%B0%D1%82%D0%B0",
+  "why2": "http://planeta.tv/news/view/Kategorichen-uspeh-za-Emilia-i-Fiki",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "427": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ja/artist/2626218-%D0%A1%D0%BB%D0%B0%D0%B2%D0%B8-%D0%A2%D1%80%D0%B8%D1%84%D0%BE%D0%BD%D0%BE%D0%B2/image/SW1hZ2U6MjkyNjQ3MzU=#1",
+  "why2": "https://www.radioveselina.bg/news/9345/emilija-i-slavi-trifonov-obedinjavat-sili-v-emocionalna-nova-pesen",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "428": {
+  "y": "2010s",
+  "why": "https://www.deezer.com/en/album/114133592",
+  "why2": "https://hotnews.bg/article/2022041316194545928",
+  "year": 2017,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "429": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/37246890-Emilia-Toni-Storaro-%D0%9E%D1%82%D0%B8%D0%B2%D0%B0%D1%88-%D1%81%D0%B8",
+  "why2": "http://planeta.tv/news/view/Otivash-si-s-originalen-videoklip",
+  "year": 2020,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "434": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/512182136",
+  "why2": "https://signal.bg/%d0%b5%d0%bc%d1%80%d0%b0%d1%85-%d0%be%d0%b1%d1%80%d0%b0-%d0%be%d0%b2%d0%b0%d1%86%d0%b8%d0%b8%d1%82%d0%b5-%d0%bd%d0%b0-%d1%84%d0%b5%d0%bd%d0%be%d0%b2%d0%b5%d1%82%d0%b5/",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "437": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b5%d0%bc%d1%80%d0%b0%d1%85-%d0%be%d0%b1%d1%80%d0%b0-%d0%be%d0%b2%d0%b0%d1%86%d0%b8%d0%b8%d1%82%d0%b5-%d0%bd%d0%b0-%d1%84%d0%b5%d0%bd%d0%be%d0%b2%d0%b5%d1%82%d0%b5/",
+  "why2": "https://tidal.com/album/512182136",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "446": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/ja/album/678061571",
+  "why2": "https://fentv.bg/emrah-i-azis-razbiha-konkurentsiata/#comments",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "447": {
+  "y": "2020s",
+  "why": "https://tidal.com/album/398585426",
+  "why2": "https://www.radioveselina.bg/news/7078/emrah-galena-i-orkestyr-char-se-sybraha-v-ergenyt",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "450": {
+  "y": "2010s",
+  "why": "https://m.slava.bg/news/50217.html",
+  "why2": "https://www.qobuz.com/ca-en/album/leko-leko-erik/t3nj30x5w0pmc",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "451": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%b5%d1%80%d0%b8%d0%ba-%d1%80%d0%b5%d1%88%d0%b8%d1%85-%d0%b4%d0%b0-%d0%be%d0%b1%d1%8a%d1%80%d0%bd%d0%b0-%d0%b2%d0%bd%d0%b8%d0%bc%d0%b0%d0%bd%d0%b8%d0%b5-%d0%bd%d0%b0-%d1%87%d0%b5%d1%80%d0%bd%d0%be/",
+  "why2": "https://www.qobuz.com/fi-en/album/bez-vaprosi-erik/zkhqnmip3mopb#1",
+  "year": 2011,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "454": {
+  "y": "2020s",
+  "why": "https://worldbestsong.com/song/uu6ajl6v-chupki-v-krusta-skibidi-dop-dop-fiki",
+  "why2": "https://www.whosampled.com/song-tag/Pop%20Folk/sampled/?ob=1",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "456": {
+  "y": "2010s",
+  "why": "https://en.m.wikipedia.org/wiki/Fiki#1",
+  "why2": "https://hotnews.bg/article/2022041323411141107",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "459": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/novini/fiki-jivotyt-e-kratyk-i-zatova-trjabva-da-e-sladyk",
+  "why2": "https://www.radioveronika.bg/article/fiki-i-otpusni-se-1-v-nabiraschi-populyarnost-za-muzika-v-youtube",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "460": {
+  "y": "2010s",
+  "why": "https://www.deezer.com/us/album/93078342",
+  "why2": "https://trafficnews.bg/bohemi/fiki-iznenada-nov-videoklip-moreto-137890/#gdpr_politics_roles",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "464": {
+  "y": "2020s",
+  "why": "https://fentv.bg/5801-2/",
+  "why2": "https://signal.bg/%d1%84%d0%b8%d0%ba%d0%b8-%d0%b7%d0%b0-%d0%b4%d0%b0-%d0%bd%d0%b5-%d1%81%d0%b5-%d1%80%d0%b0%d0%b7%d1%85%d0%bb%d0%b0%d0%b1%d0%b8-%d1%80%d0%b0%d0%b1%d0%be%d1%82%d0%b0%d1%82%d0%b0-%d1%81%d1%8a%d0%b2%d1%81/#jeg_forgotform",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "466": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Fiki-Radvam-se-che-Jelezen-stana-lubima-pesen-na-publikata-ot-purviq-den",
+  "why2": "https://en.m.wikipedia.org/wiki/Fiki#1",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "472": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d1%84%d0%b8%d0%ba%d0%b8-%d0%b8-%d0%b0%d0%b7%d0%b8%d1%81-%d0%bf%d1%83%d1%81%d0%bd%d0%b0%d1%85%d0%b0-%d0%bd%d0%be%d0%b2-%d1%80%d0%b0%d0%b7%d0%b1%d0%b8%d0%b2%d0%b0%d1%89-%d1%85%d0%b8%d1%82-%d0%b8/",
+  "why2": "https://diapasonrecords.com/tag/fiki/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "473": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/8216/fiki-i-azis-otnovo-zaedno-v-kazah-ne",
+  "why2": "https://www.plovdiv24.bg/novini/interesno/Fiki-i-Azis-Kazah-Ne-2005050?showmonth=09.2024",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "476": {
+  "y": "2020s",
+  "why": "https://www.marica.bg/lajfstajl/nay-izvestniqt-chalga-pevec-stana-uchitel",
+  "why2": "https://www.kuwo.cn/album_detail/42480403?catalog=yueku2016",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "474": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d1%84%d0%b8%d0%ba%d0%b8-%d0%b8-%d0%b0%d0%b7%d0%b8%d1%81-%d0%b7%d0%b0%d0%bf%d0%bb%d0%b5%d0%bd%d0%b8%d1%85%d0%b0-%d1%81-%d1%88%d0%b5%d0%b4%d1%8c%d0%be%d0%b2%d1%8a%d1%80%d0%b0-%d1%86%d0%b2%d0%b5%d1%82/#comments",
+  "why2": "https://diapasonrecords.com/tag/%d0%be%d1%84%d0%b8%d1%86%d0%b8%d0%b0%d0%bb%d0%bd%d0%b0-%d0%b2%d0%b5%d1%80%d1%81%d0%b8%d1%8f/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "479": {
+  "y": "2010s",
+  "why": "https://kenarova.com/n_125287-%D0%A4%D0%B8%D0%BA%D0%B8-%D0%A1%D1%82%D0%BE%D1%80%D0%B0%D1%80%D0%BE-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0-%D0%BF%D0%B5%D1%81%D0%B5%D0%BD-%D1%81-%D0%94%D0%B6%D0%B5%D0%BD%D0%B0.html?lang=de",
+  "why2": "https://www.videoclip.bg/watch/858512_fiki-ft-djena-kvo-te-barka-fiki-ft-dzhena-kvo-te-brka-2018",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "484": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d1%84%d0%b8%d0%ba%d0%b8-%d1%81%d1%8a%d0%b1%d1%80%d0%b0-%d1%82%d0%b0%d0%bd%d1%86%d1%8c%d0%be%d1%80%d0%b8-%d0%be%d1%82-%d1%86%d1%8f%d0%bb%d0%b0-%d0%b1%d1%8a%d0%bb%d0%b3%d0%b0%d1%80%d0%b8%d1%8f-%d0%b2/#comments",
+  "why2": "https://www.wikidata.org/wiki/Q84362743",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "485": {
+  "y": "2010s",
+  "why": "https://en.wikipedia.org/wiki/Fiki_Storaro#1",
+  "why2": "https://lifestyle.bg/bulgarian/preslava-i-fiki-se-gushkat-s-kucheta-video.html",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "486": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Gore-dolu-na-Fiki-s-rekordna-gledaemost-v-Youtube",
+  "why2": "https://en.wikipedia.org/wiki/Fiki_Storaro#1",
+  "year": 2014,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "498": {
+  "y": "2010s",
+  "why": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%93%D0%B0%D0%BB%D0%B5%D0%BD%D0%B0#1",
+  "why2": "https://signal.bg/%d0%bf%d0%bb%d0%b0%d0%bd%d0%b5%d1%82%d0%b0-%d1%82%d0%b2-%d0%be%d0%b1%d1%8f%d0%b2%d0%b8-%d0%ba%d0%be%d0%b8-%d1%81%d0%b0-%d0%bf%d1%80%d0%b5%d0%bc%d0%b8%d0%b5%d1%80%d0%b8%d1%82%d0%b5-%d0%bd%d0%b0-%d0%ba/#back-to-top",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "499": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bd%d0%b0-%d1%80%d0%be%d0%b6%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%b4%d0%b5%d0%bd-%d0%bd%d0%b0-%d0%b3%d0%b0%d0%bb%d0%b5%d0%bd%d0%b0-top-10-%d1%81-%d0%b3%d0%be%d0%bb%d0%b5%d0%bc%d0%b8%d1%82%d0%b5-%d0%b9/",
+  "why2": "https://www.moosiqs.com/release/2376343-1-100-zhivota-galena",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "496": {
+  "y": "2010s",
+  "why": "https://trud.bg/a/articles/%D0%BB%D1%83%D0%B4%D0%B0-%D0%BF%D0%BE-%D1%82%D0%B5%D0%B1%D0%B5-%D1%81%D1%82%D0%B0%D0%BD%D0%B0-%D1%85%D0%B8%D1%82-%D0%B2-%D1%81%D1%8A%D1%80%D0%B1%D0%B8%D1%8F",
+  "why2": "https://sq.popnable.com/serbis%C3%AB/k%C3%ABng%C3%ABt/146764-gabrijela-pejcev-luda-po-tebe/fitimet",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "514": {
+  "y": "2000s",
+  "why": "https://www.whosampled.com/Galena/?ob=2&sp=2",
+  "why2": "https://botevgrad.com/news/9391/Galena-zasne-klip-kam-Znam-diagnozata/",
+  "year": 2008,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "515": {
+  "y": "2020s",
+  "why": "https://radioveronika.bg/article/galena-kaza-gorchivo-s-nov-singyl",
+  "why2": "https://lupa.bg/news/galena-stana-bulka_239391news.html",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "519": {
+  "y": "2020s",
+  "why": "https://bgvipnews.eu/galena-xx-%d0%b2%d1%81%d0%b8%d1%87%d0%ba%d0%be-%d0%be%d1%82-%d0%ba%d0%be%d0%b5%d1%82%d0%be-%d0%bc%d0%b5%d0%bb%d0%be%d0%bc%d0%b0%d0%bd%d0%b8%d1%82%d0%b5-%d0%b8%d0%bc%d0%b0%d1%85%d0%b0-%d0%bd%d1%83/",
+  "why2": "https://www.mystreamcount.com/track/1i19URHkO0hfawEtZ9JiwO",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "518": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1809668_galena-jalko-galena-zhalko",
+  "why2": "https://www.radioveselina.bg/news/8879/galenaxx-vzrivjavashtata-nova-kompilacija-na-galena",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "522": {
+  "y": "2020s",
+  "why": "https://bg.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%93%D0%B0%D0%BB%D0%B5%D0%BD%D0%B0#1",
+  "why2": "https://www.videoclip.bg/watch/1643113_galena-imeto-ti-galena-imeto-ti",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "523": {
+  "y": "2020s",
+  "why": "https://www.marica.bg/lajfstajl/vijte-kak-galena-otgovori-na-sluhovete-che-se-razdelq-s-galin",
+  "why2": "https://show.blitz.bg/folk/galena-se-zhalva-ot-problemi-s-galin-predstoi-li-razdyala-video#comments",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "525": {
+  "y": "2020s",
+  "why": "https://bgvipnews.eu/galena-xx-%d0%b2%d1%81%d0%b8%d1%87%d0%ba%d0%be-%d0%be%d1%82-%d0%ba%d0%be%d0%b5%d1%82%d0%be-%d0%bc%d0%b5%d0%bb%d0%be%d0%bc%d0%b0%d0%bd%d0%b8%d1%82%d0%b5-%d0%b8%d0%bc%d0%b0%d1%85%d0%b0-%d0%bd%d1%83/",
+  "why2": "https://browse.library.kiwix.org/content/wikipedia_en_all_maxi/Galena_(singer)#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "526": {
+  "y": "2010s",
+  "why": "https://blife.bg/article-37087",
+  "why2": "https://hotnews.bg/article/2022041401263012319",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "527": {
+  "y": "2020s",
+  "why": "https://radioveronika.bg/article/galena-s-nov-singyl-i-videoklip-chuite-i-vizhte-ti-ne-si-za-men",
+  "why2": "https://plovdivmedia.bg/170046.html",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "528": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1809699_galena-tok-po-tyaloto-galena-tok-po-tyaloto",
+  "why2": "http://www.kuwo.cn/play_detail/386773728",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "529": {
+  "y": "2020s",
+  "why": "https://zh-cn.popnable.com/%E4%BF%9D%E5%8A%A0%E5%88%A9%E4%BA%9A/%E6%AD%8C%E6%9B%B2/1074736-galena-ubiy-me",
+  "why2": "https://radioveronika.bg/article/galena-nagoreschi-mrezhata-predstavya-albuma-galenaxx",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "530": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Chestit-rozhden-den-ni-podari-Galena",
+  "why2": "https://www.videoclip.bg/watch/1591907_galena-chestit-rozhden-den-galena-chestit-rozhden-den",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "531": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2364293",
+  "why2": "https://www.deezer.com/sl/artist/5195381",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "533": {
+  "y": "2020s",
+  "why": "https://music.apple.com/bg/album/%D0%BF%D0%BE-%D0%BF%D0%BE-%D0%BF%D0%BE-single/1710611701#1",
+  "why2": "https://www.radioveselina.bg/news/7611/galena-i-azis-zaedno-vinagi-e-po-po-po-i-vinagi-e-hit",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "532": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ru/artist/861203-%D0%90%D0%B7%D0%B8%D1%81/image/SW1hZ2U6NDYyNzc5OQ==#1",
+  "why2": "https://signal.bg/%d0%b3%d0%b0%d0%bb%d0%b5%d0%bd%d0%b0-%d0%b8-%d0%b0%d0%b7%d0%b8%d1%81-%d0%b2%d1%8a%d0%b7%d0%bf%d1%8f%d1%85%d0%b0-%d0%bd%d0%b5%d0%b4%d0%be%d0%b8%d0%b7%d0%b6%d0%b8%d0%b2%d1%8f%d0%bd%d0%b0%d1%82%d0%b0/",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "535": {
+  "y": "2020s",
+  "why": "https://music.apple.com/sg/album/welcome-to-bulgaria/1633955081?i=1633955082&at=11l7nL#1",
+  "why2": "https://www.deezer.com/en/album/334078107",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "539": {
+  "y": "2010s",
+  "why": "https://www.deezer.com/tr/album/120679912",
+  "why2": "https://www.whosampled.com/Galena/?ob=2",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "542": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Galena-pozdravi-shampionite-na-Bulgaria-s-nova-pesen",
+  "why2": "https://www.deezer.com/en/album/229295112",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "546": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/artist/3927812-%D0%93%D0%B0%D0%BB%D0%B5%D0%BD%D0%B0?redirected=true#1",
+  "why2": "https://www.deezer.com/en/album/948354201",
+  "year": 2012,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "545": {
+  "y": "2020s",
+  "why": "https://signal.bg/%D0%B3%D0%B0%D0%BB%D0%B5%D0%BD%D0%B0-%D0%B8-%D0%BF%D1%80%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%B0-%D0%BD%D1%8F%D0%BA%D0%BE%D0%B3%D0%B0-%D1%81%D0%B5-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%85%D0%BC/#respond",
+  "why2": "https://aktualnitenovini.com/istoricheski-duet-sled-10-godini-preslava-i-galena-se-sabraha-v-pesenta-za-nagrada/36990/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "557": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/hu/artist/207210647#1",
+  "why2": "https://www.qobuz.com/br-pt/interpreter/galin/5251327#1",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "558": {
+  "y": "2020s",
+  "why": "https://www.youtube.com/playlist?list=PLOVkRNquXbMrUt8LX3XtpSVz6SWt7cEbK#1",
+  "why2": "https://aktualnitenovini.com/galin-ni-vavlicha-v-nova-muzikalna-igra-video/6379/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "563": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b8%d0%b7%d0%b1%d1%80%d0%b0%d1%85%d1%82%d0%b5-%d0%b7%d0%b2%d1%8a%d0%bd%d1%8f-%d1%82%d0%b8-%d0%b0%d0%bb%d0%be-%d0%bd%d0%b0-%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d0%bd%d0%b0%d0%b9-%d0%b4%d0%be/#back-to-top",
+  "why2": "https://www.deezer.com/sr/album/733648431",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "564": {
+  "y": "2020s",
+  "why": "https://music.apple.com/bg/artist/galin/509475381",
+  "why2": "https://fentv.bg/galin-zavinti-krushkata/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "565": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1961267_galin-kude-si-sega-galin-kade-si-sega-official-4k-video-track-48#1",
+  "why2": "https://www.radioveselina.bg/news/10389/galin-predstavi-porednata-pesen-ot-predstojashtija-si-album",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "568": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/7668/galin-njama-nuzhda-ot-grymki-dumi-i-predvaritelni-reklami",
+  "why2": "https://www.youtube.com/playlist?list=PLOVkRNquXbMrUt8LX3XtpSVz6SWt7cEbK#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "569": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/7005/galin-predstavja-obratno-broene",
+  "why2": "https://music.apple.com/ie/album/%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE-%D0%B1%D1%80%D0%BE%D0%B5%D0%BD%D0%B5/1694815907?i=1694815924#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "572": {
+  "y": "2020s",
+  "why": "https://fentv.bg/galin-obrisuva-zhivota-si-v-pesen/",
+  "why2": "https://www.radioveselina.bg/news/10546/galin-predstavi-88-ot-chupi-barieri",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "574": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d1%81-%d0%bb%d1%83%d0%b4-%d0%b5%d0%ba%d1%81%d0%bf%d0%b5%d1%80%d0%b8%d0%bc%d0%b5%d0%bd%d1%82-%d0%b2-%d0%b8%d0%bc%d0%b5%d1%82%d0%be-%d0%bd%d0%b0-%d0%b8%d1%81%d1%82%d0%b8/#back-to-top",
+  "why2": "https://aktualnitenovini.com/galin-predstavi-chupi-barieri-ot-ednoimenniya-mu-predstoyasth-album-video/16167/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "577": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/ko/release/11784961-%D0%93%D0%B0%D0%BB%D0%B8%D0%BD-Texas-Place",
+  "why2": "https://signal.bg/%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d0%b5-%d0%bf%d1%8a%d1%80%d0%b2%d0%b8%d1%8f%d1%82-%d0%bd%d0%be%d0%bc%d0%b8%d0%bd%d0%b8%d1%80%d0%b0%d0%bd-%d0%b7%d0%b0-%d1%84%d0%be%d0%bb%d0%ba-%d0%b8%d0%b4%d0%be%d0%bb-2/#back-to-top",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "581": {
+  "y": "2020s",
+  "why": "https://fentv.bg/galin-i-azis-zavladyavat-letnite-noshti-s-tazi-diskoteka/",
+  "why2": "https://www.videoclip.bg/watch/2054554",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "587": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d0%bf%d0%be%d1%82%d0%b2%d1%8a%d1%80%d0%b4%d0%b8-%d0%bd%d0%b5%d0%be%d1%87%d0%b0%d0%ba%d0%b2%d0%b0%d0%bd%d0%b0-%d1%80%d0%b0%d0%b7%d0%b4%d1%8f%d0%bb%d0%b0-%d1%80%d0%b0/#back-to-top",
+  "why2": "https://www.videoclip.bg/watch/1473261_galin-x-diona-bivshi-galin-h-diona-bivshi-official-4k-video-2022#1",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "592": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/release/34283590-%d0%93%d0%b0%d0%bb%d0%b8%d0%bd-%d0%a7%d1%83%d0%bf%d0%b8-%d0%91%d0%b0%d1%80%d0%b8%d0%b5%d1%80%d0%b8",
+  "why2": "https://www.radioveselina.bg/news/10330/emilija-i-galin-ima-li-ljubovta-srok-na-godnost",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "593": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2220235_galin-x-fiki-taktika-galin-x-fiki-taktika-official-video-2026#1",
+  "why2": "https://signal.bg/%D0%BD%D0%B5%D0%B2%D1%8A%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D1%82%D0%BE-%D1%81%D1%82%D0%B0%D0%BD%D0%B0-%D1%80%D0%B5%D0%B0%D0%BB%D0%BD%D0%BE%D1%81%D1%82-%D0%B3%D0%B0%D0%BB%D0%B8%D0%BD-%D0%B8-%D1%84/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "598": {
+  "y": "2020s",
+  "why": "https://audiomack.com/alphamusicbulgaria/song/ti-i-az",
+  "why2": "https://www.youtube.com/playlist?list=PLOVkRNquXbMrUt8LX3XtpSVz6SWt7cEbK#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "608": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d0%bd%d0%b0%d0%b9-%d0%b3%d0%be%d0%bb%d1%8f%d0%bc%d0%b0%d1%82%d0%b0-%d0%bc%d0%b8-%d1%81%d0%b8%d0%bb%d0%b0-%d0%b5-%d1%83%d1%81%d0%b5%d1%82%d1%8a%d1%82-%d0%b7%d0%b0/",
+  "why2": "https://hotnews.bg/article/2022041402071377898",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "617": {
+  "y": "2010s",
+  "why": "https://fr.www.deezer.com/en/album/132668612",
+  "why2": "https://www.qobuz.com/fi-en/album/2-3-shota-ilian-boyd/tmw572iqg3meb#1",
+  "year": 2013,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "620": {
+  "y": "2010s",
+  "why": "https://popnable.com/bulgaria/songs/42574-iliyan-dzak-dzak/stats",
+  "why2": "https://www.discogs.com/artist/3187983-%D0%98%D0%BB%D0%B8%D1%8F%D0%BD?redirected=true#1",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "616": {
+  "y": "2020s",
+  "why": "https://tunebat.com/Info/-Ihito/2RfFXsXn6PWnHmSmxBJBFx",
+  "why2": "http://signal.bg/50-%d1%82%d0%b5-%d0%bd%d0%b0%d0%b9-02-06-2024-%d0%bc%d0%be%d0%b9-%d1%81%d0%b8-%d0%bc%d0%b5%d1%80%d0%b0%d0%ba/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "624": {
+  "y": "2000s",
+  "why": "https://www.jiosaavn.com/song/tupalka/MltcXCR5QEY",
+  "why2": "https://www.discogs.com/artist/3187983-%D0%98%D0%BB%D0%B8%D1%8F%D0%BD/image/SW1hZ2U6MTE1MjE2MTE3#1",
+  "year": 2009,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "623": {
+  "y": "2000s",
+  "why": "https://www.wikiwand.com/bg/%D0%98%D0%BB%D0%B8%D1%8F%D0%BD_(%D0%BF%D0%B5%D0%B2%D0%B5%D1%86)#1",
+  "why2": "https://www.videoclip.bg/watch/1086120_ilian-tri-chetiri-iliyan-tri-chetiri-2009",
+  "year": 2009,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "625": {
+  "y": "2010s",
+  "why": "http://folk.bg/article/iliian-s-ofitsialna-premiera-na-zapali/1370/gallery/bogati-i-vljubeni-20-te-naj-bogati-dvojki-v-sveta/36274/article/tova-se-sluchva-vednuzh-na-50-godini-zodiite-nad-koito-shte-se-izlee-vodopad-ot-pari/45398/article/angelski-horoskop-za-17-juli/46780/",
+  "why2": "http://planeta.tv/news/view/Ilian-izbra-lyubovta",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "634": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Ilian-pravi-zaqvka-za-hit-na-esenta-s-Moeto-momiche",
+  "why2": "https://music.bugs.co.kr/album/16400607?wl_ref=list_ab_01_ab",
+  "year": 2015,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "633": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/artist/3187983-%d0%98%d0%bb%d0%b8%d1%8f%d0%bd?layout=sm#1",
+  "why2": "http://planeta.tv/news/view/Iliyan-pokazva-kadar-ot-noviya-si-klip",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "635": {
+  "y": "2010s",
+  "why": "https://www.videoclip.bg/tag?t=iliyan#1",
+  "why2": "https://www.zajenata.bg/%D0%BD%D0%BE%D0%B2%D0%B0-%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2-%D0%B2-%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%B0-%D0%BD%D0%B0-%D0%B8%D0%BB%D0%B8%D0%B0%D0%BD-news107414.html",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "641": {
+  "y": "2010s",
+  "why": "https://tidal.com/album/510503591",
+  "why2": "https://www.deezer.com/pl/album/948355401",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "640": {
+  "y": "2010s",
+  "why": "https://www.slava.bg/news/100082.html",
+  "why2": "https://7dnisofia.bg/archives/37943",
+  "year": 2017,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "658": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%b4%d0%b6%d1%83%d0%bb%d0%b8%d1%8f-%d0%b5-%d0%b4%d0%b5%d1%81%d0%b5%d1%82%d0%b8%d1%8f%d1%82-%d0%bd%d0%be%d0%bc%d0%b8%d0%bd%d0%b8%d1%80%d0%b0%d0%bd-%d0%b7%d0%b0-%d1%84%d0%be%d0%bb%d0%ba-%d0%b8%d0%b4/",
+  "why2": "https://www.qobuz.com/br-pt/interpreter/djulia/4300825#1",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "663": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%ba%d0%b0%d0%bc%d0%b5%d0%bb%d0%b8%d1%8f-%d1%81%d1%8a%d0%be%d0%b1%d1%89%d0%b8-%d0%b4%d1%8a%d0%bb%d0%b3%d0%be-%d1%87%d0%b0%d0%ba%d0%b0%d0%bd%d0%b0-%d0%b2%d0%b5%d1%81%d1%82/",
+  "why2": "https://www.qobuz.com/fi-en/album/-/x2x7lv950a3sb",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "662": {
+  "y": "1990s",
+  "why": "https://www.discogs.com/release/14605011-%d0%9a%d0%b0%d0%bc%d0%b5%d0%bb%d0%b8%d1%8f-%d0%97%d0%bb%d0%b0%d1%82%d0%bd%d0%b0-%d0%a0%d0%b8%d0%b1%d0%ba%d0%b0",
+  "why2": "https://music.apple.com/sg/album/%D0%BB%D1%83%D0%B4%D0%B0-%D0%BF%D0%BE-%D1%82%D0%B5%D0%B1%D0%B5/1477175181?i=1477175367&at=11l7nL#1",
+  "year": 1999,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "665": {
+  "y": "2010s",
+  "why": "https://hotnews.bg/article/2022041316380951103",
+  "why2": "https://bgvoice.com/kameliia-i-gumzata-vliazoha-v-top-3-s-noviia-si-hit",
+  "year": 2017,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "668": {
+  "y": "2020s",
+  "why": "https://explore.band/en/artist/kiara-46374043/release/zakachen?from=discography&view=grid&sort=year_desc&review=medium&types=album,ep&decades=2020-2030",
+  "why2": "http://planeta.tv/news/view/Kiara-pravi-senzacia-v-Spotify",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "666": {
+  "y": "2010s",
+  "why": "https://radioveronika.bg/article/imeto-ti-novata-pesen-na-kameliya",
+  "why2": "https://signal.bg/%d0%ba%d0%b0%d0%bc%d0%b5%d0%bb%d0%b8%d1%8f-%d1%80%d0%b0%d0%b7%d0%b1%d1%80%d0%b0%d1%85-%d1%87%d0%b5-%d0%b6%d0%b8%d0%b2%d0%b8%d1%8f%d1%82-%d1%87%d0%be%d0%b2%d0%b5%d0%ba-%d1%81-%d0%b2%d1%81%d0%b8%d1%87/#comments",
+  "year": 2018,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "669": {
+  "y": "2020s",
+  "why": "https://musicupload.netease.com/m/album?id=400373043",
+  "why2": "https://acharts.co/bulgaria_singles_top_40/2026/42",
+  "year": 2026,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "670": {
+  "y": "2020s",
+  "why": "https://hotpressbg.com/rozhden-den-na-varha-kiara-praznuva-dokato-noviyat-%d1%9d-hit-zavarti-go-garmi-v-klubovete/",
+  "why2": "https://music-tw.line.me/album/7986171",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "671": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d1%81%d0%bb%d0%b5%d0%b4-%d0%b5%d1%80%d0%b3%d0%b5%d0%bd%d1%8a%d1%82-%d0%bb%d1%8e%d0%b1%d0%be%d0%b2-%d0%b2-%d1%80%d0%b0%d1%8f-%d0%ba%d0%b8%d0%b0%d1%80%d0%b0-%d1%81-%d0%b3%d0%be/",
+  "why2": "https://p-news.eu/kiara-izprastha-2025-godina-s-hita-flirtadzhijka/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "672": {
+  "y": "2020s",
+  "why": "https://www.andreasite.eu/andrea_kiara_premiera_bez_koz/#respond",
+  "why2": "https://aktualnitenovini.com/bez-koz-e-tuk-kiara-i-andrea-s-parvi-savmesten-duet-video/30330/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "673": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/release/33818049-Kiara-%D0%9C%D0%B8%D1%81%D0%BB%D0%B8-%D0%BC%D1%83?srsltid=AfmBOorCQoNsWzxuAXvIr7Uk8bVGiOWa7rvrAGiBQSdBIyYBAFY6ytmy",
+  "why2": "https://signal.bg/%d0%ba%d1%80%d0%b0%d1%81%d0%b0%d0%b2%d0%b8%d1%86%d0%b0%d1%82%d0%b0-%d0%ba%d0%b8%d0%b0%d1%80%d0%b0-%d0%be%d1%82-%d0%b5%d1%80%d0%b3%d0%b5%d0%bd%d1%8a%d1%82-%d1%81%d0%b5-%d1%81%d1%8a%d0%b1%d1%80/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "675": {
+  "y": "2010s",
+  "why": "https://www.slava.bg/news/30739.html",
+  "why2": "https://sr.wikipedia.org/sr/%D0%9A%D0%BE%D0%BD%D0%B4%D0%B8%D0%BE",
+  "year": 2011,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "679": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/fi-en/album/konstantin/ny9c4tua0i6aw",
+  "why2": "https://signal.bg/konstantin-s-dramatichna-istoriya-piya-video/",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "688": {
+  "y": "2020s",
+  "why": "https://zh-cn.popnable.com/%E4%BF%9D%E5%8A%A0%E5%88%A9%E4%BA%9A/%E6%AD%8C%E6%9B%B2/256267-konstantin-medi-maynata-ti-sv-valentin",
+  "why2": "https://www.videoclip.bg/watch/1086299_konstantin-and-medi-2020-majnata-ti-sv-valentin-official-video",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "689": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%ba%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd-%d0%b8-%d1%81%d0%be%d1%84%d0%b8-%d0%bc%d0%b0%d1%80%d0%b8%d0%bd%d0%be%d0%b2%d0%b0-%d1%81%d1%8a%d0%b1%d1%80%d0%b0%d1%85%d0%b0-%d0%bf%d0%be/#jeg_forgotform",
+  "why2": "https://www.radioveselina.bg/news/9489/konstantin-i-sofi-marinova-v-porednija-razbivasht-duet",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "690": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/es/album/268756172",
+  "why2": "https://www.qobuz.com/gb-en/album/-feat-sofi-marinova-konstantin/ruf79yd7mmckc#1",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "692": {
+  "y": "2020s",
+  "why": "https://bg.wikipedia.org/wiki/%d0%94%d0%b8%d1%81%d0%ba%d0%be%d0%b3%d1%80%d0%b0%d1%84%d0%b8%d1%8f_%d0%bd%d0%b0_%d0%9a%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd#1",
+  "why2": "http://orpheus-music.com/view.php?id=8599",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "691": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%ba%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd-%d0%bf%d0%be%d1%81%d1%80%d0%b5%d1%89%d0%bd%d0%b0-50-%d0%b8%d1%8f-%d1%81%d0%b8-%d1%80%d0%be%d0%b6%d0%b4%d0%b5%d0%bd-%d0%b4%d0%b5%d0%bd/",
+  "why2": "http://www.orpheus-music.com/view.php?id=8775",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "700": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1366949_galena-krisko-trapkata-galena-i-krisko-trupkata2021#1",
+  "why2": "https://lt.popnable.com/bulgarija/dainas/503282-krisko-galena-trapkata",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "698": {
+  "y": "2020s",
+  "why": "https://trafficnews.bg/bohemi/kyuchekat-krisko-i-galena-retro-prepratka-kam-zorata-folka-193241/",
+  "why2": "https://www.qobuz.com/ie-en/label/krisko-2/download-streaming-albums/9942522#1",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "701": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%ba%d1%80%d0%b8%d1%81%d0%ba%d0%be-%d0%b8-%d0%ba%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd-%d0%b8%d0%b7%d0%b1%d1%83%d1%85%d0%b2%d0%b0%d1%82-%d1%81-%d1%88%d0%b5%d0%bc%d0%b5%d1%82%d0%b5/#comments",
+  "why2": "https://bg.wikipedia.org/wiki/%d0%94%d0%b8%d1%81%d0%ba%d0%be%d0%b3%d1%80%d0%b0%d1%84%d0%b8%d1%8f_%d0%bd%d0%b0_%d0%9a%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "703": {
+  "y": "2020s",
+  "why": "https://www.plovdiv24.bg/novini/interesno/Chestito-na-Krisko-2963908",
+  "why2": "https://www.videoclip.bg/watch/1266223_krisko-ft-toni-storaro-greshna-si-official-video",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "711": {
+  "y": "2010s",
+  "why": "http://folk.bg/article/obicham-te-naj-noviiat-duet-ot-aneliia-i-krum/1153/article/spri-da-tursish-ljubovta-tam-kudeto-ia-niama/33630/gallery/svetut-v-kojto-zhiveem-14-primera-za-suvremennoto-obshtestvo/33570/gallery/15-te-naj-dobri-filmovi-istorii-na-21-vi-vek/35166/gallery/vragovete-na-dietata-12-hrani-koito-vi-prechat-da-otslabnete/35699/article/samsung-galaxy-z-flip7-telefonut-kojto-sguva-granitsi-i-razguva-mechti/47101/",
+  "why2": "https://tr.wikipedia.org/wiki/Krum_(Bulgar_%C5%9Fark%C4%B1c%C4%B1)#1",
+  "year": 2018,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "717": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bb%d0%b8%d0%b4%d0%b8%d1%8f-%d0%be%d1%82%d0%b2%d1%8f-%d1%81-%d0%be%d1%82%d0%ba%d1%80%d0%be%d0%b2%d0%b5%d0%bd%d0%b8%d0%b5-%d0%b7%d0%b0-%d0%b3%d0%be%d1%80%d0%b4%d0%b5%d0%bb%d0%b8%d0%b2%d0%b0%d1%82/#comments",
+  "why2": "https://sr.m.wikipedia.org/sr-ec/%D0%9B%D0%B8%D0%B4%D0%B8%D1%98%D0%B0_(%D0%BF%D0%B5%D0%B2%D0%B0%D1%87%D0%B8%D1%86%D0%B0)",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "718": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d1%82%d0%b0%d0%ba%d1%8a%d0%b2-%d0%ba%d0%bb%d0%b8%d0%bf-%d0%bd%d0%b5-%d0%b1%d0%b5%d1%88%d0%b5-%d0%bf%d1%80%d0%b0%d0%b2%d0%b5%d0%bd-%d0%b2-%d0%bf%d0%be%d0%bf%d1%84%d0%be%d0%bb%d0%ba%d0%b0-%d0%bb%d0%b8/#p190668",
+  "why2": "https://aktualnitenovini.com/maturata-novata-pesen-na-lidiya-e-himn-na-abiturientite-video/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "719": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bb%d0%b8%d0%b4%d0%b8%d1%8f-%d0%bd%d0%b5%d0%ba%d0%b0-%d0%b7%d0%b0%d0%b1%d1%80%d0%b0%d0%b2%d1%8f-%d1%82%d0%be%d0%b7%d0%b8-%d0%bf%d1%8a%d1%82-%d0%b8%d0%b7%d0%b1%d0%b8%d1%80%d0%b0%d0%bc-%d0%b4/#comments",
+  "why2": "https://telegraph.bg/svetski/novini/zaradi-zverstvoto-s-debora-lidiia-s-pesen-za-domashnoto-nasilie.-liubovta-ne-te-osyzhda-ne-te-zaplashva-i-ne-te-kara-da-se-strahuvash-ot-neia-kazva-pevicata-video-385447",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "720": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/9596/ostavash-sam-novo-predlozhenie-ot-lidija",
+  "why2": "https://www.videoclip.bg/watch/1868388_lidiya-ostavash-sam-official-4k-video-2024",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "728": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%bf%d0%be%d0%bf%d1%84%d0%be%d0%bb%d0%ba-%d1%85%d0%b8%d1%82-2019-%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%bf%d0%b8%d1%8f%d0%bd/#back-to-top",
+  "why2": "https://wp.m.bing.com/videos/search?q=Desita&FORM=HDRSC3#1",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "732": {
+  "y": "2020s",
+  "why": "https://hitmixmusic.bg/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/page/17/",
+  "why2": "https://www.discogs.com/release/23056421-Lorena-%D0%A7%D0%B5%D1%80%D0%BD%D0%B0-%D0%9E%D1%80%D1%85%D0%B8%D0%B4%D0%B5%D1%8F",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "736": {
+  "y": "2020s",
+  "why": "https://hitmixmusic.bg/blog/author/filipaleksov/page/2/",
+  "why2": "https://estradaworld.com/?p=314",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "737": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/en/album/521734722",
+  "why2": "https://www.videoclip.bg/watch/1733055_lorena-dadoh-ti-vsichko-lorena-dadoh-ti-vsichko",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "739": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/artist/6340583-%D0%9B%D0%BE%D1%80%D0%B5%D0%BD%D0%B0/image/SW1hZ2U6MTE3NDMyMDI0#1",
+  "why2": "https://www.radioveselina.bg/news/8606/lorena-predstavja-za-posleden-pyt",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "740": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/artist/6340583-%D0%9B%D0%BE%D1%80%D0%B5%D0%BD%D0%B0/image/SW1hZ2U6OTA2NTg4MDc=#1",
+  "why2": "https://www.deezer.com/en/album/470225995",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "741": {
+  "y": "2020s",
+  "why": "https://aktualnitenovini.com/znam-che-si-mi-fen-ot-lorena-video/1944/",
+  "why2": "https://www.discogs.com/artist/6340583-%D0%9B%D0%BE%D1%80%D0%B5%D0%BD%D0%B0/image/SW1hZ2U6MTE3NDMyMDI0#1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "743": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/artist/6340583-%D0%9B%D0%BE%D1%80%D0%B5%D0%BD%D0%B0/image/SW1hZ2U6OTA2NTg4MDc=#1",
+  "why2": "https://p-news.eu/lorena-predstavi-kradecz-na-vreme-stilen-i-chuvstven-leten-hit/#content",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "744": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/6702/lorena-ako-shte-e-ljubov-da-e-na-ryba",
+  "why2": "https://signal.bg/%d0%bb%d0%be%d1%80%d0%b5%d0%bd%d0%b0-%d1%81%d0%b2%d0%b0%d0%bb%d0%b8-%d0%b3%d0%b0%d0%bb%d0%b8%d0%bd-%d0%b8%d0%b7%d0%bd%d0%b5%d0%bd%d0%b0%d0%b4%d0%b2%d0%b0%d1%89%d0%be-%d1%81-%d0%ba%d1%83%d0%bf%d0%b8/",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "745": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bb%d0%be%d1%80%d0%b5%d0%bd%d0%b0-%d1%80%d0%b0%d0%b7%d0%ba%d0%b0%d0%b7%d0%b2%d0%b0-%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d0%b8-%d1%81-%d1%87%d0%b5%d1%80%d0%bd%d0%b0-%d0%be%d1%80%d1%85%d0%b8%d0%b4/",
+  "why2": "https://www.videoclip.bg/watch/1274952_lorena-cherna-orhideya-lorena-cherna-orhideya-official-video-202",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "747": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%b4%d0%b5%d1%81%d0%b8-%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%b8-%d0%bb%d0%be%d1%80%d0%b5%d0%bd%d0%b0-%d0%b0%d1%82%d0%b0%d0%ba%d1%83%d0%b2%d0%b0%d1%82-%d1%81-%d0%b4%d1%83%d0%b5%d1%82-%d0%bd%d0%b0/#comments",
+  "why2": "https://hitmixmusic.bg/blog/2021/11/30/%d0%b7%d0%b2%d0%b5%d0%b7%d0%b4%d0%bd%d0%b0%d1%82%d0%b0-%d0%ba%d0%be%d0%bb%d0%b0%d0%b1%d0%be%d1%80%d0%b0%d1%86%d0%b8%d1%8f-%d0%bc%d0%b5%d0%b6%d0%b4%d1%83-%d0%b4%d0%b5%d1%81%d0%b8-%d1%81%d0%bb%d0%b0/#respond",
+  "year": 2021,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "752": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/au-en/album/kravata-lola-malena/aml7n9iqo6vzb#1",
+  "why2": "https://zh-cn.popnable.com/保加利亚/歌手/85812-malena/歌曲",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "753": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/fr/artist/3919306-%d0%9c%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-3#1",
+  "why2": "https://signal.bg/%d0%bc%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-%d1%81-%d0%bd%d0%be%d0%b2%d0%b0-%d0%bf%d0%b5%d1%81%d0%b5%d0%bd-%d0%be%d1%82-%d0%be%d1%86%d0%ba%d0%be-%d0%b0%d0%ba%d0%be-%d1%89%d0%b5-%d0%b4%d0%b0/",
+  "year": 2013,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "751": {
+  "y": "2020s",
+  "why": "https://sg.music.163.com/album?id=156270005",
+  "why2": "https://www.radioveselina.bg/news/6320/maksim-vyzrodi-edin-ot-zlatnite-si-retro-hitove",
+  "year": 2022,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "754": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/fr/artist/3919306-%d0%9c%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-3#1",
+  "why2": "https://www.videoclip.bg/watch/2015058_malina-situatsiya-malina-situaciya-2010",
+  "year": 2010,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "756": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/fr/artist/3919306-%d0%9c%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-3#1",
+  "why2": "https://hotnews.bg/article/2022041415244048965",
+  "year": 2013,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "755": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/fr/artist/3919306-%d0%9c%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-3#1",
+  "why2": "https://popnable.com/bulgaria/artists/54-malina/songs?filter=officialVideos",
+  "year": 2012,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "757": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/release/36514798-Malina-Azis-DJ-Damyan-Sali-Okka-%d0%94%d0%b8%d0%b0%d0%bc%d0%b0%d0%bd%d1%82%d0%b8-%d0%b8-%d0%bf%d0%b0%d1%80%d0%b8",
+  "why2": "https://signal.bg/%d0%b4%d0%b8%d0%b0%d0%bc%d0%b0%d0%bd%d1%82%d0%b8-%d0%b8-%d0%bf%d0%b0%d1%80%d0%b8-%d1%81%d0%b2%d1%8a%d1%80%d0%b7%d0%b0%d1%85%d0%b0-%d0%bc%d0%b0%d0%bb%d0%b8%d0%bd%d0%b0-%d0%b0%d0%b7%d0%b8%d1%81-%d0%b8/",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "760": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Kato-za-posledno-na-36-Maria-zasne-noviya-si-klip",
+  "why2": "http://folk.bg/topic/da-me-gali/614/",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "763": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/us/album/345162117",
+  "why2": "https://www.radioveselina.bg/novini/marija-se-zavryshta-udarno-s-shte-te-pobyrkam",
+  "year": 2022,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "764": {
+  "y": "2020s",
+  "why": "https://is.popnable.com/b%C3%BAlgar%C3%ADa/l%C3%B6g/1252613-maria-bali-bali-dubai",
+  "why2": "https://www.radioveselina.bg/news/10571/marija-v-novija-si-proekt-s-kosti-pejkata-v-parka-e-po-zhelana-ot-bali-dubaj-shanhaj",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "769": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1889508_malka-cherna-roklya",
+  "why2": "https://www.whosampled.com/song-tag/Pop%20Folk/11/?ob=1",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "781": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ja/release/36971367-Medi-%D0%96%D0%B5%D0%BD%D0%B0-%D0%BC%D0%B5%D1%87%D1%82%D0%B0/image/SW1hZ2U6MTQwNjIzNjI2",
+  "why2": "https://aktualnitenovini.com/medi-se-buntuva-sresthu-komersialnata-krasota-v-novatata-si-pesen-zhena-mechta-video/29598/",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "784": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/7928/zdrasti-pesenta-na-medi-za-ljubovta-kojato-ostava-zavinagi",
+  "why2": "https://tidal.com/album/429557172",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "785": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/nz-en/album/medi/b6tdn675srvuc",
+  "why2": "https://signal.bg/50-%d1%82%d0%b5-%d0%bd%d0%b0%d0%b9-20-11-2022/#comments",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "786": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/10250/ljubovta-na-zhivota-mi-naj-lichnata-pesen-na-medi",
+  "why2": "https://www.qobuz.com/no-en/album/-medi/wy4xq92nrslea",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "788": {
+  "y": "2020s",
+  "why": "https://1chas.bg/%d0%bc%d0%b5%d0%b4%d0%b8-%d0%b7%d0%b0%d1%80%d0%b0%d0%b4%d0%b2%d0%b0-%d1%84%d0%b5%d0%bd%d0%be%d0%b2%d0%b5%d1%82%d0%b5-%d1%81%d0%b8-%d1%81-%d0%bd%d0%be%d0%b2%d0%b0-%d0%bf%d0%b5%d1%81%d0%b5%d0%bd-%d0%b7/",
+  "why2": "https://news24sofia.eu/medi-pusna-nova-pesen-navrukh-novata-godina-video/",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "789": {
+  "y": "2020s",
+  "why": "https://hitmixmusic.bg/blog/2020/10/09/%d0%bc%d0%b5%d0%b4%d0%b8-%d0%be%d1%82%d0%b1%d0%b5%d0%bb%d1%8f%d0%b7%d0%b0-%d0%b5%d0%b4%d0%bd%d0%b0-%d0%b3%d0%be%d0%b4%d0%b8%d0%bd%d0%b0-%d0%bd%d0%b0-%d0%bc%d1%83%d0%b7%d0%b8%d0%ba%d0%b0%d0%bb%d0%bd/#respond",
+  "why2": "https://tidal.com/album/429557244",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "790": {
+  "y": "2020s",
+  "why": "https://fentv.bg/%d0%bc%d0%b5%d0%b4%d0%b8-%d0%bf%d1%80%d0%b5%d0%b4%d0%b8%d0%b7%d0%b2%d0%b8%d0%ba%d0%b0-%d0%b8%d1%81%d1%82%d0%b8%d0%bd%d1%81%d0%ba%d0%b8-%d0%b1%d1%83%d0%bc-%d1%81-%d0%be%d0%b1%d0%b8%d1%87%d0%b0/#comments",
+  "why2": "https://www.radioveselina.bg/news/7277/medi-izpja-obicham-te-ti-mene-ne",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "791": {
+  "y": "2020s",
+  "why": "https://aktualnitenovini.com/medi-izprastha-godinata-s-nova-pesen-pitash-li-me-video/41870/",
+  "why2": "https://www.radioveselina.bg/articles/11621/medi-dade-ton-na-praznicite-s-pitash-li-me",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "794": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bc%d0%b5%d0%b4%d0%b8-%d1%80%d0%b0%d0%b7%d1%82%d0%be%d0%bf%d0%b8-%d1%81%d1%8a%d1%80%d1%86%d0%b0%d1%82%d0%b0-%d1%81%d1%8a%d1%81-%d1%81%d0%b8%d0%bb%d0%bd%d0%be-%d0%b2%d1%8a%d0%b7%d0%b4%d0%b5%d0%b9/",
+  "why2": "https://www.videoclip.bg/watch/2280959_medi-serenada-medi-serenada",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "796": {
+  "y": "2010s",
+  "why": "https://wp.m.bing.com/videos/search?q=Desita&FORM=HDRSC3#1",
+  "why2": "https://tidal.com/album/429557236#showCookieOptions",
+  "year": 2019,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "799": {
+  "y": "1990s",
+  "why": "https://namoreto.bg/medi-i-sofi-marinova-vazrodiha-hita-stari-rani-video/",
+  "why2": "https://www.radioveselina.bg/news/6719/sofi-marinova-i-medi-vyzrodiha-stari-rani",
+  "year": 1997,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "800": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1992092_tsvetina-mega-riko-bend-mrusna-pesen-2-cvetina-i-mega-riko-bend-#1",
+  "why2": "https://www.qobuz.com/fi-en/album/-2-mega-riko-band-tsvetina/wgkw4913h0r7a",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "812": {
+  "y": "2010s",
+  "why": "https://signal.bg/%d0%bf%d1%80%d0%be%d0%bc%d0%be-%d0%bc%d0%b8%d0%bb%d0%ba%d0%be-%d0%ba%d0%b0%d0%bb%d0%b0%d0%b9%d0%b4%d0%b6%d0%b8%d0%b5%d0%b2-ft-%d0%b0%d1%80%d0%ba%d0%b0%d0%bd-%d1%82%d0%be%d0%bf-%d1%81%d0%b8-%d0%bc/",
+  "why2": "http://planeta.tv/news/view/Top-si-mi-ot-Milko-Kalaidjiev-za-Preslava",
+  "year": 2018,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "809": {
+  "y": "2000s",
+  "why": "https://www.discogs.com/release/20782039-%D0%9C%D0%B8%D0%BB%D0%BA%D0%BE-%D0%9A%D0%B0%D0%BB%D0%B0%D0%B9%D0%B4%D0%B6%D0%B8%D0%B5%D0%B2-%D0%97%D0%B0-%D0%94%D0%B0-%D0%A2%D0%B5-%D0%97%D0%B0%D0%B1%D1%80%D0%B0%D0%B2%D1%8F?srsltid=AfmBOop8zmy6-QywzZDSUd7IfnyT2a3_DbwO6VVPeCAbhFpM-EFdfz8T",
+  "why2": "https://signal.bg/%d0%bc%d0%b8%d0%bb%d0%ba%d0%be-%d0%ba%d0%b0%d0%bb%d0%b0%d0%b9%d0%b4%d0%b6%d0%b8%d0%b5%d0%b2-%d1%82%d0%b0%d0%b7%d0%b8-%d0%b3%d0%be%d0%b4%d0%b8%d0%bd%d0%b0-%d0%bf%d1%80%d0%b0%d0%b2%d1%8f-%d0%b0%d0%bb/#comments",
+  "year": 2009,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "813": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Milko-Kalaidjiev-atakuva-lqtoto-s-Haide-v-Paynera",
+  "why2": "https://www.videoclip.bg/watch/606950_milko-kalaydzhiev-and-arkan-hayde-v-paynera-milko-kalaidzhiev-i-",
+  "year": 2016,
+  "was": {
+   "y": "2020s"
+  }
+ },
+ "817": {
+  "y": "2020s",
+  "why": "https://radioveronika.bg/article/milko-kalaidzhiev-i-sasho-karakashev-peyat-bomba-si",
+  "why2": "https://www.deezer.com/bg/artist/59418332",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "831": {
+  "y": "2020s",
+  "why": "https://vidiq.com/youtube-stats/channel/@rushenmusic/videos/wL_p6Js68x4/",
+  "why2": "https://www.deezer.com/tr/album/504982951",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "836": {
+  "y": "2010s",
+  "why": "https://www.deezer.com/en/album/110168342",
+  "why2": "http://planeta.tv/news/view/preslava-izprashtam-edna-mnogo-shtastliva-godina",
+  "year": 2014,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "837": {
+  "y": "2010s",
+  "why": "https://bg.wikipedia.org/?diff=8280563#3",
+  "why2": "https://music.apple.com/sg/album/%D0%B0%D0%BC%D0%B0%D1%82%D1%8C%D0%BE%D1%80%D0%BA%D0%B0-single/1367994478?at=1000lNCS&ct=FFM_4605a0e3379d4f2bd3899b3b1bed1b3f&ls=1#1",
+  "year": 2015,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "838": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/us/album/438736877",
+  "why2": "https://www.videoclip.bg/watch/1659180_preslava-balkansko-za-razkosh-preslava-balkansko-za-razkosh",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "840": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/news/10326/novata-pesen-na-preslava-dokosva-syrceto-i-hvashta-za-gyrloto",
+  "why2": "https://www.qobuz.com/ch-de/interpreter/preslava/5116845",
+  "year": 2025,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "841": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Preslava-predstavi-klip-na-Bez-teb",
+  "why2": "https://hotnews.bg/article/2022041319103813498",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "839": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Beden-v-sartseto-nomer-1-v-sartsata-na-fenovete",
+  "why2": "https://trud.bg/a/articles/%D0%BF%D1%80%D0%B5%D1%81%D0%BB%D0%B2%D0%B0-%D0%BE%D1%82%D0%BA%D1%80%D0%B8-%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D0%B0-%D1%81-%D0%B1%D0%B5%D0%B4%D0%B5%D0%BD-%D0%B2-%D1%81%D1%8A%D1%80%D1%86%D0%B5%D1%82%D0%BE",
+  "year": 2020,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "842": {
+  "y": "2010s",
+  "why": "https://www.avtora.com/preslava-sabra-nad-400-000-gledaniia-v-youtube-za-dva-dni-s-chupliva-i-vliubena",
+  "why2": "https://bg.wikipedia.org/?diff=8280563#3",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "844": {
+  "y": "2020s",
+  "why": "https://vi.popnable.com/bungari/b%C3%A0i-h%C3%A1t/1032875-preslava-da-i-prisedne",
+  "why2": "https://www.videoclip.bg/watch/1787477_preslava-da-i-prisedne-preslava-da-prisedne-2024",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "843": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Golemite-hitove-na-Preslava-v-Top-10-Planeta-4K",
+  "why2": "https://signal.bg/%d0%bf%d1%80%d0%be%d0%bc%d0%be-%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%b4%d0%b0-%d0%b3%d0%be%d1%80%d0%b8-%d0%b2-%d0%bb%d1%8e%d0%b1%d0%be%d0%b2/",
+  "year": 2018,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "850": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/en/album/379344717",
+  "why2": "https://signal.bg/%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%b8%d0%b7%d0%bd%d0%b5%d0%bd%d0%b0%d0%b4%d0%b0-%d1%81-%d0%bd%d0%be%d0%b2-%d1%85%d0%b8%d1%82-%d0%bc%d1%8a%d0%bb%d1%87%d0%b5%d1%82%d0%b5-%d1%81%d0%b8/",
+  "year": 2022,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "855": {
+  "y": "2010s",
+  "why": "http://folk.bg/article/na-pazara-e-noviiat-album-na-preslava-da-gori-v-ljubov/1520/gallery/pomnite-li-naj-krasivoto-momichentse-v-sveta-samo-da-ia-vidite-dnes-snimki/39332/article/psiholozi-obiasniavat-zashto-muzhete-si-padat-po-mamcheta/46737/",
+  "why2": "https://trud.bg/a/articles/%D0%BF%D1%80%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%B0-%D0%B3%D0%BB%D0%B5%D0%B7%D0%B8-%D1%84%D0%B5%D0%BD%D0%BE%D0%B2%D0%B5%D1%82%D0%B5-%D1%81%D0%B8-%D1%81-%D0%BF%D0%B5%D1%82-%D0%BD%D0%BE%D0%B2%D0%B8-%D0%BF#1",
+  "year": 2019,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "856": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1868196_preslava-ne-vdigaj-2024",
+  "why2": "https://www.qobuz.com/nz-en/album/ne-vdigay-preslava/dgmxw3k3ctssc",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "865": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1866767_preslava-s-nervite-sum-zle-2024",
+  "why2": "https://www.radioveselina.bg/news/9586/preslava-predupredi-terenyt-e-zaet",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "861": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1864240_preslava-pismo-2024",
+  "why2": "https://www.radioveselina.bg/news/9558/pismo-novata-raztyrsvashta-balada-na-preslava",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "866": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/tr/album/623991741",
+  "why2": "https://signal.bg/%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d1%81%d0%b5-%d0%b2%d1%8a%d1%80%d0%bd%d0%b0-%d0%bf%d1%80%d0%b8-%d1%85%d0%b8%d1%82%d0%bc%d0%b5%d0%b9%d0%ba%d1%8a%d1%80%d0%b0-%d0%b4%d1%80%d0%b0%d0%b3/",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "867": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ja/release/29803612-Preslava-%D0%A3%D0%BB%D0%B8%D1%86%D0%B0%D1%82%D0%B0-",
+  "why2": "https://music.apple.com/sg/album/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%D1%82%D0%B0-single/1716741885?at=1000lNCS&ct=FFM_cf8ab06a22a56213d01a40593b2cf435&ls=1#1",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "868": {
+  "y": "2020s",
+  "why": "https://zapernik.com/170057/preslava-zasne-videoklip-v-minna-direkcziya-snimki-i-video/#mh-comments",
+  "why2": "https://de.popnable.com/bulgarien/lieder/1159276-preslava-veshtitsa",
+  "year": 2024,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "869": {
+  "y": "2000s",
+  "why": "https://de.m.wikipedia.org/wiki/Preslava#1",
+  "why2": "https://haskovo.net/index.php/news/27191/preslava-piek-namali-biusta-si",
+  "year": 2007,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "873": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d0%b0-%d0%bc%d0%bd%d0%be%d0%b3%d0%be-%d0%bb%d1%8f%d1%82%d0%bd%d0%be-%d0%bc%d0%bd%d0%be%d0%b3%d0%be-%d1%84%d1%80%d0%b5%d0%bd%d1%81%d0%ba%d0%be-%d0%b8-%d1%81/",
+  "why2": "https://www.deezer.com/ar/album/1013442641",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "875": {
+  "y": "2020s",
+  "why": "https://www.qobuz.com/ch-de/interpreter/preslava/5116845",
+  "why2": "https://www.radioveselina.bg/news/7141/preslava-i-aristos-konstantinu-se-sybraha-za-spomeni",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "874": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1676507_preslava-aristos-constantinou-spomeni-preslava-aristos-konstanti#1",
+  "why2": "https://www.Qobuz.com/dk-en/interpreter/aristos-constantinou/5796013",
+  "year": 2023,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "876": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2016240_preslava-h-azis-koy-be-koy-preslava-x-azis-koj-be-koj-official-v",
+  "why2": "https://www.radioveselina.bg/news/10781/naj-chakanijat-duet-v-pop-folka-e-fakt-preslava-i-azis-zaedno-v-koj-be-koj",
+  "year": 2025,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "877": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2190350_preslava-x-galena-hvashtame-bas-preslava-h-galena-hvashame-bas-o#1",
+  "why2": "https://www.deezer.com/pt/album/975288121",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "880": {
+  "y": "2020s",
+  "why": "http://planeta.tv/news/view/Preslava-I-Konstantin-otnovo-se-sabraha",
+  "why2": "https://bg.wikipedia.org/wiki/%d0%94%d0%b8%d1%81%d0%ba%d0%be%d0%b3%d1%80%d0%b0%d1%84%d0%b8%d1%8f_%d0%bd%d0%b0_%d0%9a%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd#1",
+  "year": 2022,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "882": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/1564909_preslava-sofi-marinova-mangava-tut-preslava-i-sofi-marinova-mang",
+  "why2": "https://www.qobuz.com/us-en/album/mangava-tut-preslava-sofi-marinova/h8gw76pi740z6",
+  "year": 2022,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "883": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Poveche-ne-pitai-na-Preslava-i-Toni-Storaro-s-premiera-do-broeni-dni",
+  "why2": "https://www.deezer.com/en/album/109915782",
+  "year": 2014,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "881": {
+  "y": "2020s",
+  "why": "https://signal.bg/%d0%bf%d0%b0%d0%b9%d0%bd%d0%b5%d1%80-%d0%b8-%d0%bf%d0%bb%d0%b0%d0%bd%d0%b5%d1%82%d0%b0-%d1%81%d1%8a%d1%81-%d1%81%d0%bf%d0%b5%d1%86%d0%b8%d0%b0%d0%bb%d0%b5%d0%bd-%d0%b6%d0%b5%d1%81%d1%82-%d0%ba/",
+  "why2": "https://www.deezer.com/us/track/1416030082",
+  "year": 2021,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "887": {
+  "y": "2020s",
+  "why": "https://www.discogs.com/ko/release/37234755-Roksana-%D0%9A%D1%80%D0%B0%D0%BB%D0%B8%D1%86%D0%B0/image/SW1hZ2U6MTQxODQwMzU0",
+  "why2": "https://ms.popnable.com/bulgaria/lagu/395819-roksana-kralica",
+  "year": 2020,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "885": {
+  "y": "2010s",
+  "why": "https://www.discogs.com/ko/release/37234926-Roksana-%D0%97%D0%B0-%D1%82%D0%B5%D0%B1%D0%B5-%D0%B1%D0%B5%D0%B1%D0%B5",
+  "why2": "http://planeta.tv/news/view/Roksana-zasne-sina-si-v-za-tebe-Bebe",
+  "year": 2016,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "886": {
+  "y": "2020s",
+  "why": "https://www.radioveselina.bg/novini/zvynja-mu-na-roksana-pyrvata-pesen-na-grand-music-studio",
+  "why2": "https://radioveronika.bg/article/ekskluzivno-pyrvo-v-efira-na-radio-veronika-roksana-i-novata-pesen-zvynya-mu",
+  "year": 2022,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "888": {
+  "y": "2020s",
+  "why": "https://hotpressbg.com/%d0%bd%d1%8f%d0%bc%d0%b0-%d1%81%d0%bf%d0%b8%d1%80%d0%b0%d1%87%d0%ba%d0%b8-%d1%80%d0%be%d0%ba%d1%81%d0%b0%d0%bd%d0%b0-%d0%be%d1%82%d0%b2%d1%8f-%d0%ba%d0%be%d0%bb%d0%b5%d0%b6%d0%ba%d0%b8%d1%82%d0%b5/#site-content",
+  "why2": "https://www.videoclip.bg/watch/1411190_roksana-romale-romale-roksana-romale-romale-official-music-video",
+  "year": 2021,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "889": {
+  "y": "2020s",
+  "why": "https://www.videoclip.bg/watch/2005969",
+  "why2": "https://www.deezer.com/tr/album/793476151",
+  "year": 2025,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "890": {
+  "y": "2010s",
+  "why": "http://planeta.tv/news/view/Roksana-i-Djamaikata-s-parvi-duet-A-taka-taka",
+  "why2": "https://signal.bg/%d0%b2%d0%b8%d0%b6-%d0%b0-%d1%82%d0%b0%d0%ba%d0%b0-%d1%82%d0%b0%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%80%d0%be%d0%ba%d1%81%d0%b0%d0%bd%d0%b0-%d0%b8-%d0%b4%d0%b6%d0%b0%d0%bc%d0%b0%d0%b9%d0%ba%d0%b0%d1%82/#comments",
+  "year": 2014,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "892": {
+  "y": "2020s",
+  "why": "https://www.deezer.com/de/album/501867001",
+  "why2": "https://www.radioveselina.bg/news/7642/s-roksana-i-niki-partito-e-jako-ot-tuk-do-monako",
+  "year": 2023,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "893": {
+  "y": "2020s",
+  "why": "https://signal.bg/%D1%80%D0%BE%D0%BA%D1%81%D0%B0%D0%BD%D0%B0-%D0%B8-%D1%81%D0%BE%D1%84%D0%B8-%D0%BC%D0%B0%D1%80%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0-%D1%80%D0%B0%D0%B7%D1%82%D1%8A%D1%80%D1%81%D0%B8%D1%85%D0%B0-%D0%B2%D1%81/?fbclid=IwY2xjawIta0hleHRuA2FlbQIxMQABH#respond",
+  "why2": "https://aktualnitenovini.com/roksana-predstavi-novata-si-pesen-razocharovanie-video/13188/",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "891": {
+  "y": "2020s",
+  "why": "https://zh-cn.popnable.com/%E4%BF%9D%E5%8A%A0%E5%88%A9%E4%BA%9A/%E6%AD%8C%E6%89%8B/23171-emiliano/%E6%AD%8C%E6%9B%B2",
+  "why2": "https://www.videoclip.bg/watch/2076327#1",
+  "year": 2021,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "894": {
+  "y": "2020s",
+  "why": "https://thebulgarianreporter.eu/2024/03/13/%d1%81%d0%be%d1%84%d0%b8-%d0%bc%d0%b0%d1%80%d0%b8%d0%bd%d0%be%d0%b2%d0%b0-%d0%b8-%d1%80%d0%be%d0%ba%d1%81%d0%b0%d0%bd%d0%b0-%d0%b2%d0%b7%d1%80%d0%b8%d0%b2%d0%b8%d1%85%d0%b0-youtube-%d1%81-%d1%86/",
+  "why2": "https://www.radioveselina.bg/news/8357/cak-cak-sybra-roksana-i-sofi-marinova",
+  "year": 2024,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "895": {
+  "y": "2020s",
+  "why": "https://aktualnitenovini.com/rosen-metev-pravi-svoya-debyut-sas-singala-bankomata/74307/",
+  "why2": "https://mora.jp/package/43000006/00044003525665/?fmid=newRelease_vid_0001",
+  "year": 2026,
+  "was": {
+   "y": "2010s"
+  }
+ },
+ "927": {
+  "y": "1980s",
+  "why": "https://www.discogs.com/release/4989862-Sinan-I-Ju%C5%BEni-Vetar-Svi-Gre%C5%A1imo",
+  "why2": "https://de.wikipedia.org/wiki/Sinan_Saki%C4%87#1",
+  "year": 1987,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "928": {
+  "y": "1990s",
+  "why": "https://www.deezer.com/en/album/7329964",
+  "why2": "https://www.discogs.com/release/18212251-%D0%A1%D0%BB%D0%B0%D0%B2%D0%B8-%D0%A2%D1%80%D0%B8%D1%84%D0%BE%D0%BD%D0%BE%D0%B2-%D0%95%D0%B4%D0%BD%D0%BE-%D0%A4%D0%B5%D1%80%D0%B0%D1%80%D0%B8-%D1%81-%D1%86%D0%B2%D1%8F%D1%82-%D1%87%D0%B5%D1%80%D0%B2%D0%B5%D0%BD",
+  "year": 1997,
+  "was": {
+   "y": "2000s"
+  }
+ },
+ "929": {
+  "y": "1990s",
+  "why": "https://www.slavishow.com/page/35/?s=%d0%b3%d0%be%d0%b4%d0%b6%d0%b8",
+  "why2": "https://www.deezer.com/en/album/7329964",
+  "year": 1997,
+  "was": {
+   "y": "2000s"
+  }
+ }
+}

@@ -319,6 +319,13 @@ class Planner:
         # the pop block and the chalga night never leak into each other
         lib = [t for t in self.lib.values() if (t.get("m") == POP_BUCKET) == (bucket == POP_BUCKET)]
         lib = lib or list(self.lib.values())
+        # songs that must not be picked now (the DJ's ✕ skip list, songs already tried for this slot). Removed
+        # outright: 11-30 they were faked into the history instead, which (a) padded it by ~50 plays so the
+        # 40-song encore gap passed 7 songs after a play, and (b) let the encore rule bring a ✕'d song back
+        # ('Окадар' 3x in one retry loop, 8 songs after it played).
+        ex = getattr(self, "exclude", None)
+        if ex:
+            lib = [t for t in lib if t["i"] not in ex]
         # the host's live instructions (AI picks only: requests and the DJ's up_next were handled above)
         rules = _brief_rules()
         fo_ok = bucket == POP_BUCKET or _foreign_ok(rules)

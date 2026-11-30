@@ -48,3 +48,7 @@ data/library_edit*
 data/*.py
 data/*.ps1
 data/*.md
+
+# local switches (machine state, not code)
+data/tx2_on
+data/web_tags_v2.json

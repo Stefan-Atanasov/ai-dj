@@ -30,7 +30,7 @@ class F:
 def make():
     f = F()
     for name in ("pick", "restore_queue", "_discard", "_quick_pick", "_run_skip", "_too_late", "_on_air",
-                 "_reconcile_requests", "refresh_lib", "_fits", "mood_pool", "_requeue_fc"):
+                 "_reconcile_requests", "refresh_lib", "_fits", "mood_pool", "_requeue_fc", "_too_recent"):
         setattr(f, name, types.MethodType(getattr(P.Player, name), f))
     f.refresh_lib = lambda: None
     f.pick_lock, f.skip_lock, f.fc_lock = threading.Lock(), threading.Lock(), threading.Lock()

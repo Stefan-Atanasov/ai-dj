@@ -199,11 +199,51 @@ def load_library() -> list[dict]:
             t["b_lib"], t["b"] = t.get("b"), f["b"]
             if f.get("g") is not None:
                 t["g"] = f["g"]
+    if os.environ.get("AIDJ_TAG_OVERRIDES") == "1":
+        apply_tag_overrides(tracks)
     return tracks
 
 
+TAG_OVERRIDES = DATA / "tag_overrides.json"
+_OVERRIDE_FIELDS = {"y": {"1980s", "1990s", "2000s", "2010s", "2020s"}, "m": set(BUCKETS), "foreign": {True, False}}
+
+
+def apply_tag_overrides(tracks: list[dict]) -> int:
+    """Evidence-backed tag fixes from scripts/web_tags.py v2 (data/tag_overrides.json {id: {field: value, why}}).
+    Only y / m / foreign with valid values; never v (kyuchek feel is a rhythm property, not a web fact).
+    Called by load_library only when env AIDJ_TAG_OVERRIDES=1 (default off). t['_was'] = {field: [old, new]};
+    save_library writes the old values back, so an override never ends up in library.json (tag_library re-saves
+    load_library() output)."""
+    ov = read_json(TAG_OVERRIDES, {}) or {}
+    n = 0
+    for t in tracks:
+        o = ov.get(str(t.get("i")))
+        if not isinstance(o, dict):
+            continue
+        for k, ok in _OVERRIDE_FIELDS.items():
+            if k in o and type(o[k]) is type(next(iter(ok))) and o[k] in ok and t.get(k) != o[k]:
+                t.setdefault("_was", {})[k] = [t.get(k), o[k]]
+                t[k] = o[k]
+                n += 1
+    return n
+
+
+def _without_overrides(t: dict) -> dict:
+    was = t.get("_was")
+    if not isinstance(was, dict):
+        return t
+    t = {k: v for k, v in t.items() if k != "_was"}
+    for k, (old, new) in was.items():
+        if t.get(k) == new:
+            if old is None:
+                t.pop(k, None)
+            else:
+                t[k] = old
+    return t
+
+
 def save_library(tracks: list[dict]) -> None:
-    tracks = sorted(tracks, key=lambda t: t["i"])
+    tracks = sorted((_without_overrides(t) for t in tracks), key=lambda t: t["i"])
     lines = [json.dumps(t, ensure_ascii=False, separators=(",", ":")) for t in tracks]
     legend = ("i=id a=artist t=title f=file b=bpm k=camelot e=energy0-1 d=drop_s(hotcue1) "
               "o=outro_s(hotcue2) l=len_s g=firstbeat_s m=bucket p=pop1-10 y=era v=feel(4|k)")

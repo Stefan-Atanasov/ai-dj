@@ -301,12 +301,13 @@ class Player:
         exclude = set(exclude) | skip
         import copy
         hist = self.s.get("history", [])
-        # excluded songs count as "played" for THIS pick only, on a private copy of the planner state. Before
-        # 11-30 they were appended to the real history for the duration of the pick; the 1 s state publisher
-        # wrote them to state.json, restarts made them permanent (78 history entries vs 52 plays), and
-        # request statuses / "already played tonight" read them as plays.
+        # excluded songs are removed from THIS pick on a private copy of the planner (Planner.exclude). Never
+        # fake them into the history: that padded the repeat gaps and let the encore rule bring an excluded or
+        # ✕'d song back (11-30 22:41, 'Окадар'). Before that, they were written to the REAL history and became
+        # permanent phantom plays.
         sim = copy.copy(self.planner)
-        sim.s = dict(self.s, history=hist + [i for i in exclude if i not in hist])
+        sim.s = dict(self.s, history=list(hist))
+        sim.exclude = set(exclude)
         sim.no_llm = fast                         # hurry: the planner's own top pick, no DeepSeek round trip
         lanes = ("up_next", "soon", "cooldown")
         with self.pick_lock:
@@ -329,6 +330,20 @@ class Player:
         if self.mood in ap.BUCKETS:
             return ap.mood_fits(t, self.mood)
         return t.get("m") != "P"
+
+    def _too_recent(self, b: dict, why: str) -> bool:
+        """Last guard for every AI pick (planner, AI queue, retries): the same song (by title key) within the
+        last S_REPEAT_AFTER plays is refused. Requests / the DJ's own picks are exempt. 11-30 22:41: 'Окадар'
+        played again 8 songs after a backup pick had played it, picked during the no-blend retries."""
+        w = why.lower()
+        if "request" in w or "queue (" in w or w.startswith("queue"):
+            return False
+        k = ap.song_key(b)
+        recent = [self.all[i] for i in self.s.get("history", [])[-ap.S_REPEAT_AFTER:] if i in self.all]
+        if any(ap.song_key(t) == k for t in recent):
+            print(f"  {ap.label(b)}: played in the last {ap.S_REPEAT_AFTER} songs - not again", flush=True)
+            return True
+        return False
 
     def _requeue_fc(self, nx: dict | None):
         """AI-queue songs this planning took out but didn't use (no blend here / render failed) go back to the
@@ -404,6 +419,8 @@ class Player:
                 return None
             exclude.add(b["i"])
             if b["i"] == cur["i"]:
+                continue
+            if self._too_recent(b, why):
                 continue
             if b["i"] not in self.ready_ids or cur["i"] not in self.ready_ids:
                 nx = self.fade_plan(cur, b, start, not_before, target, earliest)   # a request without stems (yet)
@@ -513,7 +530,7 @@ class Player:
                 for k in ("soon", "cooldown"):
                     q[k] = [y for y in q.get(k, []) if y["i"] != x["i"]]
         q["up_next"] = []
-        hist.extend(i for i in skip if i not in hist)          # skipped by the DJ: never picked
+        sim.exclude = set(skip)          # ✕'d by the DJ: never picked (not faked into the history, see pick())
         items = list(base)
         while len(items) < FORECAST_N:
             b, why = sim.pick(last, mood, q)
@@ -662,10 +679,12 @@ class Player:
                         qq["up_next"] = [y for y in qq.get("up_next", []) if y["i"] != i]
                     threading.Thread(target=update_json, args=(QUEUE, DEFAULT_QUEUE, drop), daemon=True).start()
                     return t, "queue"
+            skip = set(q.get("skip", []))
             with self.fc_lock:
                 for k, x in enumerate(self.forecast):
                     t = self.all.get(x["i"])
-                    if t and x["i"] != cid and (x.get("src") == "request" or self._fits(t)):
+                    if t and x["i"] != cid and x["i"] not in skip and (x.get("src") == "request" or self._fits(t)) \
+                            and not self._too_recent(t, x.get("why") or "AI queue"):
                         self.forecast.pop(k)
                         self.fc_ver += 1
                         self.fc_dirty = True
@@ -1151,7 +1170,8 @@ class Player:
             target = ap.play_target(cur, self.planner.block_name(self.mood))
             for x in items:
                 b = self.all.get(x["i"])
-                if gen != self.gen or not b or x["i"] in skip or x["i"] not in self.ready_ids or cur["i"] not in self.ready_ids:
+                if gen != self.gen or not b or x["i"] in skip or x["i"] not in self.ready_ids or cur["i"] not in self.ready_ids \
+                        or self._too_recent(b, x.get("why") or "AI queue"):
                     continue
                 cs = plan.candidates(cur, b, start, target, self.last_types[-2:], self.planner.block_name(self.mood))
                 cs = [c for c in cs if c["type"] != "phrase_cut" and c["exit"]["h"] - c["pre"] - LEAD >= nb]

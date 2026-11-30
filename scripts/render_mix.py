@@ -181,7 +181,8 @@ def lowband(y: np.ndarray, lo: float = 180.0) -> np.ndarray:
 # a level bump, then a dip). Off by default until the host has heard the A/B renders.
 LOWSWAP = os.environ.get("AIDJ_LOWSWAP", "0") == "1"
 # TX2 (plan.TX2, 2026-11-30 transition audit): longer, softer blends - see plan.py and tx2_env(). OFF by default.
-TX2 = os.environ.get("AIDJ_TX2", "0") == "1"
+# transitions v2: env AIDJ_TX2=1, or the file data/tx2_on (survives watchdog restarts; delete it + restart = off)
+TX2 = os.environ.get("AIDJ_TX2", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "tx2_on").exists()
 
 
 # ---------------------------------------------------------------- transition recipes (variety)
@@ -763,7 +764,7 @@ def breath_bars(c: dict, b: dict, bar_a: float, tempo_b: float, want: int) -> in
 
 
 def tx2_env(typ: str, env: dict, nh: int, nf: int, b1: int, gap_s: float, clash: bool,
-            unsynced: bool = False, b_voc: int | None = None) -> tuple[dict, dict]:
+            unsynced: bool = False, b_voc: int | None = None, vocal_out: bool = False) -> tuple[dict, dict]:
     """TX2 stem envelopes (on top of the classic ones) + filters {stem: (i0, i1, f0, f1, kind)}:
       * A's vocal stem (clarinet, reverb, shouts after the line) fades over 1 bar (was 0.25 s), never into A's
         next sung word (exit gap)
@@ -773,12 +774,16 @@ def tx2_env(typ: str, env: dict, nh: int, nf: int, b1: int, gap_s: float, clash:
       * drum_handover (tempos not synced): B's melody only in the last bar (0 -> 0.6, high-pass), A's melody out
         within 1 bar
       * key clash: the melody stems cross within 1 bar around the handover; the long overlap is drums only
-      * unsynced (the beat grids still disagree after the fit): never two drum stems at once, they swap on the bar"""
+      * unsynced (the beat grids still disagree after the fit): never two drum stems at once, they swap on the bar
+      * vocal_out (A has no instrumental break: plan.candidates): A's vocal stem leaves within 1 beat after its
+        line, before its next word; A's band carries the blend"""
     env, flt = dict(env), {}
     beat = max(1, b1 // 4)
     va = int(min(b1, max(0.25 * SR, (gap_s - 0.3) * SR)))
     if b_voc is not None:                        # ...and is done before B's vocal stem has anything in it
         va = int(max(0.25 * SR, min(va, b_voc - nh)))
+    if vocal_out:
+        va = int(max(0.05 * SR, min(beat, (gap_s - 0.1) * SR)))
     env["A_vocals"] = [(nh, nh + va, 1, 0)]
     if typ in ("intro_under_line", "drum_handover"):
         env["B_vocals"] = [(0, 1, 0, 0), (nh, nh + beat, 0, 1)]
@@ -799,11 +804,18 @@ def tx2_env(typ: str, env: dict, nh: int, nf: int, b1: int, gap_s: float, clash:
         env["A_other"] = [(x0, x1, 1, 0)]
         flt.pop("B_other", None)
         env["A_vocals"] = [(nh, nh + min(va, b1 // 2), 1, 0)]
+        if not unsynced:                         # the long overlap is drums only: A's drums carry it
+            env["A_drums"] = [(nh, nh + nf, 1, 0)]
     if unsynced and typ in ("intro_under_line", "outro_intro"):
         env["A_drums"] = [(nh, nh + int(0.06 * SR), 1, 0)]
         env["B_drums"] = [(nh, nh + int(0.05 * SR), 0, 1)]
         flt.pop("B_drums", None)
     return env, flt
+
+
+def tx2_voice_onset(i: int | None) -> int | None:
+    """Hook (measurement scripts replay the full render's value in single-stem renders)."""
+    return i
 
 
 def render_plan(a: dict, b: dict, c: dict, lead: float = 20.0, tail: float = 25.0) -> tuple[np.ndarray, dict]:
@@ -857,7 +869,8 @@ def render_plan(a: dict, b: dict, c: dict, lead: float = 20.0, tail: float = 25.
         g2 = c.get("grid") or {}
         # TX2: B is already placed on A's beat_this grid (fit residual <= 60 ms): onset correlation only trims
         shift = fine_align(sum(Ab.values())[w], sum(Bb.values())[w],
-                           25.0 if tx2 and g2 and float(g2.get("spread", 999)) <= 60 else 70.0)
+                           25.0 if tx2 and g2 and float(g2.get("spread", 999)) <= 60
+                           and float(g2.get("err", 999)) <= 25 else 70.0)   # review 11-30: a constant offset too
         for k in STEM_NAMES:
             Bb[k] = fit(np.concatenate([np.zeros((shift, 2), np.float32), Bb[k]]) if shift >= 0 else Bb[k][-shift:], n)
     q, sw, b1 = int(0.25 * SR), int(0.012 * SR), int(bar_a * SR)
@@ -926,9 +939,11 @@ def render_plan(a: dict, b: dict, c: dict, lead: float = 20.0, tail: float = 25.
             rv = np.sqrt((bv[:mv * wv] ** 2).mean(axis=1).reshape(mv, wv).mean(axis=1))
             on = np.nonzero(rv > 0.12 * max(vocal_ref(Bb["vocals"]), 1e-4))[0]
             b_voc = nh + int(on[0]) * wv if len(on) else None
+        b_voc = tx2_voice_onset(b_voc)
         env, flt2 = tx2_env(typ, env, nh, nf, b1, float((c.get("exit") or {}).get("gap") or 0),
                             bool(c.get("key_clash")),
-                            bool(g_) and (float(g_["err"]) > 50 or float(g_["spread"]) > 100), b_voc)
+                            bool(g_) and (float(g_["err"]) > 50 or float(g_["spread"]) > 100), b_voc,
+                            bool((c.get("exit") or {}).get("vocal_out")))
         flt = {**flt, **flt2}
     if recipe in ("echo_out", "roll"):
         cut = [(nh, nh + int(0.01 * SR), 1, 0)]        # A stops dry on the downbeat (10 ms)
@@ -949,6 +964,8 @@ def render_plan(a: dict, b: dict, c: dict, lead: float = 20.0, tail: float = 25.
         # -20..-24 dB of the original); the residual follows the loudest remaining A stem
         a_res = fit(a_orig[nL:], n) - sum(Ab.values())
         wr = np.max(np.concatenate([_ramp(n, env[f"A_{k}"]) for k in STEM_NAMES], axis=1), axis=1)[:, None]
+        if (c.get("exit") or {}).get("vocal_out"):
+            wr = _ramp(n, env["A_vocals"])       # the residual carries some of A's voice: it leaves with it
         if low2:
             lo = lowband(a_res)
             mix += lo * np.minimum(wr, swap_a) + (a_res - lo) * wr

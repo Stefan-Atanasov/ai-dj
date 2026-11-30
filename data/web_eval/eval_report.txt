@@ -1,0 +1,59 @@
+truth: era 48, lang 33, style 5 of 61 songs
+config   | era acc (answered) | abstain | HIGH bar: prec / cover | lang acc  | lang abst | bg/non-bg | style acc | cons era | cons lang | $/song  | s/song
+v1       | 47/48 = 98%      |     0% | 39/40 = 98% / 83%    | 33/33=100% |       0% |     100% | 4/5       | 20/20    | 20/20     | 0.0011 |   2.9
+search   | 46/46 = 100%      |     4% | 36/36 = 100% / 75%    | 32/32=100% |       3% |     100% | -         | 20/20    | 19/20     | 0.0013 |   3.8
+think    | 37/37 = 100%      |     0% | 21/21 = 100% / 44%    | 29/29=100% |       0% |     100% | 1/1       | 16/16    | 16/16     | 0.0042 |  20.9  (13 errors)
+verify   | 33/34 = 97%      |    29% | 31/32 = 97% / 67%    | 24/25=96% |      24% |     100% | -         | 15/20    | 14/20     | 0.0021 |  14.8
+api      | 43/43 = 100%      |    10% | 35/35 = 100% / 73%    | 32/32=100% |       3% |     100% | -         | 20/20    | 20/20     | 0.0032 |   2.8
+ens      | 46/46 = 100%      |     4% | 38/38 = 100% / 79%    | 32/32=100% |       3% |     100% | -         | 20/20    | 19/20     | 0.0045 |   3.9
+total spend on these results: $1.265
+
+per-song era (truth | config predictions; * = passes the config's HIGH bar):
+    421 Emilia, Dodo, Jay Ma Djeale                 truth 2020s (2020) | v1=2020 search=2020* think=2020 verify=- api=2020* ens=2020*
+   1177 Ivana                Kato na 17             truth 2000s (2004) | v1=2004* search=2004 think=2004 verify=- api=2004 ens=2004
+   1204 Сашка Васева         Левовете в марки       truth 1990s (1996) | v1=1996* search=1996* think=- verify=1996* api=1996* ens=1996*
+    348 Donika, Alex Robov   Тук и сега             truth 2020s (2025) | v1=2025* search=2025* think=2025 verify=- api=2025* ens=2025*
+    874 Preslava, Aristos Co Spomeni / Anamniseis   truth 2020s (2023) | v1=2023 search=2023* think=2023 verify=2023* api=2023* ens=2023*
+    757 MALINA               Diamanti i pari        truth 2020s (2024) | v1=2024* search=2024* think=2024* verify=2024* api=2024 ens=2024*
+    325 Djordan              Спирам те              truth 2010s (2016) | v1=2016* search=2016* think=- verify=2016* api=- ens=2016
+    571 Galin                Сменям ти адреса       truth 2010s (2018) | v1=2015* search=2015* think=2015* verify=- api=2015* ens=2015*
+    886 Roksana              Звъня му               truth 2020s (2022) | v1=2022* search=2022* think=2022* verify=2022* api=2022* ens=2022*
+     98 Angel, Svetlana Vasi Прав ти път            truth 2010s (2017) | v1=2016* search=2016 think=2016 verify=2016* api=2016* ens=2016*
+    663 Kamelia              Топа на Европа         truth 2020s (2024) | v1=2024* search=2024* think=2024* verify=2024* api=2024* ens=2024*
+    653 Ivayla, Galin        Хотел                  truth 2020s (2025) | v1=2025* search=2025* think=2025 verify=2025* api=2025 ens=2025*
+    496 Gabrijela Pejcev     Luda Po Tebe           truth 2010s (2019) | v1=2018 search=2018 think=2018 verify=- api=2019 ens=2018
+    798 Medi, Selina         Мама миа               truth 2020s (2024) | v1=2024* search=2024 think=2024 verify=2024 api=2024 ens=2024
+    404 Emilia               Greshnitsa             truth 2010s (2012) | v1=2012* search=2011* think=2011* verify=2011* api=2011* ens=2011*
+    149 Bilyanish            Po belyo               truth 2020s (2024) | v1=2024* search=2024* think=2024* verify=- api=2024 ens=2024*
+   1137 Yanitsa              Bash maystorkata       truth 2020s (2025) | v1=2025* search=2025* think=2025* verify=2025* api=2025* ens=2025*
+    899 Sando & Mando        Ei, Princeso           truth 2020s (2021) | v1=2021 search=- think=- verify=- api=- ens=-
+    267 DJ Damyan, Selina    Балканска двойка       truth 2020s (2025) | v1=2025* search=2025* think=2025* verify=2025* api=2025* ens=2025*
+    888 Roksana              Ромале, Ромале         truth 2020s (2021) | v1=2021* search=2021* think=- verify=2021* api=2021* ens=2021*
+    305 Djordan              КУ-КУ                  truth 2020s (2025) | v1=2025* search=2025* think=- verify=2025* api=2025* ens=2025*
+    749 Lorena, Galin        Ноща гърми             truth 2010s (2018) | v1=2017* search=2017* think=2017* verify=2017* api=2017* ens=2017*
+    892 Roksana, Niki        Почва да ми писва      truth 2020s (2023) | v1=2023* search=2023* think=2023* verify=2023* api=2023* ens=2023*
+    780 Medi                 Дум так                truth 2020s (2024) | v1=2024* search=2024* think=2024 verify=2024* api=2024* ens=2024*
+    877 Preslava, Galena     Хващаме бас            truth 2020s (2026) | v1=2026* search=2026* think=2026 verify=2026* api=2026* ens=2026*
+      2 100 Kila             Путки по масата        truth 2000s (2009) | v1=2009 search=2009 think=- verify=- api=2009 ens=2009
+    936 Slavi Trifonov, Ku-K Prujinata              truth 2010s (2012) | v1=2012 search=2012 think=2010* verify=- api=- ens=2012
+    194 Desi Slava           Mashup (DS Classics)   truth 2020s (2021) | v1=2021* search=2021* think=2021* verify=2021* api=2021* ens=2021*
+    127 Azis                 Habibi                 truth 2010s (2015) | v1=2015* search=2015* think=2015* verify=2015* api=2015* ens=2015*
+    940 Slavi Trifonov, Ku-K Френската гимназия     truth 1990s (1998) | v1=1998* search=1998* think=- verify=1998* api=1998* ens=1998*
+     43 Alisia, Toni Storaro Боц                    truth 2020s (2022) | v1=2022* search=- think=2022* verify=- api=- ens=-
+    754 MALINA               Situatsiya             truth 2010s (2010) | v1=2010* search=2010* think=- verify=- api=2010* ens=2010*
+     30 Alisia               Прощавай, мили         truth 2020s (2024) | v1=2024* search=2024 think=2024* verify=2024 api=- ens=2024
+   1082 VANE$$A, Alex Robov  Парадокс               truth 2020s (2022) | v1=2022 search=2022* think=2022* verify=2022* api=2022* ens=2022*
+    372 Emanuela             Vechno svarzani        truth 2010s (2019) | v1=2019* search=2019* think=- verify=- api=2019* ens=2019*
+    314 Djordan              Недей, недей (Acoustic truth 2020s (2024) | v1=2007* search=2024 think=2024* verify=2008* api=2024* ens=2024*
+    278 Djena                Ne izleze chovek       truth 2020s (2025) | v1=2025* search=2025* think=2025* verify=2025* api=2025* ens=2025*
+   1127 Pitbull              Hotel Room Service     truth 2000s (2009) | v1=2009* search=2009* think=2009 verify=2009* api=2009* ens=2009*
+   1114 Katy Perry           Firework               truth 2010s (2010) | v1=2010* search=2010* think=2010* verify=2010* api=2010* ens=2010*
+   1133 Sean Paul            Temperature            truth 2000s (2005) | v1=2005* search=2005* think=2005 verify=- api=2005* ens=2005*
+   1110 Fly Project          Toca Toca              truth 2010s (2013) | v1=2013* search=2013* think=2013 verify=2013* api=2013* ens=2013*
+    964 Tea Tairovic, Azis   Katastrofa             truth 2020s (2024) | v1=2024* search=2024* think=- verify=2024* api=2024* ens=2024*
+    901 Sasa Kovacevic       Zivim da te volim      truth 2010s (2016) | v1=2015* search=2015* think=2015 verify=- api=2015* ens=2015*
+    173 Ceca                 Ime I Prezime          truth 2010s (2013) | v1=2013* search=2013 think=2013 verify=2013* api=2013* ens=2013*
+   1046 Toše Proeski         Nesanica               truth 2000s (2007) | v1=2007 search=2007 think=2007 verify=2007* api=2007 ens=2007
+    121 Aria, Menil Velioski Imaš sve               truth 2020s (2020) | v1=2020* search=2020* think=2020* verify=2020* api=2020* ens=2020*
+    423 Emilia, Emir Đulović Sedam Dana             truth 2020s (2025) | v1=2025* search=2025* think=- verify=2025* api=2025* ens=2025*
+    548 Galena, Tea Tairovic Abracadabra            truth 2020s (2023) | v1=2023* search=2023* think=2023* verify=2023* api=2023* ens=2023*
