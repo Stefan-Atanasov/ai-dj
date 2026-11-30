@@ -26,9 +26,10 @@ import transitions as tx  # noqa: E402
 #   name, songs, nominal bucket (state/booth/request logic), anchors: 1 in N songs, pool filter
 def _not_k(t): return t.get("v") != "k" and not t.get("foreign")
 def _old(t): return t.get("y") in ("2000s", "1990s", "1980s")      # by era only: 2010s/2020s hits always welcome
-def _club(t): return t.get("m") in ("C", "W") and not t.get("foreign") and not _old(t)   # retro = its own block (user: Scandal -> Kato na 17 "don't match vibe")
+def _era_retro(t): return t.get("tier") == "R" or t.get("m") == "R" or _old(t)   # by era, retro bucket or retro tier
+def _club(t): return t.get("m") in ("C", "W") and not t.get("foreign") and not _era_retro(t)   # retro = its own block (user: Scandal -> Kato na 17 "don't match vibe")
 def _kyuchek(t): return (t.get("m") == "K" or t.get("v") == "k") and not t.get("foreign")
-def _retro(t): return not t.get("foreign") and (t.get("tier") == "R" or t.get("m") == "R" or _old(t))
+def _retro(t): return not t.get("foreign") and _era_retro(t)
 
 
 _LANG: dict = {"mt": None, "d": {}}
@@ -59,7 +60,17 @@ def mood_fits(t: dict, mood: str) -> bool:
     if mood == "P":                 # WhiteGirl Pop = English pop (host 11-30); untagged songs count as English
         return m == "P" and song_lang(t) in ("", "en")
     return m == mood
-def _close(t): return not t.get("foreign") and (t.get("m") in ("L", "R") or (t.get("m") == "W" and t.get("p", 0) >= 8))
+CLOSE_MIN_E = 0.25   # Close winds down, it doesn't stop the floor (unanalysed songs pass)
+
+
+def _close(t):
+    """Emotional singalongs, never retro and never near-silent. 11-30 23:15 host: "retro af and not in line with
+    previous one" - 'Dar ot sadbata' (2000s, tier R, energy 0.006) after a 2020s song. Until then 69 of the 155
+    songs allowed here were retro and 80 had energy < 0.2."""
+    if t.get("foreign") or _era_retro(t):
+        return False
+    e = feats(t).get("energy")
+    return (t.get("m") == "L" or (t.get("m") == "W" and t.get("p", 0) >= 8)) and (e is None or e >= CLOSE_MIN_E)
 
 
 BLOCKS = [
@@ -69,7 +80,7 @@ BLOCKS = [
     ("Kyuchek run", 10, "K", 3, _kyuchek),
     ("Retro singalong", 14, "R", 2, _retro),
     ("Kyuchek table", 10, "K", 3, _kyuchek),                                       # "върху маса" songs
-    ("Peak 2", 16, "C", 2, lambda t: _club(t) or (_kyuchek(t) and not _old(t) and t.get("m") != "L")),
+    ("Peak 2", 16, "C", 2, lambda t: _club(t) or (_kyuchek(t) and not _era_retro(t) and t.get("m") != "L")),
     ("Close", 10, "L", 3, _close),                                                 # emotional singalongs, last anthem
 ]
 # 2026-11-30 host: "not that instant and not so much" + "no serbian or non bulgarian until i ask": blocks are
@@ -257,8 +268,16 @@ class Planner:
         self.s = state
         names = [b[0] for b in BLOCKS]
         cb = (state or {}).get("cur_block")
-        if cb in names and names[state.get("wave_i", 0) % len(BLOCKS)] != cb:
-            state["wave_i"] = names.index(cb)          # BLOCKS was edited since state.json was written
+        i = (state or {}).get("wave_i", 0) % len(BLOCKS)
+        if cb in names and names[i] != cb:
+            # cur_block = the block of the last PLAYED song, so right after a block change it is the previous
+            # block. That is normal: keep the new one. 11-30 23:20: a restart there went back to Close with
+            # Build's 18 songs. Any other mismatch = BLOCKS was edited since state.json was written.
+            prev = {i - 1} if i != LOOP_FROM else {i - 1, len(BLOCKS) - 1}
+            if not (names.index(cb) in prev and state.get("wave_left") == BLOCKS[i][1]):
+                i = state["wave_i"] = names.index(cb)
+        if (state or {}).get("wave_left") is not None:
+            state["wave_left"] = min(state["wave_left"], BLOCKS[i][1])   # never more songs than the block has
 
     def block(self) -> tuple:
         return BLOCKS[self.s.get("wave_i", 0) % len(BLOCKS)]
