@@ -244,9 +244,11 @@ def main() -> int:
                 if kind == "drop-in":
                     stats["drop-in"] += 1
                 elif kind == "replace":              # other timeline: the old most-replayed curve / chorus marks go
+                    def drop(h, k=str(t["i"])):      # returns None on purpose: update_json saves what fn returns
+                        h.pop(k, None)               # (11-30 21:27: a lambda returned the popped entry = file wiped)
                     for name in ("heatmap.json", "structure.json"):
                         if (DATA / name).exists():
-                            update_json(DATA / name, {}, lambda h, k=str(t["i"]): h.pop(k, None))
+                            update_json(DATA / name, {}, drop)
                     ok = analyse(t["i"])
                     say(f"    replaced + analysed from scratch: {'ok' if ok else 'FAILED'}")
                     stats["re-analysed"] += 1

@@ -5,15 +5,16 @@ How to change things without breaking a party, and how to keep the docs useful a
 ## Which doc holds what
 | File | Read when | Holds |
 |---|---|---|
-| `CLAUDE.md` | **auto-loaded in every Claude session** | What the DJ does now, commands, house rules, live-work rules, open items. Keep it under ~16 KB: every byte is paid for in every session. |
+| `CLAUDE.md` | **auto-loaded in every Claude session** | What the DJ does now, commands, house rules, live-work rules. Keep it under ~16 KB: every byte is paid for in every session. |
 | `.claude/skills/dj-ops/SKILL.md` | loaded on demand (ops, debugging) | Architecture, start/stop, health check, known failure modes, where to look. |
+| `docs/NEXT.md` | **first, in every new session** | Handoff: running or unfinished work, the host's wishes, switches, open items. |
 | `docs/HISTORY.md` | **grep, never read whole** | Dated "what changed and why", with the host's feedback and test results. |
 | `PLAN_transitions.md` | before transition work | Transition design and the listening-test rules. |
 | `docs/SCRIPTS.md` | finding a script | Generated one-line index (`python scripts/gen_scripts_index.py`). |
 | `SETUP.md` | fresh install, adding songs | Install, keys, network, sound, the song pipeline, Colab. |
 | `README.md` | GitHub visitors | What it is, screenshots, links. |
 
-**When you change behaviour:** in the same commit, (1) fix the lines in CLAUDE.md / the skill that describe it, so they are never stale; (2) add a dated entry at the end of `docs/HISTORY.md` (why, the host's words, how it was tested); (3) update or remove the item in CLAUDE.md "Open items".
+**When you change behaviour:** in the same commit, (1) fix the lines in CLAUDE.md / the skill that describe it, so they are never stale; (2) add a dated entry at the end of `docs/HISTORY.md` (why, the host's words, how it was tested); (3) update or remove the item in `docs/NEXT.md`.
 
 ## Token-cheap habits (for Claude sessions)
 - Status: `C:\AI-DJ\dj status`, `dj ai`, `dj feed 10`. Don't open state.json.

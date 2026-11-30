@@ -7,6 +7,8 @@
 2. per new song, the same chain as player.analyser: GPU Demucs + lyrics (analyze_song --gpu), beat_this
    (beats_local), voice map (vad_pass), real tempo (bpm_fix), features (song_feats) - one GPU analysis at a time
    (file_lock data/gpu_analysis, shared with the player and upgrade_lowq2), below-normal priority.
+Safe to re-run after an interruption (not while another import runs): it also analyses the folder's songs that
+are in the library but not analysed yet, and finishes the language and quality checks.
 The live player picks up each song once it is ready (refresh_lib), no restart. Log: data/import_folder.log
 """
 from __future__ import annotations
@@ -19,7 +21,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA, file_lock, load_library  # noqa: E402
+from djcore import DATA, file_lock, load_library, read_json  # noqa: E402
 
 GPU_PY = Path(r"C:\AI-DJ\.venv-gpu\Scripts\python.exe")
 AUDIO = (".opus", ".m4a", ".mp3", ".webm", ".ogg", ".flac", ".wav")
@@ -41,6 +43,10 @@ def run(cmd: list[str], timeout: int = 1800) -> int:
     return r.returncode
 
 
+def analysed(i: int) -> bool:
+    return (DATA / "analysis" / f"{i}.json").exists() and (DATA / "stems" / str(i) / "beats.json").exists()
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
@@ -50,8 +56,10 @@ def main() -> int:
     args = ap.parse_args()
     known = {str(Path(t["f"])) for t in load_library()}
     files = sorted(str(p) for p in Path(args.dir).iterdir() if p.suffix.lower() in AUDIO and str(p) not in known)
-    say(f"{len(files)} new files in {args.dir}")
-    if args.dry_run or not files:
+    here = [t["i"] for t in load_library() if Path(t["f"]).parent == Path(args.dir)]
+    pending = [i for i in here if not analysed(i)]        # an interrupted import left these unanalysed
+    say(f"{len(files)} new files in {args.dir}, {len(pending)} in the library but not analysed")
+    if args.dry_run:
         for f in files[:20]:
             print("  ", Path(f).name)
         return 0
@@ -60,12 +68,13 @@ def main() -> int:
         rc = run([sys.executable, "tag_library.py", "--only", *chunk, "--llm", args.llm, "--workers", "2"])
         say(f"tagged {k + len(chunk)}/{len(files)} (rc {rc})")
     lib = {str(Path(t["f"])): t for t in load_library()}
-    ids = [lib[f]["i"] for f in files if f in lib]
+    ids = pending + [lib[f]["i"] for f in files if f in lib]
+    run([sys.executable, "lang_tag.py"])          # before any song is ready: untagged WhiteGirl songs count as English
     say(f"{len(ids)} in the library; analysing on the GPU one by one")
     py = sys.executable
     for n, i in enumerate(ids, 1):
         t0 = time.time()
-        if (DATA / "analysis" / f"{i}.json").exists() and (DATA / "stems" / str(i) / "beats.json").exists():
+        if analysed(i):
             continue
         with file_lock(DATA / "gpu_analysis", timeout=3600):
             run([str(GPU_PY), "analyze_song.py", "--gpu", "--ids", str(i)])
@@ -74,8 +83,10 @@ def main() -> int:
             run(cmd)                                  # incremental; before the player can plan it with a wrong tempo
         ok = (DATA / "analysis" / f"{i}.json").exists()
         say(f"  {n}/{len(ids)} id {i} {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f}s")
-    run([py, "lang_tag.py"])                      # WhiteGirl = English pop: tag the sung language
-    run([py, "quality_scan.py", "--ids", *map(str, ids)])   # muffled uploads -> no AI picks until upgraded
+    scanned = read_json(DATA / "quality_scan.json", {}) or {}
+    todo = sorted(set(ids) | {i for i in here if str(i) not in scanned})
+    if todo:
+        run([py, "quality_scan.py", "--ids", *map(str, todo)])   # muffled uploads -> no AI picks until upgraded
     say("done")
     return 0
 

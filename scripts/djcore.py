@@ -110,7 +110,9 @@ def file_lock(path: Path, timeout: float = 45.0):
 
 
 def update_json(path: Path, default: Any, fn: Callable[[Any], Any]) -> Any:
-    """Locked read-modify-write. fn mutates/returns the object."""
+    """Locked read-modify-write. fn mutates the object (returns None) or returns the NEW WHOLE object: a lambda
+    with .pop() returns the removed entry. A big dict that would lose more than half its entries is refused
+    (11-30 21:27: exactly that wiped heatmap.json and structure.json)."""
     with file_lock(path):
         obj = read_json(path, None)
         if obj is None and path.exists():
@@ -128,8 +130,11 @@ def update_json(path: Path, default: Any, fn: Callable[[Any], Any]) -> Any:
                     pass
         if obj is None:
             obj = json.loads(json.dumps(default))
+        n0 = len(obj) if isinstance(obj, dict) else 0
         res = fn(obj)
         obj = obj if res is None else res
+        if n0 > 50 and (not isinstance(obj, dict) or len(obj) < n0 / 2):
+            raise ValueError(f"{path.name}: refused to shrink from {n0} entries (file unchanged)")
         write_json(path, obj)
         return obj
 

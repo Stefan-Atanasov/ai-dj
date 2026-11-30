@@ -83,26 +83,8 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
 - **New transition sound stays behind `AIDJ_TX2`** (default off) until the host approves A/B MP3s by ear.
 - **Docs and git:** `docs/MAINTAINING.md` covers which doc holds what, flags, commits and token-cheap habits. Change current-behaviour lines in this file / the skill in the same commit, add the why to the end of `docs/HISTORY.md` (grep it, don't read it whole), and keep this file under ~16 KB.
 
-## Open items (handoff 2026-11-30 ~22:15)
-1. **Transitions v2 is ON since 2026-11-30 23:0x** (host: "switch it on"), via the file `data\tx2_on` (or env `AIDJ_TX2=1`). Delete the file + restart the player = off. Longer start-entry blends, beat-grid fit, clean drum handovers, key-aware melody swaps, vocal-out blend for songs without a break, level rider ≤ 3 dB. An Opus review found no timing bug; its 3 fixes are in (stretch cap 6 %, skip clash+unsynced+quiet-intro, fine_align limit). Still open: the host hasn't listened to the A/B MP3s (`data\renders\tx2 NN before|after …`); quiet intros in clashing keys leave bigger level dips (pairs 01/05); the 2-bar pre-roll cap can skip a loved intro's first bars.
-2. **`data\web_tags.json`** (`scripts\web_tags.py`, DeepSeek web search): proposed year / style / language per song. Run `python scripts\web_tags.py --report`. Apply years carefully. Never apply `kyuchek_feel` (it can't hear the beat), and check style and language by hand: the pilot called "6 bez 10" not kyuchek and "Djeale" Spanish. Nothing live reads this file yet.
-3. **WhiteGirl Pop:** the playlist sync (`whitegirl_job.sh` in the old session's scratchpad) runs `import_folder.py` after the download. That tags with DeepSeek, analyses on the GPU, runs `lang_tag.py` and `quality_scan.py --ids`. Check that non-English songs (Gasolina, Danza Kuduro, Ai Se Eu Te Pego…) end up as non-`en` in `data\lang.json`.
-4. **Audio quality:**
-   - Still bad: "Бял мерцедес" and "Dubai kuchek" are muffled with no better upload; "Bomba si" is clipped.
-   - Listen to the `replace` swaps (matched by title/length, not audio): Hangover, "Ще те хапят комари", "6 bez 10". Originals are in `data\lowq_backup`.
-5. **Stutter at ~21:58 ("Starships"):** cause not found. Watch `late` in state.json and "! … audio stutter" in `player_live.log`.
-6. **Song choice, not done yet:**
-   - `lead()` misses featured artists (Fiki after "Galena, Fiki").
-   - Duplicate songs under two spellings.
-   - Free-text guest requests skip the 12-song replay rule.
-   - ~20 phantom history entries from before the 11-30 fix.
-7. **Booth, not done yet:** the player could write `replanning` + `mood` into state/forecast, so the booth knows exactly when a mood switch has landed (now it uses a 15-25 s timer).
-8. **Unfinished helpers:** `scripts\restart_player.py` and `dj health` (stutter counters, priorities, background CPU, recent restarts) were planned but not written.
-9. **GitHub:** **public** repo https://github.com/Stefan-Atanasov/ai-dj (MIT).
-   - Commits are under the host's name only: `Stefan Atanasov <243114191+Stefan-Atanasov@users.noreply.github.com>` (repo-local git config) and **no Claude co-author lines** (host's rule).
-   - The pre-push hook (`.githooks`, `tests/check_repo.py`) blocks secrets, the booth code, emails, lyrics and audio. `gh` is not installed; pushing works through Git Credential Manager.
-   - GitHub's web-made "Initial commit" carries the host's Gmail. Rewriting it needs a force-push: only if the host says so.
-10. **Year corrections are ON** since 23:06 (file `data/tag_overrides_on`, or env `AIDJ_TAG_OVERRIDES=1`; delete the file + restart player and server = off). 296 era fixes in `data/tag_overrides.json`, see docs/HISTORY.md. DeepSeek is for live playing only (host, 11-30: balance topped up with 5 EUR): no bulk tagging on it.
-11. **Blend-aware song choice:** an Opus agent is reviewing the root causes of cuts and building `scripts/blend_map.py` (which songs mix well, precomputed) behind `data/blendmap_on` / `AIDJ_BLENDMAP` (off). It also checks the 3x popularity weight in anchor slots, era jumps and energy crashes. Review its report and before/after MP3s (`data/renders/bm NN ...`) with the host before switching it on.
-12. **Party clock (host, 11-30 23:2x), NOT built yet:** WhiteGirl Pop from about 20:00-21:00, chalga from 22:30-23:00, party hard until about 03:00, then calmer but still a party. Auto only counts songs today. Plan: let the clock choose the phase in Auto; a manual mood always wins; no Close before 03:00, and after it a calmer phase without energy crashes. Build it after the blend-map agent is done with autopilot.py, test it with simulated nights, and show the host before switching it on.
-13. **Category check (11-30), nothing changed yet:** bucket `m` and kyuchek feel `v` come from an LLM (artist, title, bpm / energy hints), never from listening, and there is no trusted style truth set. Measured energy: C median 0.52 vs W 0.53 (no real difference); 52 C songs < 0.15 and 14 L songs > 0.7; in 18 of these 66 the web check also gives another style (suspects, not proof). Not usable as truth: DeepSeek's web style (it says C for 84 % of the non-P songs, incl. 224 of 250 K) and iTunes / Deezer genres (20-song pilot: nearly all "Pop"). Next: a local listening model (MERT / CLAP embeddings) plus songs labelled by the host, scored on held-out labels, after the party and the import (GPU, CPU and a model download). Uploading audio to any service needs the host's OK. Also: WhiteGirl songs without a language tag count as English (91 of 123 at 23:30), and `lang_tag.py` only runs at the end of the import.
+## Next session
+**Read `docs/NEXT.md` first:** what may still be running or half-finished, the host's open wishes, and which switches are on. Keep it up to date and remove finished items.
+- **Uncommitted changes in `scripts\` may be unfinished agent work.** Don't discard or commit them unreviewed.
+- **Git:** public repo https://github.com/Stefan-Atanasov/ai-dj (MIT). Commits are under the host's name only (repo-local git config), with **no Claude co-author or session lines** (host's rule). The pre-push hook blocks secrets, emails, lyrics and audio. `gh` is not installed; pushing uses Git Credential Manager.
+- **DeepSeek is for live playing only** (host, 11-30): no bulk jobs on it.
