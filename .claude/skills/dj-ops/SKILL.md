@@ -85,11 +85,11 @@ The player picks up newly ready songs at its next planning moment (no restart ne
 - **Song choice:** `autopilot.Planner` (BLOCKS, `flow()`, anchors), `autopilot.mood_fits` (the one mood predicate), `muffled_ids`, `song_lang`; `player.pick` / `_fits` / `mood_pool` / `_quick_pick` / `mood_replan`.
 - **AI queue:** `player.forecaster` → data/forecast.json; `_requeue_fc` puts tried-but-unused songs back.
 - **Host instructions:** `dj_brief.py` (booth chat → rules with expiry; ✕ learning `learn_from_veto`, `_veto_blocked`, `drop_style_rules_for`).
-- **Transitions:** `plan.exits` / `entries` / `candidates`, `render_mix.render_plan`, `player.check` (local level hole, clipping, silence, vocal overlap). Off by default: `AIDJ_RECIPES` (fx, rejected by the host) and `AIDJ_TX2` (v2 blends, awaiting the host's A/B verdict).
+- **Transitions:** `plan.exits` / `entries` / `candidates`, `render_mix.render_plan`, `player.check` (local level hole, clipping, silence, vocal overlap). v2 blends are ON through `data\tx2_on` (host asked; A/B MP3s not heard yet). Off: `AIDJ_RECIPES` (fx, rejected by the host) and `data\blendmap_on` (unfinished). Open work: `docs/NEXT.md`.
 - **Requests:** `server.find_on_youtube` / `match_score` / `premium_version`; limits `REQ_MAX_WAITING`, `REQ_EVERY`, `REPLAY_SONGS`; `player.analyser` (GPU analysis chain).
 - **Safety:** `watchdog.py`, `djcore.file_lock`, `djcore.set_priority`, the `late` / `underruns` counters, the named mutex.
 - **Audio quality:** `quality_scan.py` → data/quality_scan.json; `upgrade_lowq2.py`.
-- **Tags:** `tag_library.py` (DeepSeek), `lang_tag.py` (English check for P), `web_tags.py` (web-search proposals, nothing live reads them).
+- **Tags:** `tag_library.py` (DeepSeek), `lang_tag.py` (English check for P), `web_tags.py` (web-search proposals). Live only through `data\tag_overrides.json` (era fixes), ON through `data\tag_overrides_on`.
 
 ## Rules for changing things
 See `docs/MAINTAINING.md`: tests, feature flags, restarts, commits, and where each kind of note goes.

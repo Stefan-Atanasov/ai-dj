@@ -30,12 +30,15 @@ How to change things without breaking a party, and how to keep the docs useful a
 4. **Restarts:** say "restarting the player now" first. Server: `python scripts\restart_server.py` (~2 s, music unaffected). Player: kill the `scripts\player.py` processes; the watchdog restarts it within ~5 s and it resumes the song. Check with `dj status` and `dj feed 5` that the next song gets planned. A restart with < 75 s left in a song gives a quick plan (normal).
 5. Add a test to `tests/` for every bug fixed live (temp copies of queue/control/state, never the live files). Put a one-line docstring at the top.
 
-## Feature flags (environment variables)
+## Feature flags (environment variables, some also as a file)
+A switch file in `data\` does the same as its env var, survives watchdog restarts and isn't in git. Current state: `docs/NEXT.md`. Changes need a player restart (tag overrides: the server too).
+
 | Flag | Default | What |
 |---|---|---|
-| `AIDJ_TX2` | off | Transitions v2: longer blends, drift cap, key-aware melody swap, vocal-out blend. Awaiting the host's A/B verdict. |
+| `AIDJ_TX2=1` or `data\tx2_on` | off in code, **on at the party PC since 11-30** (host asked; A/B MP3s not heard yet) | Transitions v2: longer blends, drift cap, key-aware melody swap, vocal-out blend. |
+| `AIDJ_BLENDMAP=1` or `data\blendmap_on` | off | Unfinished, unreviewed and uncommitted: blend-aware song choice (docs/NEXT.md, item 2). |
 | `AIDJ_RECIPES` | off | fx recipes (echo_out, roll, loop_out). Rejected by the host on 11-30: "forced". |
-| `AIDJ_TAG_OVERRIDES` | off | Apply data/tag_overrides.json (web-checked tag fixes) in `load_library`. |
+| `AIDJ_TAG_OVERRIDES=1` or `data\tag_overrides_on` | off in code, **on at the party PC since 11-30** | Apply data/tag_overrides.json (web-checked era fixes) in `load_library`. |
 | `AIDJ_LOCAL_ANALYSIS` | `gpu` | How request songs are analysed: `gpu` (DirectML), `1` (CPU, runs out of RAM), `0` (off). |
 | `AIDJ_PRIORITY` | normal | `idle` for background analysis jobs. |
 
