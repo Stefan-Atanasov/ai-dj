@@ -1392,14 +1392,14 @@ details summary{cursor:pointer;font-weight:700;color:var(--mut);min-height:36px;
   <div class="ctl" style="margin-top:8px"><button id="sn">✕ Not this one</button></div>
   <div class="mut" style="font-size:.8rem;margin-top:4px">Picks another song for this slot: your Up next first, else the AI queue. Want a specific one? Tap ⤒ Next on it below, then ✕.</div></div>
  <div class="card"><h2>Up next</h2><div id="list"></div></div>
- <div class="card"><h2>💬 Tell the DJ</h2>
-  <div class="ctl" style="margin-top:0"><input id="cq" placeholder="more retro for 20 min · no Azis tonight · play some Preslava soon" autocomplete="off" enterkeyhint="send"><button id="cs">Send</button></div>
-  <div class="rules" id="rules"></div><div class="chat" id="chat"></div></div>
  <div class="card"><h2>Add a song</h2>
   <input id="q" placeholder="Search the library, or paste a YouTube / Spotify link…" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="res" id="res"></div>
   <div class="mut" id="dlb" style="display:none;margin-top:10px"><div id="dlt" style="margin-bottom:6px"></div>
    <div class="ctl"><button id="dlnext">⬇ Download · play next</button><button id="dlsoon">⬇ Download · soon</button></div></div></div>
+ <div class="card"><h2>💬 Tell the DJ</h2>
+  <div class="ctl" style="margin-top:0"><input id="cq" placeholder="more retro for 20 min · no Azis tonight · play some Preslava soon" autocomplete="off" enterkeyhint="send"><button id="cs">Send</button></div>
+  <div class="rules" id="rules"></div><div class="chat" id="chat"></div></div>
  <div class="card" id="apc" style="display:none"><h2>Requests to approve</h2><div id="aps"></div></div>
  <div class="card"><details><summary>⚙ Settings &amp; log</summary>
   <button class="sw" id="au"></button>
