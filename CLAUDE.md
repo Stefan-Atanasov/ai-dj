@@ -11,7 +11,7 @@ Start Claude **in `C:\AI-DJ`** (`cd C:\AI-DJ; claude`). Started anywhere else (e
    - A leaves right after a sung line; B's singing starts after the handover.
    - Inputs: lyrics (Genius/LRCLIB/Whisper), the Silero VAD voice map and beat_this downbeats.
    - **Song-start entries:** a loved intro plays in full.
-   - YouTube **Most-replayed** curves (`data/heatmap.json`): don't skip B's best part, don't leave A before its first peak.
+   - YouTube **Most-replayed** curves (`data/heatmap.json`): don't skip B's best part, don't leave A before its first peak. **(Data lost on 11-30: not used until it is rebuilt, see docs/NEXT.md, item 0.)**
    - A song entered late isn't left before about 2:10.
    - `chooser.choose` picks one, preferring smooth overlaps and using cuts only when clearly better. The host's feedback lives in `chooser.HOUSE_RULES`.
 3. **Render:** `render_mix.render_plan` renders the transition from Demucs stems in 2–8 s: Rubber Band stretch, bass handover, one voice at a time.
