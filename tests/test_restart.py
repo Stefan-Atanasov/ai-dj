@@ -1,3 +1,4 @@
+"""Restart resume: a request that was planned as next goes back to its queue lane after a restart."""
 import sys, tempfile, json, types
 from pathlib import Path
 sys.path.insert(0, r"C:\AI-DJ\scripts")

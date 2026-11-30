@@ -30,11 +30,12 @@ class F:
 def make():
     f = F()
     for name in ("pick", "restore_queue", "_discard", "_quick_pick", "_run_skip", "_too_late", "_on_air",
-                 "_reconcile_requests", "refresh_lib"):
+                 "_reconcile_requests", "refresh_lib", "_fits", "mood_pool", "_requeue_fc"):
         setattr(f, name, types.MethodType(getattr(P.Player, name), f))
     f.refresh_lib = lambda: None
     f.pick_lock, f.skip_lock, f.fc_lock = threading.Lock(), threading.Lock(), threading.Lock()
     f.taken, f.forecast, f.fc_ver, f.fc_dirty = {}, [], 0, False
+    f._tl = threading.local()                                   # player 11-30: per-thread AI-queue bookkeeping
     f.s = {"history": [1, 2, 3]}
     f.mood = "auto"
     f.all = {i: {"i": i, "a": "A", "t": f"song {i}", "f": "x"} for i in range(1, 40)}
@@ -102,6 +103,9 @@ setq({"up_next": [], "soon": [], "cooldown": []})
 f.forecast = [{"i": 32, "why": "AI"}]
 b, why = f._quick_pick(f.cur)
 check(b["i"] == 32 and not f.forecast, "emergency: AI queue head")
+class _Pl:                                                 # Auto Wave block filter: allow all
+    def block(self): return (None, None, None, None, lambda t: True)
+f.planner = _Pl()
 b, why = f._quick_pick(f.cur)
 check(b["i"] not in (10, 1, 2, 3), "emergency: random ready song, not recent")
 

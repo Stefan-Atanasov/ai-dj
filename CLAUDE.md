@@ -79,8 +79,9 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
 - **After editing `djcore.py`, import-test it** (`python -c "import player"`): it is shared by the player, server and watchdog, and py_compile misses a missing import.
 - **Process priority:** use `djcore.set_priority()`. A plain `windll` SetPriorityClass call fails silently on 64-bit. Verify with `(Get-Process -Id <pid>).PriorityClass`.
 - **Trust the host's ears over counters.** `underruns` only sees an empty buffer, `late` only sees late callbacks, and neither sees USB / Bluetooth faults. Test UI changes the way a phone uses them: flaky Wi-Fi, double taps.
-- **Regression tests** are in `tests\`. They work on temp copies of queue/control/state, so they are safe during a party. `test_brief`, `test_foreign` and `test_premium` call DeepSeek / YouTube.
+- **Tests:** `python tests\run_all.py` before every player restart (offline, ~1 min, below-normal priority, temp copies of queue/control/state; `--net` adds the DeepSeek / YouTube tests). Add a test for every bug fixed live.
 - **New transition sound stays behind `AIDJ_TX2`** (default off) until the host approves A/B MP3s by ear.
+- **Docs and git:** `docs/MAINTAINING.md` covers which doc holds what, flags, commits and token-cheap habits. Change current-behaviour lines in this file / the skill in the same commit, add the why to the end of `docs/HISTORY.md` (grep it, don't read it whole), and keep this file under ~16 KB.
 
 ## Open items (handoff 2026-11-30 ~22:15)
 1. **Transitions v2 (`AIDJ_TX2`):** a builder agent implemented the audit fixes behind the switch in `plan.py` / `render_mix.py`: longer start-entry blends, a sync-drift cap, clean drum handovers, key-aware melody swaps, a gentler level_rider and A's vocal fade. Its report and the A/B MP3s (`data\renders\tx2 NN before|after …`, `tx2.txt`) may still be pending. Next: the host listens. If approved, set `AIDJ_TX2=1` where the player starts (start_party.ps1 / watchdog env) and restart.
@@ -96,9 +97,9 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
    - Free-text guest requests skip the 12-song replay rule.
    - ~20 phantom history entries from before the 11-30 fix.
 7. **Booth, not done yet:** the player could write `replanning` + `mood` into state/forecast, so the booth knows exactly when a mood switch has landed (now it uses a 15-25 s timer).
-8. **Unfinished helpers:** `scripts\restart_player.py` and `dj health` (stutter counters, priorities, background CPU, recent restarts) were planned but not written. `tests\run_all.py` doesn't exist yet.
+8. **Unfinished helpers:** `scripts\restart_player.py` and `dj health` (stutter counters, priorities, background CPU, recent restarts) were planned but not written.
 9. **GitHub:** **public** repo https://github.com/Stefan-Atanasov/ai-dj (MIT).
    - Commits are under the host's name only: `Stefan Atanasov <243114191+Stefan-Atanasov@users.noreply.github.com>` (repo-local git config) and **no Claude co-author lines** (host's rule).
-   - `.gitignore` keeps out the secrets, music, stems, renders, live state, guest data and **`data/analysis/` (lyrics are copyrighted)**. Before every push, check that no codes, emails or lyrics are staged.
-   - `gh` is not installed; pushing works through Git Credential Manager.
+   - The pre-push hook (`.githooks`, `tests/check_repo.py`) blocks secrets, the booth code, emails, lyrics and audio. `gh` is not installed; pushing works through Git Credential Manager.
    - GitHub's web-made "Initial commit" carries the host's Gmail. Rewriting it needs a force-push: only if the host says so.
+10. **Tag review agents:** after the DeepSeek tagging research reports, run 3 Sonnet checkers blind on ~60 contested songs (where the change would move a song to another mood). After the TX2 builder reports, run 1 Opus review of its timing code before the host listens.

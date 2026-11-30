@@ -1,6 +1,20 @@
 # AI DJ – setup and library refresh
 
-State 2026-11-30: everything below is already done on this laptop. The library has 1,206 songs, all with stems and analysis. Use this file for a fresh install, or when adding songs.
+State 2026-11-30: everything below is already done on this laptop. The library has about 1,200 songs, all with stems and analysis. Use this file for a fresh install, or when adding songs.
+
+## 0. Install (fresh machine)
+Windows, Python 3.12, ffmpeg on PATH, Git.
+```
+git clone https://github.com/Stefan-Atanasov/ai-dj C:\AI-DJ
+cd C:\AI-DJ
+git config core.hooksPath .githooks          # pre-push check: no secrets, booth code, emails or lyrics
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3.12 -m venv .venv-gpu                   # optional: local GPU analysis (AMD / DirectML)
+.venv-gpu\Scripts\python.exe -m pip install -r requirements-gpu.txt
+.venv\Scripts\python.exe tests\run_all.py    # needs a library: the tests use real songs
+```
+Not in git (rebuild with §4): the music, `data\stems`, `data\analysis` (lyrics), renders, and the secrets in §1.
 Day-to-day operation, health checks and known failure modes: `.claude\skills\dj-ops\SKILL.md`.
 
 ## 1. Keys → `C:\AI-DJ\.env` (never print or share this file)

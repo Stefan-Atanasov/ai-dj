@@ -1,3 +1,4 @@
+"""Colab GPU job: Demucs stems, beat_this beats, LRCLIB lyrics and Whisper (only without LRCLIB) per song."""
 # AI-DJ Colab job v2 - everything the GPU should do per song, in one pass:
 #   1. Demucs htdemucs song parts (vocals/drums/bass/other) -> Opus 128k
 #   2. beat_this beats + downbeats (real bar grid, not a constant-BPM guess)

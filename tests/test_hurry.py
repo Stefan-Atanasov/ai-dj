@@ -1,3 +1,4 @@
+"""Hurry mode: with < 75 s left in a song, the next transition is planned without DeepSeek in about a second."""
 import sys, shutil, tempfile, time
 from pathlib import Path
 sys.path.insert(0, r"C:\AI-DJ\scripts")

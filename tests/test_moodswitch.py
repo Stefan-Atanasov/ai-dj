@@ -1,3 +1,4 @@
+"""A booth mood switch rebuilds the AI queue in seconds, only with songs that fit the new mood."""
 import sys, shutil, tempfile, time
 from pathlib import Path
 sys.path.insert(0, r"C:\AI-DJ\scripts")

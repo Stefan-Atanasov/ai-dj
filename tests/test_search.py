@@ -1,3 +1,4 @@
+"""Guest search: Cyrillic, Latin and shlyokavitsa spellings find the same songs (prints the hits)."""
 import sys
 sys.path.insert(0, r"C:\AI-DJ\app")
 sys.path.insert(0, r"C:\AI-DJ\scripts")

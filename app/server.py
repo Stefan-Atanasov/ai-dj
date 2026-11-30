@@ -1617,5 +1617,5 @@ def booth(request: Request):
 if __name__ == "__main__":
     ip = lan_ip()
     print(f"\n  Guests:  http://{ip}:{PORT}/     (QR: http://{ip}:{PORT}/qr)   Booth: http://{ip}:{PORT}/dj")
-    print(f"  Booth:   http://{ip}:{PORT}/booth?k={KEY}\n")
+    print("  Booth code: data/booth_key.txt (never printed: logs and screenshots get shared)\n")
     uvicorn.run(app, host="0.0.0.0", port=PORT, log_level="warning")

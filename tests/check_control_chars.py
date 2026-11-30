@@ -1,3 +1,4 @@
+"""Find stray control characters in code and docs (a shell-mangled backslash once became a backspace byte)."""
 from pathlib import Path
 R = Path("C:/AI-DJ")
 files = sorted((R / "scripts").glob("*.py")) + [R / "app" / "server.py", R / "CLAUDE.md", R / "SETUP.md",

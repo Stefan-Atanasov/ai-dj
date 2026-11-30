@@ -1,0 +1,13 @@
+# GPU venv (.venv-gpu): Demucs on DirectML, beat_this, AST live scan. Refreshed 2026-11-30 with:
+#   .venv-gpu\Scripts\python.exe -m pip list --not-required --format=freeze
+beat-this==1.1.0
+click==8.5.1
+demucs==4.1.0
+faster-whisper==1.2.1
+hf-xet==1.8.0
+httpx2==2.16.2
+pyloudnorm==0.2.0
+soundfile==0.14.0
+torch-directml==0.2.5.dev240914
+transformers==4.46.3
+typer==0.29.3
