@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset mixxxVersion="2.5.0+" schemaVersion="1">
+    <info>
+        <name>AI-DJ Bridge</name>
+        <author>AI-DJ</author>
+        <description>Lets C:\AI-DJ autopilot drive Mixxx over a loopMIDI port named "AI-DJ" (SysEx protocol, see AI-DJ.js).</description>
+    </info>
+    <controller id="AIDJ">
+        <scriptfiles>
+            <file functionprefix="AIDJ" filename="AI-DJ.js"/>
+        </scriptfiles>
+        <controls>
+            <!-- MIDI devices hand SysEx to scripts only through an input mapping on status 0xF0
+                 (Mixxx keys it as status 0xF0 / midino 0xFF); called as incomingData(data, length). -->
+            <control>
+                <group>[Master]</group>
+                <key>AIDJ.incomingData</key>
+                <status>0xF0</status>
+                <midino>0xFF</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+        </controls>
+        <outputs/>
+    </controller>
+</MixxxControllerPreset>

@@ -1,0 +1,50 @@
+# --- secrets: never commit
+.env
+data/booth_key.txt
+data/ytm_cookies.txt
+*cookies*.txt
+
+# --- environments / caches
+.venv*/
+__pycache__/
+*.pyc
+node_modules/
+
+# --- third-party project with its own git history
+mixx-dj-mcp/
+
+# --- audio + bulk generated data (rebuild with the scripts, see SETUP.md)
+*.wav
+*.mp3
+*.opus
+*.m4a
+*.flac
+data/stems/
+data/renders/
+data/lowq_backup/
+data/genius/
+data/test_backup_*/
+# lyrics are copyrighted: per-song analysis (synced lyric lines) stays local; rebuild with scripts/analyze_song.py
+data/analysis/
+data/lrc_test.json
+colab/test/
+
+# --- live party state, logs, backups (changes every second; requests.json holds guests' IPs and names)
+data/state.json
+data/feed.jsonl
+data/queue.json
+data/control.json
+data/forecast.json
+data/requests.json
+data/dj_brief.json
+data/*.log
+data/*.err
+data/*.bak-*
+data/*.lock
+data/*.bad-*
+data/gpu_analysis*
+data/library_edit*
+# copies of scripts that old tools left in data/
+data/*.py
+data/*.ps1
+data/*.md

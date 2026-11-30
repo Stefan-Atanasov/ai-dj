@@ -1,0 +1,19 @@
+import sys, shutil, tempfile, time
+from pathlib import Path
+sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+import player as P
+tmp = Path(tempfile.mkdtemp())
+shutil.copy(P.QUEUE, tmp / "queue.json"); P.QUEUE = tmp / "queue.json"; P.FORECAST = tmp / "forecast.json"
+P.ap.feed = lambda *a, **k: None
+p = P.Player(dry=True)
+p.cur = next(t for t in p.all.values() if t.get("m") == "K" and p.all and t["i"] in p.ready_ids)
+for mood in ("K", "C", "P", "R"):
+    p.mood = mood; p.fc_full = p.fc_dirty = True
+    t0 = time.time(); p.refill_forecast(); dt = time.time() - t0
+    ms = [p.all[x["i"]].get("m") for x in p.forecast]
+    print(f"mood {mood}: queue rebuilt in {dt:.1f}s, buckets {ms} {'OK' if set(ms) == {mood} else 'WRONG'}")
+# stale queue: built for R, mood switched to C -> pick() must not take an R song
+p.mood = "C"
+b, why = p.pick(p.cur, set(), fast=True)
+print(f"stale R queue, mood C -> pick: [{b.get('m')}] {P.ap.label(b)} {'OK' if b.get('m') == 'C' else 'WRONG'}")

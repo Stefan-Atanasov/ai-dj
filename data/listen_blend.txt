@@ -1,0 +1,4 @@
+recording 420s from Headphones (USB-C to 3.5mm Headphone Jack Adapter) ...
+integrated loudness:  -15.0 LUFS   sample peak:  -3.5 dBFS   clipped samples: 0
+loudness per 10 s (LUFS): -22 -25 -22 -24 -24 -25 -15 -14 -15 -15 -15 -14 -14 -14 -14 -15 -15 -15 -14 -14 -14 -14 -15 -15 -15 -15 -16 -16 -14 -14 -15 -16 -16 -15 -16 -14 -14 -15 -15 -16 -15 -15 
+silent gaps: at 0s for 7.5s

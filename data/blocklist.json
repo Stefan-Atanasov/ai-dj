@@ -1,0 +1,21 @@
+{
+ "ts": "2026-11-30 02:52",
+ "ids": [
+  702,
+  559,
+  937
+ ],
+ "why": {
+  "702": "live/concert: crowd in 3 of 4 windows (confirmed by ear 2026-11-29)",
+  "559": "live: crowd 0.05-0.22 in 3 of 4 windows",
+  "937": "live/TV: crowd at start + end, 42 s shorter than Spotify"
+ },
+ "review": {
+  "693": "crowd 0.72 at the end only (mashup outro)",
+  "428": "crowd 0.49 at the end only (video/TV outro?)",
+  "909": "crowd 0.45 at the end only",
+  "869": "crowd 0.30 at the end only",
+  "196": "crowd 0.30 at the start only (party intro effect?)"
+ },
+ "note": "player.py skips 'ids' for AI picks; requests/DJ queue still play them. Re-download studio versions, then remove ids here."
+}

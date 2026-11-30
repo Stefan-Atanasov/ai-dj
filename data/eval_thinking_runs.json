@@ -1,0 +1,476 @@
+{
+ "prompts": [
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"0%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [], \"shortlist\": [{\"n\": 1, \"song\": \"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -, chorus: \\\"Той не е като теб, държи ме за ръката,\\\"\"}, {\"n\": 2, \"song\": \"Emilia, DENIS TEOFIKOV - Tragvay si, warm pop-folk, 112 bpm, 2010s, energy 0.38, popularity 7/10 tier -, chorus: \\\"Тръгвай си, не съм момче за теб\\\"\"}, {\"n\": 3, \"song\": \"Fiki, Galena - ZHIVOT MOY, warm pop-folk, 100 bpm, 2020s, energy 0.56, popularity 7/10 tier -, chorus: \\\"Ой, ой, ой, любовта ни, удари ме като цунами\\\"\"}, {\"n\": 4, \"song\": \"Emanuela, Konstantin - Още те обичам, warm pop-folk, 119 bpm, 2010s, energy 0.31, popularity 7/10 tier -, chorus: \\\"Крещи, кълни, да знам, че те боли\\\"\"}, {\"n\": 5, \"song\": \"Alisia, Toni Storaro - Dobre ti beshe, club pop-folk, 117 bpm, 2010s, energy 0.15, popularity 7/10 tier -, chorus: \\\"Добре ти беше мене, като ме болеше\\\"\"}, {\"n\": 6, \"song\": \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -, chorus: \\\"И днес те обичам по същия начин, по който обичах п\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"7%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Galena - Panika, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Fiki - Vamos, Vamos, club pop-folk, 119 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Konstantin - Лека нощ, club pop-folk, 122 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 5, \"song\": \"Galena, Faydee - Habibi, club pop-folk, 118 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Emanuela, Konstantin - Още те обичам, warm pop-folk, 119 bpm, 2010s, energy 0.31, popularity 7/10 tier -, chorus: \\\"Крещи, кълни, да знам, че те боли\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"13%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -\", \"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -, chorus: \\\"И днес те обичам по същия начин, по който обичах п\\\"\"}, {\"n\": 2, \"song\": \"Galin, Dessita, Mirela - Върколакът, club pop-folk, 124 bpm, 2020s, popularity 7/10 tier C\"}, {\"n\": 3, \"song\": \"Emanuela, Konstantin - Още те обичам, warm pop-folk, 119 bpm, 2010s, energy 0.31, popularity 7/10 tier -, chorus: \\\"Крещи, кълни, да знам, че те боли\\\"\"}, {\"n\": 4, \"song\": \"Yanitsa - Твоето Ферари, club pop-folk, 117 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 5, \"song\": \"Molec - 7 Dni, warm pop-folk, 119 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 6, \"song\": \"Tereza, Rumen Borilov - Малката, Сладката, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"20%\", \"anthem_slot\": true, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -\", \"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\", \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A, chorus: \\\"Ще стана и пред всичките ще те награбя, чуваш ли?\\\"\"}, {\"n\": 2, \"song\": \"Валдес - Жега, warm pop-folk, 117 bpm, 2000s, energy 0.18, popularity 8/10 tier R\"}, {\"n\": 3, \"song\": \"Djena - Da te byah ranila, warm pop-folk, 124 bpm, 2010s, energy 0.09, popularity 9/10 tier A, chorus: \\\"Веднъж да си питал как съм?\\\"\"}, {\"n\": 4, \"song\": \"Azis - MMA, club pop-folk, 113 bpm, 2020s, energy 0.50, popularity 9/10 tier A, chorus: \\\"Всичките ти стойки, всички бройки\\\"\"}, {\"n\": 5, \"song\": \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A, chorus: \\\"Про-про-пробвай се, про-про-пробвай ме\\\"\"}, {\"n\": 6, \"song\": \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A, chorus: \\\"Хубаво ми е за бога\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"27%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -\", \"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\", \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -\", \"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A\"], \"shortlist\": [{\"n\": 1, \"song\": \"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -, chorus: \\\"GPS-а не ма намира\\\"\"}, {\"n\": 2, \"song\": \"Galena - Името ти, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Tedi Aleksandrova, Azis - Ня'а проблем, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 4, \"song\": \"Tedi Aleksandrova, Sasho Roman, DJ Ned - Nay-boli me, club pop-folk, 114 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Djena - Moyat nomer, warm pop-folk, 109 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Galena - Panika, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"33%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Danna - Той, club pop-folk, 123 bpm, 2020s, energy 0.33, popularity 7/10 tier -\", \"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\", \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -\", \"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A\", \"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Preslava - Obratno v igrata, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -, chorus: \\\"За любов ми говори, за разврат и за игри\\\"\"}, {\"n\": 4, \"song\": \"Galena - Panika, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Tedi Aleksandrova, Sasho Roman, DJ Ned - Nay-boli me, club pop-folk, 114 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 6, \"song\": \"Tedi Aleksandrova, Azis - Ня'а проблем, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"40%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Toni Storaro, Konstantin - Кома, club pop-folk, 123 bpm, 2010s, popularity 7/10 tier -\", \"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -\", \"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A\", \"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -\", \"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -, chorus: \\\"За любов ми говори, за разврат и за игри\\\"\"}, {\"n\": 2, \"song\": \"Torino, Pashata, Kyriacos Georgiou - Gucci Forema, club pop-folk, 113 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Tedi Aleksandrova, Don Mario - Centrofuga, warm pop-folk, 108 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Tedi Aleksandrova, Sasho Roman, DJ Ned - Nay-boli me, club pop-folk, 114 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"DENIS TEOFIKOV, VANE$$A, Tsvetelina Grahich, Alexander Robov - Ne se otkazvat, warm pop-folk, 108 bpm, 2020s, energy 0.45, popularity 7/10 tier -, chorus: \\\"И хапям здраво, както хапят пикболи, измислени гер\\\"\"}, {\"n\": 6, \"song\": \"Selina - Трафик, warm pop-folk, 109 bpm, 2020s, popularity 7/10 tier B\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"47%\", \"anthem_slot\": true, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Desi Slava, Djordan - Като преди, club pop-folk, 118 bpm, 2020s, energy 0.51, popularity 7/10 tier -\", \"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A\", \"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -\", \"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\", \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A, chorus: \\\"Про-про-пробвай се, про-про-пробвай ме\\\"\"}, {\"n\": 2, \"song\": \"Azis - MMA, club pop-folk, 113 bpm, 2020s, energy 0.50, popularity 9/10 tier A, chorus: \\\"Всичките ти стойки, всички бройки\\\"\"}, {\"n\": 3, \"song\": \"Azis - Kazhi Chestno, warm pop-folk, 113 bpm, 2020s, energy 0.49, popularity 8/10 tier A, chorus: \\\"Рак-та-так-так-рак-так-така-та-так\\\"\"}]}",
+   "k": 3
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"53%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Galin, Azis - Тази дискотека, warm pop-folk, 113 bpm, 2010s, energy 0.98, popularity 9/10 tier A\", \"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -\", \"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\", \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -\", \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A\"], \"shortlist\": [{\"n\": 1, \"song\": \"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Selina - Трафик, warm pop-folk, 109 bpm, 2020s, popularity 7/10 tier B\"}, {\"n\": 3, \"song\": \"Krisko - Bilo Kvot Bilo, club pop-folk, 112 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 4, \"song\": \"Tedi Aleksandrova, Azis - Ня'а проблем, club pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Aria, Alisia - Koy, club pop-folk, 113 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Emilia, DENIS TEOFIKOV - Tragvay si, warm pop-folk, 112 bpm, 2010s, energy 0.38, popularity 7/10 tier -, chorus: \\\"Тръгвай си, не съм момче за теб\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"60%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Dessita, Lidia, Tedi Aleksandrova - GPS-A feat. Tedi Aleksandrova, club pop-folk, 113 bpm, 2020s, energy 0.48, popularity 7/10 tier -\", \"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\", \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -\", \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A\", \"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -, chorus: \\\"Тя, тя обича хулигани, тя, тя уме да ги пани.\\\"\"}, {\"n\": 2, \"song\": \"Tereza, Rumen Borilov - Малката, Сладката, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Torino, Pashata - Свързани Души, warm pop-folk, 118 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Aria, Alisia - Koy, club pop-folk, 113 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 5, \"song\": \"Toni Storaro - Lyato 2016, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 6, \"song\": \"Alisia - Телефона, warm pop-folk, 112 bpm, 2010s, popularity 6/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"67%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Kamelia, Сашо Роман - Името Ти, warm pop-folk, 111 bpm, 2000s, popularity 7/10 tier -\", \"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -\", \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A\", \"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -, chorus: \\\"Да, щом ревнуваме така, даже и от въздуха\\\"\"}, {\"n\": 2, \"song\": \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -, chorus: \\\"Казах не, не, не, не, не, със тебе никога\\\"\"}, {\"n\": 3, \"song\": \"Diona, Silver - Voayor, warm pop-folk, 117 bpm, 2020s, energy 0.85, popularity 7/10 tier C, chorus: \\\"Аре, клати го до долу, до долу, до долу\\\"\"}, {\"n\": 4, \"song\": \"Emilia, DENIS TEOFIKOV - Tragvay si, warm pop-folk, 112 bpm, 2010s, energy 0.38, popularity 7/10 tier -, chorus: \\\"Тръгвай си, не съм момче за теб\\\"\"}, {\"n\": 5, \"song\": \"Lidia - Нека забравя, warm pop-folk, 118 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Anelia, Gamzata - Fenomenalna, club pop-folk, 123 bpm, 2010s, energy 0.17, popularity 7/10 tier -, chorus: \\\"Това разхлащам, после завъртам и те измаждам.\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"73%\", \"anthem_slot\": true, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Emanuela, Galin - 5, 6, 7, 8, club pop-folk, 109 bpm, 2020s, energy 0.43, popularity 7/10 tier -\", \"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A\", \"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -\", \"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A, chorus: \\\"Хубаво ми е за бога\\\"\"}, {\"n\": 2, \"song\": \"Preslava - Moeto slabo myasto, club pop-folk, 129 bpm, 2010s, energy 0.42, popularity 9/10 tier A, chorus: \\\"Да, да, да, да, ти си моето слабо мясо, да, да, да\\\"\"}]}",
+   "k": 2
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"80%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Andrea, Azis - Probvai Se (feat. Azis), club pop-folk, 113 bpm, 2010s, energy 0.19, popularity 9/10 tier A\", \"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -\", \"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -\", \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A\"], \"shortlist\": [{\"n\": 1, \"song\": \"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\"}, {\"n\": 2, \"song\": \"Diona, Silver - Voayor, warm pop-folk, 117 bpm, 2020s, energy 0.85, popularity 7/10 tier C, chorus: \\\"Аре, клати го до долу, до долу, до долу\\\"\"}, {\"n\": 3, \"song\": \"Boris Dali - Shte si govorim pak, club pop-folk, 118 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Desi Slava - Гледай да не бъркаш, club pop-folk, 122 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 5, \"song\": \"Azis - Ti Me Razmaza, warm pop-folk, 112 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Galin - Дилема, warm pop-folk, 118 bpm, 2010s, popularity 5/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"87%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Galin, Ani Hoang, Kristiana - Mezhdu nas, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -\", \"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -\", \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A\", \"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\"], \"shortlist\": [{\"n\": 1, \"song\": \"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Ilian Boyd, Siana - Прати ми локация, club pop-folk, 118 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 3, \"song\": \"Boris Dali - Shte si govorim pak, club pop-folk, 118 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Lorena - Жена за лудницата, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -, chorus: \\\"Казах не, не, не, не, не, със тебе никога\\\"\"}, {\"n\": 6, \"song\": \"SIMONA - Момиче от лед, club pop-folk, 124 bpm, 2020s, popularity 7/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"93%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Djena, Djordan - Huligani, club pop-folk, 119 bpm, 2020s, energy 0.45, popularity 7/10 tier -\", \"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -\", \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A\", \"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\", \"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Lorena, Galena - Все ми е тая, warm pop-folk, 118 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Alisia - Не ме наричай скъпа (feat. Lidia), warm pop-folk, 112 bpm, 2010s, popularity 6/10 tier -\"}, {\"n\": 4, \"song\": \"Lorena - Жена за лудницата, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -, chorus: \\\"Казах не, не, не, не, не, със тебе никога\\\"\"}, {\"n\": 6, \"song\": \"DENIS TEOFIKOV, VANE$$A, Tsvetelina Grahich, Alexander Robov - Ne se otkazvat, warm pop-folk, 108 bpm, 2020s, energy 0.45, popularity 7/10 tier -, chorus: \\\"И хапям здраво, както хапят пикболи, измислени гер\\\"\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Welcome\", \"block_progress\": \"100%\", \"anthem_slot\": true, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Alisia, Konstantin - Lyubov li e, club pop-folk, 123 bpm, 2010s, energy 0.43, popularity 7/10 tier -\", \"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A\", \"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\", \"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Konstantin, Sofi Marinova - Проблем (feat. Sofi Marinova), club pop-folk, 117 bpm, 2010s, energy 0.17, popularity 9/10 tier A, chorus: \\\"Махни се, жени се\\\"\"}, {\"n\": 2, \"song\": \"Azis - MMA, club pop-folk, 113 bpm, 2020s, energy 0.50, popularity 9/10 tier A, chorus: \\\"Всичките ти стойки, всички бройки\\\"\"}, {\"n\": 3, \"song\": \"Konstantin, Tomas - Моята принцеса, warm pop-folk, 119 bpm, 2010s, energy 0.63, popularity 8/10 tier A, chorus: \\\"Голба бин збеста, чуби интереса, няма, няма,\\\"\"}, {\"n\": 4, \"song\": \"Djena - Da te byah ranila, warm pop-folk, 124 bpm, 2010s, energy 0.09, popularity 9/10 tier A, chorus: \\\"Веднъж да си питал как съм?\\\"\"}]}",
+   "k": 4
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Build\", \"block_progress\": \"0%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Anelia - Гот ми е, club pop-folk, 116 bpm, 2010s, energy 0.66, popularity 9/10 tier A\", \"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\", \"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\", \"Konstantin, Sofi Marinova - Проблем (feat. Sofi Marinova), club pop-folk, 117 bpm, 2010s, energy 0.17, popularity 9/10 tier A\"], \"shortlist\": [{\"n\": 1, \"song\": \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -, chorus: \\\"Казах не, не, не, не, не, със тебе никога\\\"\"}, {\"n\": 2, \"song\": \"Julia, Djulia - Бръммм, club pop-folk, 111 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Emanuela - Изневяра, warm pop-folk, 118 bpm, 2010s, energy 0.79, popularity 7/10 tier C, chorus: \\\"Хуче в разно, няма как да стане\\\"\"}, {\"n\": 4, \"song\": \"Krisko, Galena - Красиви лъжи, club pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Ilian Boyd - Happy Birthday, club pop-folk, 117 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 6, \"song\": \"Galena, DJ Damyan, Costi - Welcome to Bulgaria, club pop-folk, 116 bpm, 2010s, popularity 7/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Build\", \"block_progress\": \"6%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"VAYA - Koziruvash ili hvarchish, club pop-folk, 119 bpm, 2020s, popularity 7/10 tier C\", \"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\", \"Konstantin, Sofi Marinova - Проблем (feat. Sofi Marinova), club pop-folk, 117 bpm, 2010s, energy 0.17, popularity 9/10 tier A\", \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Lorena - Жена за лудницата, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 2, \"song\": \"Medi - Здрасти, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 3, \"song\": \"Emanuela - Изневяра, warm pop-folk, 118 bpm, 2010s, energy 0.79, popularity 7/10 tier C, chorus: \\\"Хуче в разно, няма как да стане\\\"\"}, {\"n\": 4, \"song\": \"Ilian Boyd, Siana - Прати ми локация, club pop-folk, 118 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 5, \"song\": \"Adam, SIMONA - Agapi Mou, club pop-folk, 119 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Galena, Emilia, MALINA - Alarma, club pop-folk, 123 bpm, 2010s, popularity 6/10 tier -\"}]}",
+   "k": 6
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Build\", \"block_progress\": \"12%\", \"anthem_slot\": true, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Preslava - Taka ni se pada, warm pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\", \"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\", \"Konstantin, Sofi Marinova - Проблем (feat. Sofi Marinova), club pop-folk, 117 bpm, 2010s, energy 0.17, popularity 9/10 tier A\", \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -\", \"Lorena - Жена за лудницата, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\"], \"shortlist\": [{\"n\": 1, \"song\": \"Azis - Sen Trope, club pop-folk, 113 bpm, 2010s, energy 0.73, popularity 10/10 tier S, chorus: \\\"Але-ле-лей-пак, але-ле-лей-пак\\\"\"}, {\"n\": 2, \"song\": \"Azis - MOTEL, warm pop-folk, 113 bpm, 2020s, energy 0.22, popularity 10/10 tier S, chorus: \\\"Добър вечер, двойна стая има ли?\\\"\"}, {\"n\": 3, \"song\": \"Preslava - Ne se iztrivash, warm pop-folk, 122 bpm, 2010s, energy 0.40, popularity 10/10 tier S, chorus: \\\"Скъпата кола, намерили място\\\"\"}, {\"n\": 4, \"song\": \"Djena, Galin - S men da varvish, club pop-folk, 119 bpm, 2010s, energy 0.34, popularity 10/10 tier S, chorus: \\\"Късно да излизаш и да не се прибираш\\\"\"}]}",
+   "k": 4
+  },
+  {
+   "prompt": "{\"night\": {\"block\": \"Build\", \"block_progress\": \"18%\", \"anthem_slot\": false, \"time\": \"20:35\"}, \"last_songs_oldest_first\": [\"Ax Dain - MOYA SI, club pop-folk, 117 bpm, 2020s, energy 0.73, popularity 7/10 tier -\", \"Konstantin, Sofi Marinova - Проблем (feat. Sofi Marinova), club pop-folk, 117 bpm, 2010s, energy 0.17, popularity 9/10 tier A\", \"Fiki, Azis - Kazah \\\"NE\\\", club pop-folk, 118 bpm, 2010s, energy 0.52, popularity 7/10 tier -\", \"Lorena - Жена за лудницата, club pop-folk, 119 bpm, 2010s, popularity 7/10 tier -\", \"Azis - Sen Trope, club pop-folk, 113 bpm, 2010s, energy 0.73, popularity 10/10 tier S\"], \"shortlist\": [{\"n\": 1, \"song\": \"Emanuela - Изневяра, warm pop-folk, 118 bpm, 2010s, energy 0.79, popularity 7/10 tier C, chorus: \\\"Хуче в разно, няма как да стане\\\"\"}, {\"n\": 2, \"song\": \"Djena - Piyani noshti, warm pop-folk, 107 bpm, 2010s, energy 0.61, popularity 7/10 tier B\"}, {\"n\": 3, \"song\": \"Krisko, Galena - Красиви лъжи, club pop-folk, 113 bpm, 2010s, popularity 7/10 tier -\"}, {\"n\": 4, \"song\": \"Tedi Aleksandrova, Adnan Beats, Game Over - От София до Банско, club pop-folk, 112 bpm, 2020s, popularity 7/10 tier -\"}, {\"n\": 5, \"song\": \"Tsvetina, TONI - Нарцис, warm pop-folk, 112 bpm, 2020s, popularity 6/10 tier -\"}, {\"n\": 6, \"song\": \"Emanuela - Gleday me na snimka, warm pop-folk, 109 bpm, 2010s, energy 0.72, popularity 7/10 tier -, chorus: \\\"Паднеш ли, дръб ще ти обърна\\\"\"}]}",
+   "k": 6
+  }
+ ],
+ "answers": {
+  "v4-pro-max": [
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    5
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    3
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    5
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "off": [
+   [
+    2,
+    2
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "low": [
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "high": [
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "max": [
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ }
+}
