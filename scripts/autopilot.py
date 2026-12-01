@@ -83,11 +83,13 @@ BLOCKS = [
     ("Build", 18, "C", 3, lambda t: _club(t) and t.get("v") != "k"),               # anthems 2009-2022
     ("Peak", 16, "C", 3, lambda t: _club(t) and t.get("v") != "k"),               # kyuchek-feel = its own blocks
     ("Kyuchek run", 10, "K", 3, _kyuchek),
-    ("Retro singalong", 14, "R", 2, _retro),
     ("Kyuchek table", 10, "K", 3, _kyuchek),                                       # "върху маса" songs
     ("Peak 2", 16, "C", 2, lambda t: _club(t) or (_kyuchek(t) and not _era_retro(t) and t.get("m") != "L")),
+    ("Retro singalong", 14, "R", 2, _retro),
     ("Close", 10, "L", 3, _close),                                                 # emotional singalongs, last anthem
 ]
+# order (host 12-01): "first chill a bit, then gradation, peak peak peak, then kyuchek, then peak again, then retro
+# and slow, and end" - retro moved from between the kyuchek blocks to after Peak 2 (was run -> retro -> table)
 # 2026-11-30 host: "not that instant and not so much" + "no serbian or non bulgarian until i ask": blocks are
 # >= 10 songs (~35 min), the 5-song Kyuchek run / Peak hops and the Serbian "Balkan" block are gone. Foreign songs
 # are AI picks only after the host asks in the booth chat (dj_brief.foreign_ok); requests always play.
@@ -109,7 +111,7 @@ PEAK_BLOCKS = {"Peak", "Kyuchek run", "Kyuchek table", "Peak 2"}
 MOOD_BLOCK = {"Warmup_PopFolk": "Welcome", "Modern_Club_Bangers": "Peak", "Retro_2000s_Singalongs": "Retro singalong",
               "Heavy_Kyuchek": "Kyuchek run", "LateNight_Emotional": "Close"}
 WAVE = [(b[2], b[1]) for b in BLOCKS]  # (bucket, songs) - kept for state/booth compatibility
-ANCHOR_POP = 8            # p >= 8 = Tier S/A/R (and Bulgarian songs with 35M+ plays)
+ANCHOR_POP = 8            # p >= 8 = Tier S/A/R (and Bulgarian songs with 35M+ plays)
 HIT_POP = 7               # the anchor slot's stand-in once no fitting anthem is left (12-01)
 NO_REPEAT = 400           # no song repeats within a night (history keeps 400) ...
 S_REPEAT_AFTER = 40       # ... except Tier S: once more, >= 40 songs (~2 h) later, in a peak block
