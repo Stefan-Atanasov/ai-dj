@@ -135,3 +135,4 @@ Host OK (12-01 evening): the six moved out of L via data/tag_overrides.json `m` 
 - `dj find` used `norm()`, which drops every Cyrillic letter: Cyrillic queries matched nothing and Cyrillic titles were invisible. Now `dj_brief.name_toks` ('азис няма' = 'Azis Nyama' = 'nqma'); stdout is UTF-8 for every command.
 - Library: Azis - Няма (id 1301, host's link) downloaded through the request path (256k, DeepSeek tags), analysed on the GPU in 142 s (stems, 32 lyric lines, beats, voice map, energy) + style fingerprint.
 - Library: Камелия - Луда по тебе (id 1302, host's link, 3:17). The old copy (662, 3:04) is a different recording (style z -0.16 between them); the host said it was "the wrong one".
+- Host: "remove old one": 662 (Kamelia - Луда по тебе, the other recording) removed from library.json; its file moved to `data\lowq_backupemoved_662\` with entry.json (restore = move back + add the entry), so a rescan of the music folder does not re-add it.
