@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA, load_library, norm  # noqa: E402
+from djcore import DATA, load_library, norm, write_json  # noqa: E402
 
 AN = DATA / "analysis"
 STEMS = DATA / "stems"
@@ -227,7 +227,7 @@ def main() -> int:
                 continue
         try:
             r = analyse(t)
-            out.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+            write_json(out, r, compact=True)   # atomic (12-01 review)
         except Exception as e:  # noqa: BLE001
             print(f"  ! {t['a'][:20]} - {t['t'][:30]}: {str(e)[:150]}", flush=True)
             continue

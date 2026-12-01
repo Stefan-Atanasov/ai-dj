@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA  # noqa: E402
+from djcore import DATA, write_json  # noqa: E402
 
 AN, STEMS = DATA / "analysis", DATA / "stems"
 
@@ -126,7 +126,7 @@ def main() -> int:
         if ly:
             d["lyrics"] = ly
         d["voice_g"] = gaps(d["voice"], d["len"])
-        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        write_json(p, d, compact=True)   # atomic: the player may be loading it (12-01 review)
         n += 1
     print(f"voice maps added: {n}")
     return 0

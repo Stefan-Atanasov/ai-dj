@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA, load_library  # noqa: E402
+from djcore import DATA, load_library, write_json  # noqa: E402
 
 OUT = DATA / "song_feats.json"
 
@@ -114,7 +114,7 @@ def main() -> int:
             feats[str(i)] = f
             n += 1
     finalize(feats, lib)
-    OUT.write_text(json.dumps(feats, ensure_ascii=False), encoding="utf-8")
+    write_json(OUT, feats, compact=True)   # atomic: the live player reads this file (12-01 review)
     print(f"song features: {n} updated, {len(feats)} total")
     return 0
 

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA, load_library_raw  # noqa: E402
+from djcore import DATA, load_library_raw, write_json  # noqa: E402
 
 OUT = DATA / "bpm_fix.json"
 
@@ -95,7 +95,7 @@ def main() -> int:
         lib_b = float(t.get("b") or 0)
         if lib_b and min(abs(bpm * k / lib_b - 1) for k in (0.5, 1, 2)) > 0.03:
             changed += 1
-    OUT.write_text(json.dumps(out, indent=0), encoding="utf-8")
+    write_json(OUT, out)   # atomic: the live player reads this file (12-01 review)
     print(f"{len(out)} songs with a beat_this tempo ({changed} differ from the library by > 3% after octave "
           f"folding); {irregular} irregular kept their library tempo")
     return 0

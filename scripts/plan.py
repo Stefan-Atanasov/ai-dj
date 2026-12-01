@@ -599,8 +599,10 @@ def simulate(a_an: dict, b_an: dict, ex: dict, en: dict, typ: str, bar_a: float,
         sm = [sum(v for _, v in beat[max(0, j - 1):j + 1]) / len(beat[max(0, j - 1):j + 1]) for j in range(len(beat))]
         back = next((beat[j][0] for j in range(len(beat)) if sm[j] >= ref_beat - 8), beat[-1][0] + 0.5)
         beat_gap = max(0.0, back)
-    # vocal overlap: A sings in [h, h+fade] AND B sings in its timeline mapped to that window
-    va = [(s, e) for s, e in (a_an.get("voice") or a_an["vocals"]["v"]) if e > h and s < h + fade
+    # vocal overlap: A sings in [h - pre, h + fade] AND B sings in its timeline mapped to that window. 12-01 review
+    # (Gemini, verified): A's last line in the pre-roll was ignored (e > h), so a shout or ad-lib in B's intro under
+    # it counted 0 s (4 of 59 random top candidates hid 0.13-0.76 s)
+    va = [(s, e) for s, e in (a_an.get("voice") or a_an["vocals"]["v"]) if e > h - pre and s < h + fade
           and not (ex.get("vocal_out") and s >= h)]      # vocal_out: A's later lines are muted
     vb = [(h + (s - b_at_h) / tempo_b, h + (e - b_at_h) / tempo_b) for s, e in (b_an.get("voice") or b_an["vocals"]["v"])]
     ov = 0.0

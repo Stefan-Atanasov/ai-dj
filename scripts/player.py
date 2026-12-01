@@ -776,8 +776,17 @@ class Player:
         cid = cur["i"] if cur else None
         fo = ap._foreign_ok(ap._brief_rules())
         pop = self.mood == "P"                    # WhiteGirl Pop: only that bucket; otherwise never it
+        # never the blocklist (live recordings), the ✕ list, muffled files or the host's chat bans (12-01 review,
+        # verified: the planner filtered them, this fallback didn't). Each filter is dropped if it empties the pool.
+        no = {int(x) for x in (read_json(DATA / "blocklist.json", {}) or {}).get("ids", [])}
+        no |= set((read_json(QUEUE, DEFAULT_QUEUE) or {}).get("skip", [])) | ap.muffled_ids()
         base = [t for i, t in self.all.items() if i in self.ready_ids and i not in hist and i != cid
                 and (t.get("m") == "P") == pop and (fo or pop or not t.get("foreign"))]
+        base = [t for t in base if t["i"] not in no] or base
+        rules = ap._brief_rules()
+        if rules and any(r.get("kind") == "ban" for r in rules):
+            import dj_brief
+            base = [t for t in base if not dj_brief.banned(t, rules)] or base
         if self.mood in ap.BUCKETS:
             want = [t for t in base if ap.mood_fits(t, self.mood)]
         else:
@@ -817,6 +826,11 @@ class Player:
         threading.Thread(target=dj_brief.learn_from_veto, args=(dict(old["b"]), ctx), daemon=True).start()
         bk, self.backup = self.backup, None
         pos = float(body.get("pos") or self.cur_start)
+        # the ready backup is an AI-queue song: not when the host has a song in Up next (the booth says "Up next
+        # first"), nor one ✕'d since it was rendered (12-01 review, verified)
+        qn = read_json(QUEUE, DEFAULT_QUEUE) or {}
+        if bk and (qn.get("up_next") or bk["nx"]["b"]["i"] in set(qn.get("skip", []))):
+            bk = None
         if (bk and bk["cur"] == self.cur["i"] and bk["nx"]["b"]["i"] != vid and body is self.body
                 and bk["nx"]["info"]["a_from"] > float(body.get("pos") or pos) + 2):
             nx, item = bk["nx"], bk["item"]
@@ -1170,7 +1184,9 @@ class Player:
 
     def _plan_bg(self, cur: dict, start: float, box: dict, gen: int):
         t0 = time.time()
-        while self.control().get("paused"):          # booth "Pause AI": keep playing this song, no new plans
+        # booth "Pause AI": no new AI picks. The host's Up next still gets a normal planned transition (12-01
+        # review, verified: while paused nothing was planned, so the song ran out into the emergency plain fade)
+        while self.control().get("paused") and not (read_json(QUEUE, DEFAULT_QUEUE) or {}).get("up_next"):
             if gen != self.gen:                       # superseded meanwhile: don't wake up and pick later
                 return
             time.sleep(1)
