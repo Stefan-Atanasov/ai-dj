@@ -374,7 +374,52 @@ def level_rider(mix: np.ndarray, before: np.ndarray, after: np.ndarray, max_db: 
     target = 10 ** (np.linspace(l0, l1, n) / 20)
     g = np.clip(target / env, 1.0, 10 ** (max_db / 20))
     g = movavg(g, int(0.6 * SR))
+    # back to unity at both edges: the clip is concatenated with a_head / B's rest at gain 1, and a gain > 1 at
+    # the edge was a level step at each seam (12-01 review)
+    r = min(int(0.3 * SR), n // 4)
+    ramp = np.ones(n)
+    ramp[:r] = np.linspace(0.0, 1.0, r)
+    ramp[n - r:] = np.linspace(1.0, 0.0, r)
+    g = 1.0 + (g - 1.0) * ramp
     return (mix * g[:, None]).astype(np.float32)
+
+
+XF = int(0.02 * SR)       # seam crossfade inside a rendered clip
+PRIME = 0.1               # s of source decoded (and dropped) before each Rubber Band piece: its first ~15 ms fade in
+
+
+def seamless(path: str, pieces: list[tuple[float, float, float]]) -> np.ndarray:
+    """B's rest after the mix, decoded in pieces (p0 source s, dur source s, tempo) for the glide back to its own
+    tempo, joined with XF crossfades. Returns XF EXTRA samples at the head (source just before pieces[0]) so the
+    caller can crossfade the mix's tail into it. 12-01 review (Gemini, verified): the 4 glide pieces and the rest
+    were joined with raw np.concatenate; every Rubber Band piece starts with a ~15 ms fade-in (-47 dB), so each
+    seam was a dip + a jump = clicks in B for ~30 s after every beat-matched blend."""
+    from concurrent.futures import ThreadPoolExecutor
+    args = []
+    for p0, dur, tp in pieces:
+        pre = XF * tp / SR                                    # source seconds of the XF head samples
+        prime = PRIME if abs(tp - 1.0) > 1e-4 else 0.0
+        args.append((p0, dur, tp, pre, prime))
+    with ThreadPoolExecutor(max(1, len(args))) as ex:         # decoded in parallel, as before (render time)
+        ys = list(ex.map(lambda a: decode(path, a[0] - a[3] - a[4], a[4] + a[3] + a[1] + 0.05, a[2]), args))
+    out = None
+    for y, (p0, dur, tp, pre, prime) in zip(ys, args):
+        drop = int(round(prime / tp * SR))
+        if p0 - pre - prime < 0:                              # clipped at the file start: fewer samples to drop
+            drop = max(0, drop - int(round((pre + prime - p0) / tp * SR)))
+        want = XF + int(round(dur / tp * SR))                 # head XF (source just before p0) + body
+        y = y[drop:drop + want]
+        if len(y) < want:
+            y = np.pad(y, ((0, want - len(y)), (0, 0)))
+        out = y if out is None else xjoin(out, y)
+    return out if out is not None else np.zeros((0, 2), np.float32)
+
+
+def xjoin(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """a's last XF samples and b's first XF samples (its head) END at the same source moment: raised-cosine
+    crossfade between them, so the join adds no length and no step."""
+    w = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, XF)))[:, None].astype(np.float32)
+    return np.concatenate([a[:-XF], a[-XF:] * (1 - w) + b[:XF] * w, b[XF:]])
 
 
 def voice_active(v: np.ndarray, win_s: float = 0.1, rel_db: float = -24.0) -> np.ndarray:
@@ -1001,23 +1046,20 @@ def render_plan(a: dict, b: dict, c: dict, lead: float = 20.0, tail: float = 25.
     # samples, so the rest of B continues from there (2026-11-30 review: `b_start + L * tempo_b` skipped or
     # repeated up to 70 ms of B at the seam after every beat-matched blend)
     pos = b_start + (L - (shift + dly) / SR) * tempo_b
-    if abs(tempo_b - 1) > 0.004:   # glide back to B's own tempo over 16 bars: 4 eased steps, decoded in parallel
-        from concurrent.futures import ThreadPoolExecutor
-        seg, jobs = 16 * bar_b / 4, []
+    if abs(tempo_b - 1) > 0.004:   # glide back to B's own tempo over 16 bars: 4 eased steps, then B as it is
+        seg, pieces, p = 16 * bar_b / 4, [], pos
         for k in range(4):
             w_ = (1 - math.cos((k + 1) / 5 * math.pi)) / 2
-            jobs.append((pos, tempo_b + (1 - tempo_b) * w_))
-            pos += seg
-        with ThreadPoolExecutor(5) as ex:
-            futs = [ex.submit(decode, b["f"], p0, seg, tp) for p0, tp in jobs]
-            rest = ex.submit(decode, b["f"], pos, max(1.0, tail - 4 * seg))
-            after = np.concatenate([f.result() for f in futs] + [rest.result()]) * gbn
-        b_end = pos + max(1.0, tail - 4 * seg)
+            pieces.append((p, seg, tempo_b + (1 - tempo_b) * w_))
+            p += seg
+        pieces.append((p, max(1.0, tail - 4 * seg), 1.0))
+        b_end = p + max(1.0, tail - 4 * seg)
     else:
-        after = decode(b["f"], pos, tail) * gbn
+        pieces = [(pos, tail, 1.0)]
         b_end = pos + tail
-    mix = level_rider(mix.astype(np.float32), a_head[-4 * SR:], after[:4 * SR], 3.0 if tx2 else 6.0)
-    y = np.concatenate([a_head, mix, after]).astype(np.float32)
+    after = seamless(b["f"], pieces) * gbn        # XF extra head samples: crossfaded with mix's tail
+    mix = level_rider(mix.astype(np.float32), a_head[-4 * SR:], after[XF:XF + 4 * SR], 3.0 if tx2 else 6.0)
+    y = np.concatenate([a_head, xjoin(mix, after)]).astype(np.float32)
     if echo is not None:
         e = echo[:len(y) - echo_at]
         y[echo_at:echo_at + len(e)] += e

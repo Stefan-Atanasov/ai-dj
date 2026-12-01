@@ -100,6 +100,11 @@ USE_LLM = True            # DeepSeek picks the next song from the shortlist (fal
 LOOKAHEAD_W = 0.5         # weight of "is there a good song after this one" (2-step lookahead)
 LOOP_FROM = 1
 PEAK_BLOCKS = {"Peak", "Kyuchek run", "Kyuchek table", "Peak 2"}
+# A manual booth mood plays by the rules of the auto block it stands for (energy target, play length, Tier S
+# encores, retro canon, slow songs). 12-01 review (Gemini, verified): the bucket names ("Heavy_Kyuchek"...) were in
+# none of these tables, so manual K/C aimed at energy 0.5-0.7 and avoided the biggest bangers.
+MOOD_BLOCK = {"Warmup_PopFolk": "Welcome", "Modern_Club_Bangers": "Peak", "Retro_2000s_Singalongs": "Retro singalong",
+              "Heavy_Kyuchek": "Kyuchek run", "LateNight_Emotional": "Close"}
 WAVE = [(b[2], b[1]) for b in BLOCKS]  # (bucket, songs) - kept for state/booth compatibility
 ANCHOR_POP = 8            # p >= 8 = Tier S/A/R (and Bulgarian songs with 35M+ plays)
 NO_REPEAT = 400           # no song repeats within a night (history keeps 400) ...
@@ -458,7 +463,7 @@ class Planner:
         """Tier S anthems may come back once, >= S_REPEAT_AFTER songs later, only in a peak block,
         and never two encores within ENCORE_GAP songs."""
         k = song_key(t)
-        if t.get("tier") != "S" or block not in PEAK_BLOCKS or keys.count(k) >= 2:
+        if t.get("tier") != "S" or MOOD_BLOCK.get(block, block) not in PEAK_BLOCKS or keys.count(k) >= 2:
             return False
         if any(keys[:j].count(x) for j, x in enumerate(keys) if j >= len(keys) - ENCORE_GAP):
             return False  # an encore already happened recently
@@ -468,6 +473,20 @@ class Planner:
         return len(keys) - last >= S_REPEAT_AFTER
 
     def pick(self, cur: dict | None, mood: str, queue: dict) -> tuple[dict | None, str]:
+        """The next song after cur. The live player plans the song after B as soon as B's audio is QUEUED, ~20 s
+        before B is audible and _announce calls played(B) (12-01 review, verified): picks ran without B in the
+        history (artist rule, no two fillers, anchor counter, block countdown all one song behind). So when cur
+        isn't counted yet, pick on a copy of the state with cur played; the real state is left to _announce."""
+        hist = self.s.get("history", [])
+        if cur and (not hist or hist[-1] != cur["i"]):
+            import copy
+            shadow = copy.copy(self)
+            shadow.s = json.loads(json.dumps(self.s))
+            shadow.played(cur, mood)
+            return Planner._pick(shadow, cur, mood, queue)
+        return self._pick(cur, mood, queue)
+
+    def _pick(self, cur: dict | None, mood: str, queue: dict) -> tuple[dict | None, str]:
         hist = self.s.get("history", [])
         bucket = self.bucket(mood)
         # 1) forced / approved requests first
@@ -530,7 +549,8 @@ class Planner:
             pool = [t for t in lib if t["i"] not in last] or lib
         want_anchor = self.s.get("since_anchor", 0) >= anchor_every - 1
         anchors = [t for t in pool if t.get("p", 0) >= ANCHOR_POP and not (name == "Welcome" and t.get("tier") == "S")]
-        if name == "Retro singalong":  # the 1990s-2000s canon first, 2010s anthems only as backup
+        rule = MOOD_BLOCK.get(name, name)   # a manual mood follows its auto block's rules
+        if rule == "Retro singalong":  # the 1990s-2000s canon first, 2010s anthems only as backup
             old = [t for t in pool if t.get("tier") == "R" or _old(t)]
             anchors = [t for t in anchors if t.get("tier") == "R"] or anchors
             pool = old or pool
@@ -544,13 +564,15 @@ class Planner:
         else:  # keep the anthems for anthem slots, or they're all burnt in the first hour
             pool = [t for t in pool if t.get("p", 0) < ANCHOR_POP] or pool
         last2 = [self.lib.get(i, {}) for i in hist[-2:]] + ([cur] if cur else [])
-        if name != "Close" and any(x.get("m") == "L" for x in last2):  # slow songs alone, >= 2 songs apart
+        if rule != "Close" and any(x.get("m") == "L" for x in last2):  # slow songs alone, >= 2 songs apart
             pool = [t for t in pool if t.get("m") != "L"] or pool
         recent_leads = [self.lib.get(i) or {} for i in hist[-3:]]   # songs, for artist_clash (2026-12-01)
         last_filler = bool(hist) and self.lib.get(hist[-1], {}).get("p", 5) <= FILLER_P
         size = self.block()[1]
         done_frac = 1.0 - (self.s.get("wave_left", size) - 1) / max(1, size - 1) if size > 1 else 0.5
-        e0, e1 = BLOCK_ENERGY.get(name, (0.5, 0.7))
+        if mood in BUCKETS:               # open-ended: aim at the middle of its block's energy range
+            done_frac = 0.5
+        e0, e1 = BLOCK_ENERGY.get(rule, (0.5, 0.7))
         target_e = e0 + (e1 - e0) * min(1.0, max(0.0, done_frac))
         bc = self.block_change(mood)
         # 3) "soon" requests: the first slot 2-6 songs out where the song fits the floor (tempo, energy);
@@ -633,6 +655,7 @@ class Planner:
 def play_target(t: dict, block: str) -> float:
     """How long this song should play (s). Research: retro megamix blocks 1:20-2:30 per song, peak sets
     ~2:45-3:00 (range 1:40-3:50), big singalongs longer - the crowd wants the last chorus."""
+    block = MOOD_BLOCK.get(block, block)
     if block == "Retro singalong":
         return random.uniform(85, 145)
     if block == "Close":
