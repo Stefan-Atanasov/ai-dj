@@ -633,8 +633,11 @@
   "why2": "https://www.radioveronika.bg/article/dzhena-s-lyatno-predlozhenie-otkacheno-vlyubeni",
   "year": 2024,
   "was": {
-   "y": "2010s"
-  }
+   "y": "2010s",
+   "m": "L"
+  },
+  "m": "C",
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.812, embedding not L-like, AST dance music); host OK to move out"
  },
  "291": {
   "y": "2010s",
@@ -2063,8 +2066,11 @@
   "why2": "https://www.videoclip.bg/watch/1733055_lorena-dadoh-ti-vsichko-lorena-dadoh-ti-vsichko",
   "year": 2023,
   "was": {
-   "y": "2010s"
-  }
+   "y": "2010s",
+   "m": "L"
+  },
+  "m": "W",
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.793, embedding not L-like, AST dance music); host OK to move out"
  },
  "739": {
   "y": "2020s",
@@ -2716,5 +2722,33 @@
    "y": "2000s"
   },
   "checked": "sonnet blind check 2026-11-30 agrees"
+ },
+ "505": {
+  "m": "C",
+  "was": {
+   "m": "L"
+  },
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.992, embedding not L-like, AST dance music); host OK to move out"
+ },
+ "248": {
+  "m": "C",
+  "was": {
+   "m": "L"
+  },
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.956, embedding not L-like, AST dance music); host OK to move out"
+ },
+ "251": {
+  "m": "C",
+  "was": {
+   "m": "L"
+  },
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.855, embedding not L-like, AST dance music); host OK to move out"
+ },
+ "394": {
+  "m": "W",
+  "was": {
+   "m": "L"
+  },
+  "why_m": "12-01 energy study: L-tagged but dance (energy E2 0.735, embedding not L-like, AST dance music); host OK to move out"
  }
 }
