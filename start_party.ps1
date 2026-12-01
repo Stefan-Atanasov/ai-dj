@@ -8,6 +8,9 @@ $root = 'C:\AI-DJ'
 $py = "$root\.venv\Scripts\python.exe"
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUNBUFFERED = '1'
+# Python writes UTF-8; PowerShell 5.1 decodes a native program's output with the console codepage, so the logs
+# had 'ÔÇô' for '–' and garbled Cyrillic (12-01 live start)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Test-Running($pattern) {
     [bool](Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -like $pattern })
@@ -50,8 +53,10 @@ if ($Mixxx) {
 # request server + booth in its own window (once)
 if (-not (Test-Running '*server.py*')) {
     # its window AND data\server_live.log (UTF-8, as the watchdog's restarts write it); no -NoExit: the log keeps
-    # the output, and dead windows piled up after watchdog restarts (12-01 review)
-    Start-Process powershell -ArgumentList '-Command', "`$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUNBUFFERED='1'; `$u = New-Object System.Text.UTF8Encoding `$false; & '$py' '$root\app\server.py' 2>&1 | ForEach-Object { `$l = `"`$_`"; `$l; [IO.File]::AppendAllText('$root\data\server_live.log', `$l + `"``r``n`", `$u) }"
+    # the output, and dead windows piled up after watchdog restarts (12-01 review). NO double quotes inside this
+    # -Command string: Windows PowerShell 5.1 strips them on the way to the child (12-01 live start: the window died
+    # at once, the watchdog had to start the server); tests\test_start_party.ps1
+    Start-Process powershell -ArgumentList '-Command', "`$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUNBUFFERED='1'; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; `$u = New-Object System.Text.UTF8Encoding `$false; & '$py' '$root\app\server.py' 2>&1 | ForEach-Object { `$l = [string]`$_; `$l; [IO.File]::AppendAllText('$root\data\server_live.log', `$l + [Environment]::NewLine, `$u) }"
     Start-Sleep -Seconds 3
 }
 

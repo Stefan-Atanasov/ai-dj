@@ -29,10 +29,13 @@ def main() -> int:
     tests = sorted(p for p in HERE.glob("test_*.py") if (net or p.stem not in NET)
                    and (not args or any(a in p.stem for a in args)))
     tests += [HERE / n for n in ALWAYS if not args]
+    tests += sorted(p for p in HERE.glob("test_*.ps1") if not args or any(a in p.stem for a in args))   # start_party
     failed = []
     for p in tests:
         t0 = time.time()
-        r = subprocess.run([PY, str(p)], cwd=str(ROOT / "scripts"), capture_output=True, text=True,
+        cmd = (["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(p)] if p.suffix == ".ps1"
+               else [PY, str(p)])
+        r = subprocess.run(cmd, cwd=str(ROOT / "scripts"), capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=600,
                            env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
         ok = r.returncode == 0
