@@ -1,6 +1,7 @@
 # start_party.ps1 log pipes (12-01 live start): the server window's -Command string died at once (PowerShell 5.1
 # strips double quotes inside Start-Process arguments) and both logs had garbled Cyrillic (console codepage).
-# Runs the EXACT server launch line and the player pipe against a stand-in server.py in a temp folder.
+# Runs the EXACT server launch line, the player pipe and the restart loop against a stand-in in a temp folder.
+# 12-01 live: under 'Stop' the first stderr line of the player ended the loop and set party_off.
 # Run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_start_party.ps1   (exit 0 = ok)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -36,5 +37,16 @@ else {
     if ($pl -notmatch "up $want" -or $pl -notmatch [char]8211) { Write-Host "FAIL player log: [$pl]"; $fail = 1 }
     else { Write-Host 'ok: player pipe logs UTF-8' }
 }
+# 3) the restart loop survives a player that writes to stderr and exits: the loop body exactly as in start_party
+$sp_text = [IO.File]::ReadAllText($sp, [Text.Encoding]::UTF8)
+$i0 = $sp_text.IndexOf('    while ($true) {'); $i1 = $sp_text.IndexOf('} finally {', $i0)
+$body = $sp_text.Substring($i0, $i1 - $i0)
+$body = $body.Replace('& $py "$root\scripts\$dj"', '& $py "$root\app\server.py"').Replace('Start-Sleep 2', '$script:runs++; if ($script:runs -ge 3) { break }')
+$script:runs = 0; $dj = 'stub.py'; $logf = "$root\data\loop.log"; $utf8 = New-Object System.Text.UTF8Encoding $false
+$ErrorActionPreference = 'Stop'
+$ended = $true
+try { Invoke-Expression $body; $ended = $false } catch { Write-Host "loop threw: $_" }
+if ($ended -or $script:runs -lt 3) { Write-Host "FAIL restart loop ended after $($script:runs) run(s)"; $fail = 1 }
+else { Write-Host 'ok: the restart loop keeps restarting a player that writes to stderr' }
 Remove-Item -Recurse -Force $root
 exit $fail

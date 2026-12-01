@@ -90,7 +90,14 @@ try {
     $logf = "$root\data\" + ($dj -replace '\.py$', '') + "_live.log"
     $utf8 = New-Object System.Text.UTF8Encoding $false
     while ($true) {
-        & $py "$root\scripts\$dj" 2>&1 | ForEach-Object { $l = "$_"; $l; [IO.File]::AppendAllText($logf, $l + "`r`n", $utf8) }
+        # 'Continue' + catch around the player: under 'Stop', PowerShell 5.1 turns the FIRST line the player writes
+        # to stderr (via 2>&1) into a terminating NativeCommandError - the loop ended, the finally below set
+        # party_off and the watchdog stood down (12-01 live: a player restart = 27 s of silence). tests\test_start_party.ps1
+        $ErrorActionPreference = 'Continue'
+        try {
+            & $py "$root\scripts\$dj" 2>&1 | ForEach-Object { $l = [string]$_; $l; [IO.File]::AppendAllText($logf, $l + [Environment]::NewLine, $utf8) }
+        } catch { Write-Host "player pipe: $_" -ForegroundColor Yellow }
+        $ErrorActionPreference = 'Stop'
         # stop_party.ps1 sets party_off and kills the player: don't bring it back 2 s later (12-01 review)
         if (Test-Path "$root\data\party_off") { Write-Host 'party_off set - not restarting.' -ForegroundColor Green; break }
         Write-Host "$dj exited ($LASTEXITCODE) - restarting in 2 s (Ctrl+C to stop)" -ForegroundColor Yellow
