@@ -81,7 +81,7 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
 - **Process priority:** use `djcore.set_priority()`. A plain `windll` SetPriorityClass call fails silently on 64-bit. Verify with `(Get-Process -Id <pid>).PriorityClass`.
 - **Trust the host's ears over counters.** `underruns` only sees an empty buffer, `late` only sees late callbacks, and neither sees USB / Bluetooth faults. Test UI changes the way a phone uses them: flaky Wi-Fi, double taps.
 - **Tests:** `python tests\run_all.py` before every player restart (offline, ~1 min, below-normal priority, temp copies of queue/control/state; `--net` adds the DeepSeek / YouTube tests). Add a test for every bug fixed live.
-- **New transition sound stays behind a switch** until the host approves A/B MP3s by ear. Exception: TX2 is on (`data\tx2_on`) because the host asked for it on 11-30 before hearing them.
+- **New transition sound stays behind a switch** until the host approves A/B MP3s by ear. TX2 (`data\tx2_on`) is on and approved by ear (12-01).
 - **Docs and git:** `docs/MAINTAINING.md` covers which doc holds what, flags, commits and token-cheap habits. Change current-behaviour lines in this file / the skill in the same commit, add the why to the end of `docs/HISTORY.md` (grep it, don't read it whole), and keep this file under ~16 KB.
 
 ## Next session
