@@ -1,6 +1,17 @@
-# Next session: start here (updated 2026-12-01 afternoon)
+# Next session: start here (updated 2026-12-01 night)
 
 Remove finished items. The reasons behind past changes are in docs/HISTORY.md (grep it, don't read it whole).
+
+## Party on 2026-12-04: checklist
+State 12-01 21:50: a live test night ran on everything (night plan, new block order, E2, style, TX2, reach); the
+start_party fixes (server window, UTF-8 logs, restart loop) were found and fixed live. 39/39 tests.
+1. Same day, before guests: `python tests\run_all.py`, then `start_party.ps1`, then `C:\AI-DJ\dj health` (all OK).
+2. Speakers on the USB-C adapter before starting (the player picks "USB-C" at startup; booth volume follows it).
+3. Phone: open the booth (`/dj`), check the 🌙 Night plan, try ▶ Next on a song and one mood switch.
+4. A guest request that needs a download (Wi-Fi + YouTube) once: ~1 min to the queue, GPU analysis ~1-2 min.
+5. Not yet tried live: a guest download during the night, ✕ "Not this one", Mix out soon. Watch the feed after each.
+6. No internet: DeepSeek falls back to the planner's own choice after 25 s; music never waits on it.
+7. Restart the player only through the start_party window/watchdog (kill player.py: it resumes in ~5-10 s).
 
 ## Overnight 12-01: what changed (committed 12-01 afternoon)
 Full suite 20/20 at 00:20. Nothing restarted: the next party start loads all of it.
