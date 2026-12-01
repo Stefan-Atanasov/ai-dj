@@ -1532,6 +1532,8 @@ function render(){const st=S.state||{},d=st.decks||{},c=S.control||{};
  $('sk').title='Mixes out at the next clean exit (~15–30 s)';
  const m=c.mood||'auto';if($('mood').dataset.v!==m||!$('mood').options.length){$('mood').innerHTML=MOODS.map(([k,l])=>`<option value="${k}" ${k==m?'selected':''}>${l}</option>`).join('');$('mood').dataset.v=m}
  const nx=st.next;
+ {const ak=st.mood_ack;/* 12-01: the player says when a mood switch has landed (state.mood_ack), no 15 s guess */
+  if(NXP&&NXP.mood&&ak&&ak.mood===NXP.mood&&ak.t!==NXP.ak){toast('mood: '+ak.msg);NXP=null}}
  if(NXP&&(Date.now()>NXP.until||(nx&&nx.id!==NXP.id)))NXP=null;
  $('sn').disabled=!nx||!!NXP;
  $('nxt').innerHTML=nx?`<div class="tt">${esc(nx.title)}</div>${(S.next_by||[]).length?'<span class="bd req">🔥 request · '+esc(S.next_by.join(', '))+'</span> ':''}<div class="why">rendered ✓ ${esc(KIND[nx.kind]||nx.kind||'')}${nx.why?' · <span class="mut">'+esc(nx.why)+'</span>':''}</div>`:'picking…';
@@ -1565,11 +1567,11 @@ $('rules').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const 
 const rq=(id,a)=>act(()=>{if(a==='veto')(S.requests||[]).forEach(r=>{if(r.id===id)r.status='vetoed'});else(S.requests||[]).forEach(r=>{if(r.id===id)r.status='approved'})},()=>api('/api/requests/'+id+'/'+a,{}));
 $('sk').onclick=()=>{ctl({skip:true});toast('Mixing out at the next clean exit…')};
 let NXP=null;   /* {id: the next song being replaced, until, msg} - shown until state.next changes */
-const pend=(msg,ms)=>{const nx=(S.state||{}).next;NXP={id:nx?nx.id:null,until:Date.now()+ms,msg};render()};
+const pend=(msg,ms,mood)=>{const st=S.state||{},nx=st.next,ak=st.mood_ack;NXP={id:nx?nx.id:null,until:Date.now()+ms,msg,mood,ak:ak?ak.t:null};render()};
 $('sn').onclick=()=>{if(NXP)return;pend('picking another song for this slot…',25000);ctl({skip_next:true})};
 $('pz').onclick=()=>ctl({paused:!S.control.paused},()=>{S.control.paused=!S.control.paused});
 $('mood').onchange=e=>{const v=e.target.value,l=(MOODS.find(m=>m[0]===v)||[v,v])[1];
- if(v!=='auto')pend('re-planning for '+l+' – the AI queue refreshes in a few s; next song changes if it doesn\'t fit',15000);
+ if(v!=='auto')pend('re-planning for '+l+' – the AI queue refreshes in a few s; next song changes if it doesn\'t fit',60000,v);
  ctl({mood:v},()=>{S.control.mood=v})};
 $('au').onclick=()=>ctl({auto_requests:S.control.auto_requests===false},()=>{S.control.auto_requests=S.control.auto_requests===false});
 /* ---------- search ---------- */

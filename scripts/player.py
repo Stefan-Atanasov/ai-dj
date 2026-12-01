@@ -864,23 +864,32 @@ class Player:
                 ap.feed("✕ no other clean transition in time - keeping the planned next song", "warn")
 
     def mood_replan(self):
+        """Booth mood switch -> _mood_replan, then state.json `mood_ack` {mood, t, msg}: the booth shows the outcome
+        when it lands instead of guessing with a 15 s timer (12-01)."""
+        mood = self.mood
+        msg = self._mood_replan()
+        self.mood_ack = {"mood": mood, "t": round(time.time(), 1), "msg": msg or "the next song already fits"}
+
+    def _mood_replan(self) -> str | None:
         """Booth mood switch: the planned NEXT was chosen for the old mood -> another song that fits, if there is
         time. Not a veto: the old song is neither blocked nor learned from. Requests / the DJ's picks stay."""
         mood, body, old = self.mood, self.body or {}, self.nxt
         if not old or body.get("t") is None or body.get("t") is not self.cur:
-            return
+            return "the new mood starts with the next pick"
         air = self._on_air()
         if self.cur and air and air["i"] != self.cur["i"]:
-            return                                          # the next song is mixing in already
+            return "the next song is mixing in already: the new mood starts after it"
         why = str(old.get("why") or "").lower()
-        if self._fits(old["b"]) or "request" in why or why.startswith(("queue", "dj")):   # P -> auto too
-            return
+        if "request" in why or why.startswith(("queue", "dj")):
+            return f"next is your pick / a request ({ap.label(old['b'])}): the new mood starts after it"
+        if self._fits(old["b"]):   # P -> auto too
+            return f"the next song already fits ({ap.label(old['b'])})"
         pos = float(body.get("pos") or self.cur_start)
         left = float(old["info"]["a_from"]) - pos
         name = ap.BUCKETS.get(mood, "Auto Wave").replace("_", " ")
         if left < 20:
             ap.feed(f"mood → {name}: too late to change {ap.label(old['b'])} - the new mood starts after it", "dj")
-            return
+            return f"too late to change {ap.label(old['b'])}: the new mood starts after it"
         self.gen += 1
         gen = self.gen
         self.backup = None
@@ -894,10 +903,11 @@ class Player:
             ap.feed(f"next: {ap.label(nx['b'])} · {nx['c']['type']} (new mood)")
             threading.Thread(target=self._plan_backup, args=(self.cur, self.cur_start, pos + AHEAD_S + 6, gen,
                                                              {old["b"]["i"], nx["b"]["i"]}), daemon=True).start()
-        else:
-            self._discard(nx)
-            if gen == self.gen:
-                ap.feed(f"mood → {name}: no clean transition in time - keeping {ap.label(old['b'])}", "warn")
+            return f"next: {ap.label(nx['b'])}"
+        self._discard(nx)
+        if gen == self.gen:
+            ap.feed(f"mood → {name}: no clean transition in time - keeping {ap.label(old['b'])}", "warn")
+        return f"no clean transition in time: keeping {ap.label(old['b'])}, the new mood starts after it"
 
     def skip_now(self):
         """Booth "Mix now": re-plan out of the current song at the earliest safe point."""
@@ -1027,6 +1037,7 @@ class Player:
             "underruns": self.out.underruns if self.out else 0,
             "late": self.out.late if self.out else 0,
             "tx": getattr(self, "tx_log", []),
+            "mood_ack": getattr(self, "mood_ack", None),
         })
 
     def run_dry(self, n: int):

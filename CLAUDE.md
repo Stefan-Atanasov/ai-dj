@@ -42,6 +42,7 @@ Fallback mode: `start_party.ps1 -Mixxx` runs the old `autopilot.py`, which drive
 | `dj mood auto\|W\|C\|R\|K\|L\|P` | override the wave; it stays until changed. The AI queue is rebuilt in seconds, and NEXT is swapped if it doesn't fit and ≥ 20 s are left. `P` = WhiteGirl Pop (English). Back with `dj mood auto` |
 | `dj skip` / `pause` / `resume` | mix out at the earliest clean exit (~15–30 s) / stop planning new songs / continue |
 | `dj feed 10` | last decisions |
+| `dj health` | OK/WARN/BAD lines: processes, state age, audio counters, server, feed warnings, stale locks, switches |
 
 Pick order: DJ queue (`up_next`) → AI queue head → fresh planner pick. Songs on the booth's skip list and `data/blocklist.json` (live/concert recordings) are never auto-picked; requests still play them.
 Buckets: **W** Warmup_PopFolk · **C** Modern_Club_Bangers · **R** Retro_2000s_Singalongs · **K** Heavy_Kyuchek · **L** LateNight_Emotional · **P** WhiteGirl_Pop.

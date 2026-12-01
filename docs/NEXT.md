@@ -100,6 +100,5 @@ At 23:52 on 11-30 the host went to sleep: `data\party_off` is set (the watchdog 
 - **Muffled or clipped, no better upload found:** "Бял мерцедес", "Dubai kuchek"; "Bomba si" and "Бели нощи" are clipped.
 - **Tags:** 188 songs weren't finished in the v2 web check and keep their current tags (don't finish them with DeepSeek). About 234 of the year fixes (2010s vs 2020s) weren't double-checked.
 - **Docs:** regenerate `docs/SCRIPTS.md` (`python scripts/gen_scripts_index.py`) once the agent's files are reviewed.
-- **Booth:** it guesses when a mood switch has landed (15-25 s timer); the player could publish it.
-- **Not written yet:** `scripts\restart_player.py` and `dj health`.
+- **Not written yet:** `scripts\restart_player.py`.
 - **GitHub:** the first commit (made on the website) shows the host's private email. Fixing it needs a force-push: only if the host says so.
