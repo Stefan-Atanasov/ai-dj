@@ -57,6 +57,7 @@ data/blendmap_on
 data/reach_on
 data/crowd_on
 data/style_on
+data/energy2_on
 data/party_off
 # unfinished work and one-off tools (local only)
 data/wip_*/

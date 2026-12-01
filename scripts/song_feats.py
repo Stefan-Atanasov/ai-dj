@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from djcore import DATA, load_library, write_json  # noqa: E402
+from texture import KEYS as TEX_KEYS, texture  # noqa: E402
 
 OUT = DATA / "song_feats.json"
 
@@ -64,11 +66,14 @@ def raw_feats(t: dict) -> dict | None:
         n_exits = 0
     return {"drums_rel": round(drums_rel, 2), "body_db": round(float(np.median(mix[body])) if body.any() else -20.0, 2),
             "lufs": an.get("lufs"), "bpm_real": bpm_real, "exits": n_exits, "intro": round(float(first_line), 1),
-            "voice": round(sung, 2), "len": an["len"]}
+            "voice": round(sung, 2), "len": an["len"], "tex": texture(sd, an["len"])}
 
 
 def finalize(feats: dict, lib: dict) -> None:
-    """energy = percentile rank of a combined drive score (library-relative, robust to mastering)."""
+    """energy = percentile rank of a combined drive score (library-relative, robust to mastering).
+    E2 (data/energy2_on or AIDJ_ENERGY2=1; 12-01 energy study, host: "more accurate"): drums 0.3, body 0.3, 'other'
+    stem articulation 0.2, vocal articulation 0.1, groove 0.1, no tempo term (alone it was chance: 86 BPM ballads
+    read as 172). Ballads-below-the-rest AUC 0.695 -> 0.796; both are kept (energy_v1, energy_e2)."""
     ids = [i for i in feats if "drums_rel" in feats[i]]
     if not ids:
         return
@@ -90,7 +95,26 @@ def finalize(feats: dict, lib: dict) -> None:
         feats[i]["drive"] = round(drive, 4)
     drives = [feats[i]["drive"] for i in ids]
     for i in ids:
-        feats[i]["energy"] = round(pct(feats[i]["drive"], drives), 3)
+        feats[i]["energy_v1"] = round(pct(feats[i]["drive"], drives), 3)
+    # E2: songs without texture (no stems yet) get the median (0.5) for the texture terms
+    tex = [i for i in ids if (feats[i].get("tex") or {}).keys() >= set(TEX_KEYS)]
+    if len(tex) >= 50:
+        tcol = {k: [feats[i]["tex"][k] for i in tex] for k in TEX_KEYS}
+        def tp(i, k):
+            return pct(feats[i]["tex"][k], tcol[k]) if i in tset else 0.5
+        tset = set(tex)
+        gro = {i: (tp(i, "gk0") + tp(i, "ac_beat") + tp(i, "kick8_frac")) / 3 for i in ids}
+        gcol = [gro[i] for i in tex]
+        d2 = {}
+        for k, i in enumerate(ids):
+            g = pct(gro[i], gcol) if i in tset else 0.5
+            d2[i] = 0.3 * pct(cols["drums"][k], cols["drums"]) + 0.3 * pct(cols["body"][k], cols["body"]) +                 0.2 * tp(i, "other_mod") + 0.1 * tp(i, "voc_mod") + 0.1 * g
+        dv = list(d2.values())
+        for i in ids:
+            feats[i]["energy_e2"] = round(pct(d2[i], dv), 3)
+    on = os.environ.get("AIDJ_ENERGY2", "1" if (DATA / "energy2_on").exists() else "0") == "1"
+    for i in ids:
+        feats[i]["energy"] = feats[i].get("energy_e2", feats[i]["energy_v1"]) if on else feats[i]["energy_v1"]
 
 
 def main() -> int:
@@ -107,6 +131,9 @@ def main() -> int:
             continue
         stamp = max(an_p.stat().st_mtime, b_p.stat().st_mtime if b_p.exists() else 0)
         if str(i) in feats and feats[str(i)].get("stamp", 0) >= stamp:
+            if "tex" not in feats[str(i)]:            # analysed before E2: texture only (~3 s)
+                feats[str(i)]["tex"] = texture(DATA / "stems" / str(i), feats[str(i)].get("len") or 0)
+                n += 1
             continue
         f = raw_feats(t)
         if f:
