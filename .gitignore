@@ -54,5 +54,9 @@ data/tx2_on
 data/web_tags_v2.json
 data/tag_overrides_on
 data/blendmap_on
+data/reach_on
+data/crowd_on
+data/style_on
+data/party_off
 # unfinished work and one-off tools (local only)
 data/wip_*/

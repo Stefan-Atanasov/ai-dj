@@ -1,4 +1,5 @@
-"""Retro stays out of the modern blocks, and Close never crashes the energy (11-30 23:15: 'Dar ot sadbata')."""
+"""Retro stays out of the modern blocks (Welcome too, since 12-01), and Close never crashes the energy
+(11-30 23:15: 'Dar ot sadbata')."""
 import copy
 import sys
 
@@ -16,7 +17,7 @@ def is_retro(t):                              # written out here, not imported: 
     return t.get("y") in ("1980s", "1990s", "2000s") or t.get("tier") == "R" or t.get("m") == "R"
 
 
-for name in ("Build", "Peak", "Peak 2", "Close"):
+for name in ("Welcome", "Build", "Peak", "Peak 2", "Close"):
     pool = [t for t in lib if flt[name](t)]
     bad = [t["t"] for t in pool if is_retro(t)]
     print(f"{name}: {len(pool)} songs, {len(bad)} retro")

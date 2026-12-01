@@ -183,14 +183,20 @@ def song_line(t: dict, f: dict, hook: str = "") -> str:
     return ", ".join(bits)
 
 
-def choose_next(cands: list[dict], recent: list[dict], ctx: dict, feats, hook) -> tuple[int, str, str]:
-    """-> (index into cands, reason, source). DeepSeek only (Sonnet's ~10 s is fine too but not needed here)."""
+def choose_next(cands: list[dict], recent: list[dict], ctx: dict, feats, hook, sound=None) -> tuple[int, str, str]:
+    """-> (index into cands, reason, source). DeepSeek only (Sonnet's ~10 s is fine too but not needed here).
+    sound(t) -> '' or 'sounds close to / different from the song playing now' (autopilot.STYLE, audio fingerprint)."""
     if len(cands) == 1:
         return 0, "", "score"
+
+    def line(t):
+        s = song_line(t, feats(t), hook(t))
+        w = sound(t) if sound else ""
+        return f"{s}, {w}" if w else s
     prompt = json.dumps({
         "night": ctx,
         "last_songs_oldest_first": [song_line(t, feats(t)) for t in recent],
-        "shortlist": [{"n": k + 1, "song": song_line(t, feats(t), hook(t))} for k, t in enumerate(cands)],
+        "shortlist": [{"n": k + 1, "song": line(t)} for k, t in enumerate(cands)],
     }, ensure_ascii=False)
     t0 = time.time()
     r = ask_deepseek(prompt, len(cands), timeout=15.0, system=ORDER_SYSTEM)

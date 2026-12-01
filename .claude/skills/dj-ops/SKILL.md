@@ -66,6 +66,7 @@ python fetch_popularity.py  # only after new downloads: YT Music plays (resumabl
 python build_tiers.py       # only after new downloads (popularity tiers)
 python fetch_heatmap.py     # only after new downloads: Most-replayed curves (slow, 11 s/song, resumable)
 C:\AI-DJ\.venv-gpu\Scripts\python.exe scan_live.py   # new downloads: live/concert suspects -> add confirmed ids to data\blocklist.json by hand
+C:\AI-DJ\.venv-gpu\Scripts\python.exe scan_style.py --limit 250   # new songs: style fingerprint (style_on); repeat until "0 songs to scan"
 ```
 Full pipeline for a fresh install: `SETUP.md` §4.
 The player picks up newly ready songs at its next planning moment (no restart needed); `bpm_fix.json` and `library.json` changes need a player restart (safe, resumes).
@@ -82,10 +83,10 @@ The player picks up newly ready songs at its next planning moment (no restart ne
 - Before changing transition logic, render a test chain and let the user listen; live bugs are only found on the speakers.
 
 ## Where to look (current subsystems; the why and the dates are in docs/HISTORY.md, grep it)
-- **Song choice:** `autopilot.Planner` (BLOCKS, `flow()`, anchors), `autopilot.mood_fits` (the one mood predicate), `muffled_ids`, `song_lang`; `player.pick` / `_fits` / `mood_pool` / `_quick_pick` / `mood_replan`.
+- **Song choice:** `autopilot.Planner` (BLOCKS, `flow()`, anchors), `autopilot.mood_fits` (the one mood predicate), `style_bonus` / `stylesim.py` (sound-alike score, `data\style_on` ON since 12-01; new songs need `scan_style.py` in .venv-gpu, `--limit 250` chunks: DirectML leaks RAM), `muffled_ids`, `song_lang`; `player.pick` / `_fits` / `mood_pool` / `_quick_pick` / `mood_replan`.
 - **AI queue:** `player.forecaster` → data/forecast.json; `_requeue_fc` puts tried-but-unused songs back.
 - **Host instructions:** `dj_brief.py` (booth chat → rules with expiry; ✕ learning `learn_from_veto`, `_veto_blocked`, `drop_style_rules_for`).
-- **Transitions:** `plan.exits` / `entries` / `candidates`, `render_mix.render_plan`, `player.check` (local level hole, clipping, silence, vocal overlap). v2 blends are ON through `data\tx2_on` (host asked; A/B MP3s not heard yet). Off: `AIDJ_RECIPES` (fx, rejected by the host) and `data\blendmap_on` (unfinished). Open work: `docs/NEXT.md`.
+- **Transitions:** `plan.exits` / `entries` / `candidates`, `render_mix.render_plan`, `player.check` (local level hole, clipping, silence, vocal overlap). v2 blends are ON through `data\tx2_on` (host asked; A/B MP3s not heard yet). The late-entry fix is ON through `data\reach_on` (12-01, host liked the A/B): no entry into B that leaves B without a clean exit, never a blend traded for a cut. Off: `AIDJ_RECIPES` (fx, rejected by the host), `data\blendmap_on` (unfinished) and `data\crowd_on` (applause penalty, `scan_crowd.py`). Open work: `docs/NEXT.md`.
 - **Requests:** `server.find_on_youtube` / `match_score` / `premium_version`; limits `REQ_MAX_WAITING`, `REQ_EVERY`, `REPLAY_SONGS`; `player.analyser` (GPU analysis chain).
 - **Safety:** `watchdog.py`, `djcore.file_lock`, `djcore.set_priority`, the `late` / `underruns` counters, the named mutex.
 - **Audio quality:** `quality_scan.py` → data/quality_scan.json; `upgrade_lowq2.py`.

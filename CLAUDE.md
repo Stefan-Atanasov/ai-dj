@@ -6,13 +6,13 @@ Start Claude **in `C:\AI-DJ`** (`cd C:\AI-DJ; claude`). Started anywhere else (e
 
 ## How it plays (state 2026-11-30)
 **Default: `scripts/player.py` (render-ahead player).** It plays the music itself, gapless, via WASAPI. Output: the device named "USB-C…" if present, else the Windows default output; `player.py --device N` overrides. No Mixxx. For every song, while it plays:
-1. **Pick:** `Planner.pick` chooses the next song (style blocks, energy curve, popularity tiers, requests, blocklist). DeepSeek Flash (`chooser.py`, reasoning effort low) breaks ties within a near-equal shortlist. The `forecaster` thread keeps the next 6 picks in `data/forecast.json`; that is the **AI queue** the booth shows and edits.
+1. **Pick:** `Planner.pick` chooses the next song (style blocks, energy curve, popularity tiers, requests, blocklist), preferring songs that SOUND like the current one (`stylesim.py`, AST fingerprint from `scan_style.py`; `data/style_on`, on since 12-01). DeepSeek Flash (`chooser.py`, reasoning effort low) breaks ties within a near-equal shortlist. The `forecaster` thread keeps the next 6 picks in `data/forecast.json`; that is the **AI queue** the booth shows and edits.
 2. **Plan:** `plan.candidates` builds voice-safe transitions:
    - A leaves right after a sung line; B's singing starts after the handover.
    - Inputs: lyrics (Genius/LRCLIB/Whisper), the Silero VAD voice map and beat_this downbeats.
    - **Song-start entries:** a loved intro plays in full.
-   - YouTube **Most-replayed** curves (`data/heatmap.json`): don't skip B's best part, don't leave A before its first peak. **(Data lost on 11-30: not used until it is rebuilt, see docs/NEXT.md, item 0.)**
-   - A song entered late isn't left before about 2:10.
+   - YouTube **Most-replayed** curves (`data/heatmap.json`): don't skip B's best part, don't leave A before its first peak. (Rebuilt 12-01 after the 11-30 wipe: 847 songs.)
+   - A song entered late isn't left before about 2:10. B is never entered so late that it has no clean exit of its own (`data\reach_on`, on since 12-01), but a blend is never traded for a cut.
    - `chooser.choose` picks one, preferring smooth overlaps and using cuts only when clearly better. The host's feedback lives in `chooser.HOUSE_RULES`.
 3. **Render:** `render_mix.render_plan` renders the transition from Demucs stems in 2–8 s: Rubber Band stretch, bass handover, one voice at a time.
 4. **Check:** `player.check` rejects renders with dropouts, clipping, a level hole around the mix or vocal overlap, then tries the next candidate or the next song.
@@ -51,10 +51,10 @@ Library row keys: i id, a artist, t title, b bpm (beat_this tempo from `data/bpm
 Source: `C:\Users\stefa\reports\Chalga autopilot DJ research.md` (real Serato logs, 25 DJ mixes, charts).
 - Popularity is real: `p`/`tier` come from `data/tiers.json` (`scripts/build_tiers.py`, max of YT Music plays and video views). The booth shows e.g. "hit · 28M views". Tiers: **S** mega-anthem, **A** anthem, **B/C** hits, **R** retro canon, **X** Balkan import, **F** filler.
 - An **anchor** (p ≥ 8) every 2–4 tracks (every 3rd in a manual mood), only if its energy is within 0.35 of the current song when there is such a choice; anthems saved for anthem slots. Never two fillers in a row.
-- **Style blocks:** Welcome → Build → Peak → Kyuchek run → Retro singalong → Kyuchek table → Peak 2 → Close, then loops from Build. Each is 10–18 songs, and a new block opens with a song that bridges both. Retro (2000s or older, tier R or bucket R) never plays in Build, Peak, Peak 2 or Close, and Close never goes below 0.25 energy. Energy follows `BLOCK_ENERGY` (song_feats energy percentile).
+- **Style blocks:** Welcome → Build → Peak → Kyuchek run → Retro singalong → Kyuchek table → Peak 2 → Close, then loops from Build. Each is 10–18 songs, and a new block opens with a song that bridges both. Retro (2000s or older, tier R or bucket R) never plays in Welcome, Build, Peak, Peak 2 or Close, and Close never goes below 0.25 energy. Energy follows `BLOCK_ENERGY` (song_feats energy percentile).
 - Slow songs one at a time (except Close). No repeats in a night; a Tier S anthem may return once ≥ 40 songs later.
 - Transitions (the host's listening feedback): never cut a singer; longer smooth overlaps; no "instant zero vibe" cuts; one voice at a time; tempo stretch ≤ 4% and glided back; keep a good intro.
-- Same lead artist not within 3 tracks.
+- No artist (lead or featured) of the last 3 tracks again; the same song under another spelling not twice in a night.
 
 ## Requests
 - **Guests:** `http://<LAN>:8000/`, an English phone page that searches in Cyrillic, Latin or shlyokavitsa, takes free text or a link, and shows now playing. Limits per phone: 2 songs waiting, one request every 3 songs, and their songs are spaced 3 apart. A library song can be requested again after 12 other songs (free-text requests skip this check). Auto-accept puts requests in the **soon** lane (played 2–6 songs later when they fit; votes merge).

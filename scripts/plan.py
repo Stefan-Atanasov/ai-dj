@@ -44,6 +44,26 @@ _RHY: dict | None = None
 #    within 1 bar, A's vocal stem fades over 1 bar, level rider <= 3 dB, A built from the original file
 # transitions v2: env AIDJ_TX2=1, or the file data/tx2_on (survives watchdog restarts; delete it + restart = off)
 TX2 = os.environ.get("AIDJ_TX2", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "tx2_on").exists()
+# blend-aware choice (blend_map.py): env AIDJ_BLENDMAP=1 or the file data/blendmap_on (+ restart). Here: B's entries
+# are computed once per pair (same result, ~1/7 of the CPU) and entries that leave little of B to play cost score
+BLENDMAP = os.environ.get("AIDJ_BLENDMAP", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "blendmap_on").exists()
+MIN_LEFT = 110.0         # 22:20 'Chipi Chipi' (144 s) entered on its chorus: 61 s left to plan -> plain fade
+# Reachable exit (2026-12-01, HANDOFF cause 3): 4 'quick plans' on 11-30 followed late entries into B. The player's
+# body of B starts where the rendered clip ends (b_body_start); from there B needs a normal exit the player can
+# still use, and >= 75 s left (else the next plan is a quick plan that takes cuts). Candidates without one are
+# dropped while any other is left. env AIDJ_REACH=1 or the file data/reach_on (+ player restart). OFF until the
+# host has heard A/B transitions (measurements: data/wip_blend/reach_*.py, test: tests/test_reach.py).
+REACH = os.environ.get("AIDJ_REACH", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "reach_on").exists()
+# Applause / crowd inside a song (2026-12-01, host on the Hajde -> V tvoite ochi test: "had applause a bit and
+# kinda meh"): Hajde's staged applause break at 2:36-2:42 looked like a clean 'no singing' exit. data/crowd_map.json
+# (scan_crowd.py) holds those segments; a transition whose audible A tail before the handover or B's entry overlaps
+# one costs CROWD_PEN. env AIDJ_CROWD=1 or the file data/crowd_on (+ restart). OFF until the host has heard it.
+CROWD = os.environ.get("AIDJ_CROWD", "0") == "1" or (Path(__file__).resolve().parent.parent / "data" / "crowd_on").exists()
+CROWD_PEN, CROWD_A_BEFORE = 2.0, 8.0
+REACH_LEAD, REACH_TAIL = 12.0, 14.0   # = player.LEAD, player.TAIL (tests/test_reach.py checks it)
+REACH_MIN_PLAY = 25.0                 # player._plan_bg: not before start + max(25, AHEAD_S + 6)
+REACH_HURRY = 75.0                    # player._plan_bg: < 75 s left = quick plan (no DeepSeek, cuts accepted)
+_REACH: dict = {}
 _BEATS: dict[int, tuple[float, list[float], list[float]]] = {}
 
 
@@ -329,6 +349,22 @@ def voice_next(an: dict, x: float, tail: float = 0.7) -> float:
 
 
 _HEAT: dict | None = None
+_CROWD: dict | None = None
+
+
+def crowd_segs(i: int) -> list[tuple[float, float]]:
+    """Applause / crowd segments [(start, end)] in song i's source seconds (data/crowd_map.json, scan_crowd.py)."""
+    global _CROWD
+    if _CROWD is None:
+        try:
+            _CROWD = json.loads((DATA / "crowd_map.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _CROWD = {}
+    return [(float(s[0]), float(s[1])) for s in (_CROWD.get(str(i)) or {}).get("segs") or []]
+
+
+def crowd_hit(segs: list[tuple[float, float]], t0: float, t1: float) -> bool:
+    return any(s < t1 and e > t0 for s, e in segs)
 
 
 def replay(i: int) -> dict | None:
@@ -594,6 +630,60 @@ def plan_lengths(typ: str, ex: dict, en: dict, bar_a: float, tempo_b: float) -> 
     return pre, max(0.3, room)
 
 
+def b_body_start(b: dict, c: dict, bar_a: float) -> float:
+    """B's source second where the player's body of B starts after candidate c (the next plan's `start`):
+    player.run sets cur_start = info["b_end"] - XF (20 ms); render_mix.render_plan (classic recipe, no breath
+    bars - the player sets neither) ends the mix at pos = b_at_h + fade * tempo_b (minus fine_align's <= 70 ms
+    shift), then plays TAIL more seconds of B, or, when B is stretched (|tempo_b - 1| > 0.4 %), glides back to
+    B's own tempo over 16 of B's bars + max(1, TAIL - 16 bars): ~35-40 s instead of 14. A cut: tempo 1, B
+    starts at/just before its entry (quiet_start only moves back), so `at` is the latest it can be."""
+    typ = c["type"]
+    tempo = 1.0 if typ == "phrase_cut" else float(c["tempo_b"])
+    at = float(c["entry"]["at"])
+    if typ == "phrase_cut":
+        b_h = at
+    elif c.get("b_at_h") is not None:          # TX2: the planner's grid-fitted B second on the handover
+        b_h = float(c["b_at_h"])
+    else:                                      # render_mix: B's bar line near its line - 1 of A's bars
+        b_h = at - bar_a * tempo
+    pos = max(0.0, b_h) + float(c["fade"]) * tempo
+    if abs(tempo - 1) > 0.004:
+        glide = 16 * 4 * 60.0 / max(60.0, float(b.get("b") or 120))
+        return pos + glide + max(1.0, REACH_TAIL - glide) - 0.02
+    return pos + REACH_TAIL - 0.02
+
+
+def reach_limit(b: dict, bn: dict) -> float:
+    """Latest body start from which B's own plan still finds a normal exit (exits(), early=False: a line
+    ending >= max(first chorus end, start + 50), so h - LEAD >= start + 25 always holds) and is no quick plan
+    (>= REACH_HURRY s left). Monotone in the start, so one exits() call per song: start -1e6 (only the first-
+    chorus rule applies), target 1e9 (the latest exit first). exits() itself keeps h <= len - 2: an outro exit
+    near the end is fine for a blend (fade_plan's len - 12 is the crossfade's own rule). Cached per song and
+    analysis shape: exits() + lines_of cost ~0.1 s."""
+    length = float(bn["len"])
+    full = float(b.get("l") or length)
+    key = (b["i"], length, full, len(bn.get("voice") or []), REACH_HURRY)
+    hit = _REACH.get(key)
+    if hit is None:
+        exs = exits(b, bn, -1e6, 1e9, early=False)
+        hit = -1e9
+        if exs:
+            last = max(exs, key=lambda e: e["h"])
+            # exits() tests the line's own end; line_end may have slid past a held note (never into the next line)
+            hit = max((float(l["e"]) for l in lines_of(bn) if l["text"] == last["text"]
+                       and float(l["e"]) <= last["line_end"] + 0.011), default=last["line_end"]) - 50.0
+        hit = min(hit, full - REACH_HURRY)
+        if len(_REACH) > 20000:
+            _REACH.clear()
+        _REACH[key] = hit
+    return hit
+
+
+def reach_ok(b: dict, bn: dict, b_start: float) -> bool:
+    """Body start b_start (rounded UP to the second: the strict side) leaves B a normal exit of its own."""
+    return math.ceil(b_start) <= reach_limit(b, bn)
+
+
 def candidates(a: dict, b: dict, start: float, target: float, last_types: list[str], block: str = "",
                early: bool = False) -> list[dict]:
     a_an, b_an = load_analysis(a["i"]), load_analysis(b["i"])
@@ -608,14 +698,16 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
     b_lines = lines_of(b_an)
     b_first_chorus = next((l["t"] for l in b_lines if l["chorus"]), None)
     rp_a, rp_b = replay(a["i"]), replay(b["i"])
+    crowd_a, crowd_b = (crowd_segs(a["i"]), crowd_segs(b["i"])) if CROWD else ([], [])
     res = []
     exs = exits(a, a_an, start, target, early)
     # TX2 "vocal-out blend" (host 11-30: I Kissed A Girl -> Freed From Desire was cut): A has no instrumental
     # break, so leave right after a sung line, drop A's VOCAL stem there and blend A's band under B's intro
     vocal_out_ok = TX2 and match and not any(x["kind"] != "line" for x in exs)
     clash = not cam_ok(a.get("k"), b.get("k"))
+    ens = entries(b, b_an) if BLENDMAP else None
     for ex in exs:
-        for en in entries(b, b_an):
+        for en in (entries(b, b_an) if ens is None else ens):
             for typ in TYPES:
                 if typ in ("intro_under_line", "outro_intro") and not match:
                     continue
@@ -679,6 +771,8 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                     score -= 0.01 * max(0.0, grid["spread"] - 60)
                     if grid["err"] > 50 or grid["spread"] > 100:     # render swaps drums hard: nothing of A can stay
                         score -= 1.0 + (1.0 if not cam_ok(a.get("k"), b.get("k")) else 0.0)
+                if BLENDMAP:                                         # too little of B left to plan its own exit
+                    score -= 0.08 * max(0.0, MIN_LEFT - (b_an["len"] - en["at"]))
                 if vo:
                     score -= 0.8                                     # A's singer is cut off by the stem, not a break
                 if b.get("p", 5) >= 9 and b_first_chorus is not None and en["at"] > b_first_chorus + 1:
@@ -697,6 +791,14 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                     score -= 1.5
                 if ex["kind"] == "line" and typ == "phrase_cut":
                     score -= 2.5                                     # cut right after a line: punchy, less smooth
+                applause = None
+                if CROWD:                                            # leave / enter on applause (Hajde, 12-01)
+                    if crowd_hit(crowd_a, ex_used["h"] - CROWD_A_BEFORE, ex_used["h"] + 1.0):
+                        applause = "A"
+                    elif crowd_hit(crowd_b, b_from, float(en["at"]) + 4.0):
+                        applause = "B"
+                    if applause:
+                        score -= CROWD_PEN
                 cand = {"type": typ, "score": round(score, 2), "exit": ex_used, "entry": en,
                         "b_peak": rp_b["first_peak"] if rp_b else None, "skips_b_peak": skips_peak, "jump_pct": round(jump, 1), "tempo_b": round(tempo_b, 4),
                         "beatmatch": tempo_b != 1.0, **sim}
@@ -706,7 +808,32 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                                 beatmatch=match and typ in ("intro_under_line", "outro_intro"))
                     if grid:
                         cand["grid"] = grid
+                if applause:
+                    cand["applause"] = applause                      # only with CROWD on: off = unchanged dicts
+                if REACH:
+                    cand["b_body"] = round(b_body_start(b, cand, bar_a), 2)
+                    cand["reach"] = reach_ok(b, b_an, cand["b_body"])
                 res.append(cand)
+    if REACH and res:
+        # an entry that leaves B no usable exit of its own ends in a quick plan -> cut / crossfade / plain fade
+        # (11-30: Chipi Chipi, Кеш кеш, Kazhi Chestno, Мръсна жега). Drop those while another candidate is left;
+        # if none is (the player then tries another song): prefer the one that leaves the most of B
+        ok = [c for c in res if c["reach"]]
+        blends_ok = [c for c in ok if c["type"] != "phrase_cut"]
+        top = lambda cs: max(cs, key=lambda c: c["score"])["type"]  # noqa: E731
+        if ok and top(res) != "phrase_cut" and top(ok) == "phrase_cut":
+            # never trade a blend now for a cut now (12-01 night sims: 3 of 8 REACH changes swapped an intro blend
+            # for a phrase_cut, one failing player.check): a sure cut is worse than a possible quick plan later.
+            # A reachable blend -> only blends; none -> nothing dropped or re-scored (switch-off order; the cuts'
+            # reach=True keeps the player from hunting another song)
+            if blends_ok:
+                res = blends_ok
+        elif ok:
+            res = ok
+        else:
+            first = min(c["b_body"] for c in res)
+            for c in res:
+                c["score"] = round(c["score"] - 0.1 * (c["b_body"] - first), 2)
     if len(last_types) >= 2 and last_types[-1] == last_types[-2]:   # hard rule: never 3 of a kind in a row
         other = [c for c in res if c["type"] != last_types[-1] and c["type"] != "phrase_cut"]
         res = other or res                                          # ...but variety never forces a cut (user: cuts = "zero vibe")
@@ -729,7 +856,8 @@ def describe(c: dict) -> str:
             f"song played {ex['play'] // 60:.0f}:{ex['play'] % 60:02.0f}; B enters on its {en['kind']} {b_line} at {fmt(en['at'])}"
             f"{' with ' + str(round(c['pre'], 1)) + 's of its intro under A' if c['pre'] > 0.3 else ''}; "
             f"vocal overlap {c['vocal_overlap_s']}s, level dip {c['dip_db']}dB, "
-            f"{'beat-matched, stretch ' + str(round(abs(c['tempo_b'] - 1) * 100, 1)) + '%' if c['beatmatch'] else 'no beat-matching'}")
+            f"{'beat-matched, stretch ' + str(round(abs(c['tempo_b'] - 1) * 100, 1)) + '%' if c['beatmatch'] else 'no beat-matching'}"
+            f"{'; applause in ' + ('A before the handover' if c['applause'] == 'A' else 'B at its entry') if c.get('applause') else ''}")
 
 
 def main() -> int:

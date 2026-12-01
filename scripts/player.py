@@ -54,6 +54,9 @@ def ready(t: dict) -> bool:
 
 
 # ------------------------------------------------------------------ checks
+DROP_DB, DROP_S = 20.0, 0.3   # check(): a run this long and this far under the music inside a transition = audible gap
+
+
 def check(y: np.ndarray, info: dict, c: dict, local: bool | None = None) -> tuple[bool, str]:
     """Reject renders with NaN, clipping, dropouts, a level hole or vocal overlap. local (default: with
     AIDJ_RECIPES): the hole is measured only around the transition, against the LOWER of A's level before and
@@ -83,6 +86,16 @@ def check(y: np.ndarray, info: dict, c: dict, local: bool | None = None) -> tupl
         ref = min(a_lv, b_lv)
         w0, w1 = max(0, int((t0 - 1) / 0.05)), max(int((t0 - 1) / 0.05) + 1, int((t1 + 1) / 0.05) - k)
         hole = ref - float(st[w0:min(w1, len(st))].min())
+        # a SHORT dropout inside the transition: the 3 s average above smooths it away and -45 dB is absolute.
+        # 12-01 host: "st05on has silence" - Рана -> Не ме заслужаваш, B entered at 2.1 s inside its fade-in
+        # (-38 dB) while A's stems were already out: 0.7 s at -40 dB, 25 dB under the music, passed as 'hole 4.6'.
+        z0, z1 = max(0, int((t0 - float(info.get("pre") or 0) - 1) / 0.05)), min(len(db), int((t1 + 1) / 0.05))
+        run = best = 0
+        for v in db[z0:z1]:
+            run = run + 1 if v < ref - DROP_DB else 0
+            best = max(best, run)
+        if best * 0.05 >= DROP_S:
+            return False, f"{best * 0.05:.1f}s dropout ({DROP_DB:.0f}+ dB under the music) in the transition"
     else:
         hole = ref - float(st.min())
     if hole > 7:
@@ -137,6 +150,13 @@ class Output:
 
     def start(self):
         self.stream.start()
+
+
+def _fallback_rank(cs: list[dict]) -> tuple[bool, bool, bool]:
+    """plan.REACH only: which last-resort pair to take when no song blends cleanly. Room for B's own exit
+    first (else B's next transition is rough too), then a blend, then a drum handover, then a cut."""
+    return (any(c.get("reach", True) for c in cs), any(c["type"] in ("intro_under_line", "outro_intro") for c in cs),
+            any(c["type"] == "drum_handover" for c in cs))
 
 
 def usb_device() -> int | None:
@@ -275,6 +295,8 @@ class Player:
         skip = set(q.get("skip", []))
         if not q.get("up_next"):
             with self.fc_lock:
+                if ap.BLENDMAP:
+                    self._blend_first(cur, set(exclude) | skip)
                 while self.forecast:
                     x = self.forecast.pop(0)
                     self.fc_ver += 1
@@ -331,6 +353,29 @@ class Player:
             return ap.mood_fits(t, self.mood)
         return t.get("m") != "P"
 
+    def _blend_first(self, cur: dict | None, out: set[int]):
+        """Blend switch on (call with fc_lock held): the first AI pick in the queue that blends out of cur comes
+        first. Never past a request; nothing moves when none blends. Map lookups only."""
+        for k, x in enumerate(self.forecast):
+            if x.get("src") == "request":
+                return
+            t = self.all.get(x["i"])
+            if t and x["i"] not in out and self._fits(t) and ap.blend_code(cur, t) not in ("d", "c", "n"):
+                if k:
+                    self.forecast.insert(0, self.forecast.pop(k))
+                return
+
+    def _blend_chain(self, last: dict | None, base: list[dict]) -> list[dict]:
+        """Blend switch on: kept AI picks that no longer blend with the song before them (NEXT changed) are
+        replaced by fresh picks; requests always stay."""
+        out = []
+        for x in base:
+            t = self.all[x["i"]]
+            if x.get("src") == "request" or ap.blend_code(last, t) not in ("d", "c", "n"):
+                out.append(x)
+                last = t
+        return out
+
     def _too_recent(self, b: dict, why: str) -> bool:
         """Last guard for every AI pick (planner, AI queue, retries): the same song (by title key) within the
         last S_REPEAT_AFTER plays is refused. Requests / the DJ's own picks are exempt. 11-30 22:41: 'Окадар'
@@ -340,7 +385,12 @@ class Player:
             return False
         k = ap.song_key(b)
         recent = [self.all[i] for i in self.s.get("history", [])[-ap.S_REPEAT_AFTER:] if i in self.all]
-        if any(ap.song_key(t) == k for t in recent):
+        # 2026-12-01: also the same song under another spelling / a second copy ('Edin na million' = 'Един на милион')
+        try:
+            twins = self.planner.twin_keys([t["i"] for t in recent])
+        except Exception:  # noqa: BLE001  (never block a pick on this check)
+            twins = set()
+        if k in twins or any(ap.song_key(t) == k for t in recent):
             print(f"  {ap.label(b)}: played in the last {ap.S_REPEAT_AFTER} songs - not again", flush=True)
             return True
         return False
@@ -445,10 +495,19 @@ class Player:
             # hates cuts ("zero vibe", 11-30 "cutting flow too fast, forced"). Simulated night: 9/60 first picks
             # can't blend, 5 of them have a blendable alternative within 1-7 more picks.
             blend = any(c["type"] in ("intro_under_line", "outro_intro") for c in cs)
+            # plan.REACH (off by default): every entry into B leaves B without a usable exit of its own (the
+            # next plan would be a quick plan -> cut / crossfade / plain fade): not a blend, try another song.
+            # As a last resort it ranks below any pair whose entry leaves B room. The song the booth already
+            # shows as next ("Mix now", a later exit after slow planning) is kept, as before.
+            reach = not plan.REACH or any(c.get("reach", True) for c in cs)
+            if plan.REACH and not reach and not (attempt == 0 and prefer):
+                blend = False
+                print(f"  {ap.label(b)}: no entry leaves it a clean exit", flush=True)
             if not blend and not is_request and not hurry and attempt < 8:
                 # user: cuts = "zero vibe". A different song that blends beats the planner's first choice.
-                if cut_only is None or (any(c["type"] == "drum_handover" for c in cs)
-                                        and all(c["type"] == "phrase_cut" for c in cut_only[2])):
+                if cut_only is None or ((_fallback_rank(cs) > _fallback_rank(cut_only[2])) if plan.REACH else
+                                        (any(c["type"] == "drum_handover" for c in cs)
+                                         and all(c["type"] == "phrase_cut" for c in cut_only[2]))):
                     cut_only = (b, why, cs)              # fallback: a drum handover beats a hard cut
                 print(f"  {ap.label(b)}: no blend possible - trying another song", flush=True)
                 continue
@@ -523,6 +582,8 @@ class Player:
             last = t or last
         base = [x for x in base if x["i"] not in skip and x["i"] not in up and x["i"] in self.all
                 and x["i"] not in hist[-200:]]
+        if ap.BLENDMAP:
+            base = self._blend_chain(last, base)
         for x in base:
             sim.played(self.all[x["i"]], mood)
             last = self.all[x["i"]]
@@ -1175,6 +1236,8 @@ class Player:
                     continue
                 cs = plan.candidates(cur, b, start, target, self.last_types[-2:], self.planner.block_name(self.mood))
                 cs = [c for c in cs if c["type"] != "phrase_cut" and c["exit"]["h"] - c["pre"] - LEAD >= nb]
+                if plan.REACH:                           # the swap must not leave B without an exit either
+                    cs = [c for c in cs if c.get("reach", True)]
                 if not cs:
                     continue
                 bx = self._render_best(cur, b, x.get("why") or "AI queue", cs, llm=False)

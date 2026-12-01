@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import sys
 import time
@@ -74,7 +75,9 @@ def _close(t):
 
 
 BLOCKS = [
-    ("Welcome", 16, "W", 4, lambda t: t.get("m") in ("W", "C") and _not_k(t)),       # mid-tempo favourites, no kyuchek
+    ("Welcome", 16, "W", 4, lambda t: t.get("m") in ("W", "C") and _not_k(t) and not _era_retro(t)),   # mid-tempo
+    # favourites, no kyuchek; no retro since 2026-12-01 (21 of 653 songs, e.g. 'Chujdi Grehove'), like Build/Peak.
+    # If < 3 are left, pick() falls back to any fresh W song.
     ("Build", 18, "C", 3, lambda t: _club(t) and t.get("v") != "k"),               # anthems 2009-2022
     ("Peak", 16, "C", 3, lambda t: _club(t) and t.get("v") != "k"),               # kyuchek-feel = its own blocks
     ("Kyuchek run", 10, "K", 3, _kyuchek),
@@ -121,8 +124,84 @@ def cam_ok(a: str, b: str) -> bool:
     return na == nb
 
 
+_ARTISTS: dict = {}
+
+
+def artists_of(t: dict | None) -> tuple[str, frozenset]:
+    """(lead, every credited artist) in one spelling for all scripts (dj_brief.artists: 'Азис' = 'Azis'), plus a
+    '(feat. X)' / 'ft. X' that is only in the title. 2026-12-01: lead() took the first comma part of `a` as typed,
+    so 'Galin, Lidia' could follow 'Lidia', '... (feat. Lidia)' wasn't seen and 'Малина' wasn't 'MALINA'."""
+    a, ti = (t or {}).get("a") or "", (t or {}).get("t") or ""
+    if (a, ti) not in _ARTISTS:
+        try:
+            import re
+            import dj_brief
+            names = [" ".join(x) for x in dj_brief.artists({"a": a})]
+            lead_ = names[0] if names else ""
+            for m in re.findall(r"\b(?:feat|ft)\b\.?\s*([^()\[\]|]+?)\s*(?:\s[-–]\s|[()\[\]|]|$)", ti, flags=re.I):
+                names += [" ".join(x) for x in dj_brief.artists({"a": m})]
+        except Exception:  # noqa: BLE001  (never break a pick: the old rule)
+            lead_ = a.split(",")[0].strip().lower()
+            names = [lead_]
+        _ARTISTS[(a, ti)] = (lead_, frozenset(n for n in names if n))
+    return _ARTISTS[(a, ti)]
+
+
 def lead(t: dict | None) -> str:
-    return (t or {}).get("a", "").split(",")[0].strip().lower()
+    """The lead artist, the same key as dj_brief.lead_key (✕ learning)."""
+    return artists_of(t)[0]
+
+
+def artist_clash(t: dict, recent: list) -> bool:
+    """"Same lead artist not within 3 tracks", featured artists included (2026-12-01): no artist of t (lead or
+    featured) among the artists of the last 3 songs (`recent`, dicts). Offline night: it penalises ~12 % of the
+    scored candidates per pick (was ~6.5 %), so the pool doesn't starve."""
+    al = artists_of(t)[1]
+    return any(al & artists_of(r)[1] for r in recent)
+
+
+def _title_key(t: dict) -> str:
+    """Loose title for spotting one song under two spellings: no (...)/[...], ' - ...' or feat tails, a trailing
+    remix/version word dropped, phone-Bulgarian spellings unified (dj_brief.name_toks: 'Vij' = 'Виж')."""
+    import re
+    import dj_brief
+    s = re.sub(r"\(.*?\)|\[.*?\]", " ", t.get("t") or "")
+    s = re.split(r"\s[-–—|]\s|\b(?:feat|ft)\b", s, flags=re.I)[0]
+    s = re.sub(r"\s+(?:remix|remake|rmx|mix|version|edit)\s*$", "", s.strip(), flags=re.I)
+    return "".join(dj_brief.name_toks(s))
+
+
+def _shared_artist(x: dict, y: dict) -> bool:
+    ax, ay = artists_of(x)[1], artists_of(y)[1]
+    if ax & ay:
+        return True
+    sx, sy = [set(n.split()) for n in ax], [set(n.split()) for n in ay]   # 'Slavi Trifonov Ku-Ku Band' (no comma)
+    return any(p <= q or q <= p for p in sx for q in sy if p and q)
+
+
+def same_songs(songs) -> dict:
+    """id -> song_keys of the library's other entries that are the same song. 2026-12-01: song_key (exact
+    transliteration of the title) missed 'Edin na million' / 'Един на милион', 'Vij Kakvo' / 'Виж какво', and
+    the same audio downloaded under another title ('Мръсна Песен 2' = 'Мръсна Песен'). Twins = the same loose
+    title and a shared artist, or the same audio (length, drop and outro equal to 10 ms)."""
+    groups: dict = {}
+    for t in songs:
+        try:
+            k = _title_key(t)
+        except Exception:  # noqa: BLE001
+            k = ""
+        if k:
+            groups.setdefault(("title", k), []).append(t)
+        if t.get("l") and t.get("d") is not None and t.get("o"):
+            groups.setdefault(("audio", round(float(t["l"]), 2), round(float(t["d"]), 2), round(float(t["o"]), 2)),
+                              []).append(t)
+    out: dict = {}
+    for g, ts in groups.items():
+        for x in ts:
+            for y in ts:
+                if x is not y and (g[0] == "audio" or _shared_artist(x, y)):
+                    out.setdefault(x["i"], set()).add(song_key(y))
+    return out
 
 
 FEATS: dict = {}
@@ -192,9 +271,76 @@ def flow(t: dict, cur: dict | None, target_e: float | None, block_change: bool =
     return s
 
 
+# Blend-aware choice, off by default: env AIDJ_BLENDMAP=1 or the file data/blendmap_on (+ player restart). The
+# planner prefers songs that really blend out of the current one (data/blend_map.json, built offline by
+# blend_map.py; one string lookup per song). AI picks only: requests and the DJ's picks return before scoring.
+BLENDMAP = os.environ.get("AIDJ_BLENDMAP", "0") == "1" or (DATA / "blendmap_on").exists()
+BLEND_Q = 0.35           # per blend quality step ('1'..'9', 5 = neutral)
+BLEND_D = -5.0           # only a drum handover
+BLEND_C = -9.0           # only a cut
+BLEND_N = -12.0          # no transition at all (dead end)
+ANCHOR_W = 3.0           # popularity weight in an anthem slot
+ANCHOR_W_BM = 3.0        # ... with the switch on
+
+
+def blend_code(cur: dict | None, t: dict) -> str:
+    """'1'..'9' blends, 'd' drum handover, 'c' cut, 'n' nothing, '.' unknown (= neutral, as without a map)."""
+    if not BLENDMAP or not cur:
+        return "."
+    try:
+        import blend_map
+        return blend_map.code(cur["i"], t["i"])
+    except Exception:  # noqa: BLE001  (never break a pick)
+        return "."
+
+
+def blend_bonus(cur: dict | None, t: dict) -> float:
+    c = blend_code(cur, t)
+    return BLEND_Q * (int(c) - 5) if c.isdigit() else {"d": BLEND_D, "c": BLEND_C, "n": BLEND_N}.get(c, 0.0)
+
+
+# Style-aware choice (2026-12-01), off by default: env AIDJ_STYLE=1 or the file data/style_on (+ player restart).
+# Host on test pairs: the liked ones stayed in one style (kyuchek -> kyuchek, even 0.41 -> 0.87 energy), the meh
+# ones jumped style mid-block (Azis 'Kazhi Chestno' -> Emilia 'Прощавам ти': "songs kinda unmatching"). The
+# bucket/feel flags are too coarse, so this uses how alike the songs SOUND (stylesim: AST fingerprint from
+# scan_style.py), as a z-score against random pairs. Songs without a fingerprint get 0.
+STYLE = os.environ.get("AIDJ_STYLE", "0") == "1" or (DATA / "style_on").exists()
+STYLE_W = 1.5            # points per standard deviation of similarity ...
+STYLE_CAP = 2.0          # ... clipped at +-2 sd: +-3 points, about one cam_ok or a 2-point popularity step
+
+
+def style_bonus(cur: dict | None, t: dict) -> float:
+    if not STYLE or not cur:
+        return 0.0
+    try:
+        import stylesim
+        z = stylesim.z(cur["i"], t["i"])
+    except Exception:  # noqa: BLE001  (never break a pick)
+        return 0.0
+    return 0.0 if z is None else STYLE_W * max(-STYLE_CAP, min(STYLE_CAP, z))
+
+
+def style_word(cur: dict | None, t: dict) -> str:
+    """For DeepSeek's shortlist (it ranks songs within 3.5 points, more than the style bonus): '' when unknown/average."""
+    if not cur:
+        return ""
+    try:
+        import stylesim
+        z = stylesim.z(cur["i"], t["i"])
+    except Exception:  # noqa: BLE001
+        return ""
+    if z is None or abs(z) < 1.0:
+        return ""
+    return "sounds close to the song playing now" if z > 0 else "sounds different from the song playing now"
+
+
 def score(t: dict, cur: dict | None, want_anchor: bool, recent_leads: list[str], last_filler: bool,
           target_e: float | None = None, block_change: bool = False) -> float:
-    s = t.get("p", 5) * (3.0 if want_anchor else 1.0) + flow(t, cur, target_e, block_change)
+    s = t.get("p", 5) * ((ANCHOR_W_BM if BLENDMAP else ANCHOR_W) if want_anchor else 1.0) + \
+        flow(t, cur, target_e, block_change)
+    if BLENDMAP:
+        s += blend_bonus(cur, t)
+    s += style_bonus(cur, t)
     if cur:
         s -= min(tx.bpm_gap(cur.get("b", 0), t.get("b", 0)), 0.3) * 12   # octave-folded tempo gap
         if cam_ok(cur.get("k", ""), t.get("k", "")):
@@ -203,8 +349,8 @@ def score(t: dict, cur: dict | None, want_anchor: bool, recent_leads: list[str],
             s += 1.0
             if tx.bpm_gap(cur.get("b", 0), t.get("b", 0)) <= tx.BLEND_LIMIT:
                 s += 2.0                                              # -> a smooth synced blend
-    if lead(t) and lead(t) in recent_leads:   # same lead artist at least 3 songs apart
-        s -= 8
+    if artist_clash(t, recent_leads):   # same artist (lead or featured) at least 3 songs apart; recent_leads =
+        s -= 8                         # the last 3 songs (dicts) since 2026-12-01, was their lead names
     if last_filler and t.get("p", 5) <= FILLER_P:
         s -= 6
     return s + random.uniform(-1.5, 1.5)
@@ -279,6 +425,13 @@ class Planner:
         if (state or {}).get("wave_left") is not None:
             state["wave_left"] = min(state["wave_left"], BLOCKS[i][1])   # never more songs than the block has
 
+    def twin_keys(self, ids) -> set:
+        """song_keys of the other spellings / copies of these songs (same_songs), cached per planner library."""
+        tw = getattr(self, "_twins", None)
+        if tw is None or tw[0] is not self.lib:   # the player swaps in a new lib dict when songs get ready
+            tw = self._twins = (self.lib, same_songs(self.lib.values()))
+        return {k for i in ids for k in tw[1].get(i, ())}
+
     def block(self) -> tuple:
         return BLOCKS[self.s.get("wave_i", 0) % len(BLOCKS)]
 
@@ -335,6 +488,8 @@ class Planner:
         recent = set(keys[-NO_REPEAT:])
         if cur:
             recent.add(song_key(cur))
+        # 2026-12-01: the same song under another spelling / a second copy of its audio counts as played too
+        recent |= self.twin_keys(hist[-NO_REPEAT:] + ([cur["i"]] if cur else []))
         # the pop block and the chalga night never leak into each other
         lib = [t for t in self.lib.values() if (t.get("m") == POP_BUCKET) == (bucket == POP_BUCKET)]
         lib = lib or list(self.lib.values())
@@ -391,7 +546,7 @@ class Planner:
         last2 = [self.lib.get(i, {}) for i in hist[-2:]] + ([cur] if cur else [])
         if name != "Close" and any(x.get("m") == "L" for x in last2):  # slow songs alone, >= 2 songs apart
             pool = [t for t in pool if t.get("m") != "L"] or pool
-        recent_leads = [lead(self.lib.get(i)) for i in hist[-3:]]
+        recent_leads = [self.lib.get(i) or {} for i in hist[-3:]]   # songs, for artist_clash (2026-12-01)
         last_filler = bool(hist) and self.lib.get(hist[-1], {}).get("p", 5) <= FILLER_P
         size = self.block()[1]
         done_frac = 1.0 - (self.s.get("wave_left", size) - 1) / max(1, size - 1) if size > 1 else 0.5
@@ -426,13 +581,19 @@ class Planner:
         nxt_e = target_e + (e1 - e0) / max(1, size)
         def ahead(b: dict) -> float:
             cands = [c for c in nxt_pool if c["i"] != b["i"] and lead(c) != lead(b)]
-            return max((flow(c, b, nxt_e) + 0.3 * c.get("p", 5) for c in cands), default=-5.0)
+            if BLENDMAP:                  # a song that blends into nothing good is a dead end
+                return max((flow(c, b, nxt_e) + 0.3 * c.get("p", 5) + blend_bonus(b, c) + style_bonus(b, c)
+                            for c in cands), default=-5.0)
+            return max((flow(c, b, nxt_e) + 0.3 * c.get("p", 5) + style_bonus(b, c) for c in cands), default=-5.0)
         total = {t["i"]: score(t, cur, want_anchor, recent_leads, last_filler, target_e, bc) + LOOKAHEAD_W * ahead(t)
                  + nud(t) for t in first}
         ranked = sorted(first, key=lambda t: -total[t["i"]])
         best, llm_why = ranked[0], ""
         # only near-equals on flow go to the LLM: taste decides between good options, never against the flow
         shortlist = [t for t in ranked[:6] if total[t["i"]] >= total[best["i"]] - 3.5]
+        if BLENDMAP:                      # DeepSeek can't hear transitions: only blendable songs, if there are any
+            shortlist = [t for t in shortlist if blend_code(cur, t) not in ("d", "c", "n")] or shortlist
+            best = shortlist[0]
         if USE_LLM and not getattr(self, "no_llm", False) and len(shortlist) > 1:   # taste: DeepSeek picks
             try:
                 import chooser
@@ -446,7 +607,8 @@ class Planner:
                     lines = dj_brief.brief_lines(rules)
                     if lines:
                         ctx["dj_brief"] = lines
-                k, reason, src = chooser.choose_next(shortlist, recent_t, ctx, feats, chorus_hook)
+                sound = (lambda t: style_word(cur, t)) if STYLE else None
+                k, reason, src = chooser.choose_next(shortlist, recent_t, ctx, feats, chorus_hook, sound)
                 best, llm_why = shortlist[k], (f" · {reason}" if reason else "")
             except Exception:  # noqa: BLE001
                 pass

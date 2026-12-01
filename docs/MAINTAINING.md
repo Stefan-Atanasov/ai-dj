@@ -37,6 +37,9 @@ A switch file in `data\` does the same as its env var, survives watchdog restart
 |---|---|---|
 | `AIDJ_TX2=1` or `data\tx2_on` | off in code, **on at the party PC since 11-30** (host asked; A/B MP3s not heard yet) | Transitions v2: longer blends, drift cap, key-aware melody swap, vocal-out blend. |
 | `AIDJ_BLENDMAP=1` or `data\blendmap_on` | off | Unfinished, unreviewed and uncommitted: blend-aware song choice (docs/NEXT.md, item 2). |
+| `AIDJ_REACH=1` or `data\reach_on` | **on** (12-01, host liked the A/B) | Uncommitted: drop entries into B that leave B no usable exit of its own (late entry -> quick plan -> cut/crossfade); never turns a blend into a cut. `tests/test_reach.py`. |
+| `AIDJ_CROWD=1` or `data\crowd_on` | off | Uncommitted (12-01): a transition that leaves A right after applause / crowd noise, or enters B on it, costs 2.0 (`data\crowd_map.json` from `scan_crowd.py`). `tests/test_crowd.py`. |
+| `AIDJ_STYLE=1` or `data\style_on` | **on** (12-01, host: "on better") | Uncommitted (12-01): the next song gets up to +-3 points for sounding like (or unlike) the current one (`stylesim.py`, AST fingerprint `data\style_emb.npz` from `scan_style.py`); DeepSeek's shortlist says "sounds close to / different from". `tests/test_style.py`. |
 | `AIDJ_RECIPES` | off | fx recipes (echo_out, roll, loop_out). Rejected by the host on 11-30: "forced". |
 | `AIDJ_TAG_OVERRIDES=1` or `data\tag_overrides_on` | off in code, **on at the party PC since 11-30** | Apply data/tag_overrides.json (web-checked era fixes) in `load_library`. |
 | `AIDJ_LOCAL_ANALYSIS` | `gpu` | How request songs are analysed: `gpu` (DirectML), `1` (CPU, runs out of RAM), `0` (off). |
