@@ -571,6 +571,9 @@ class Planner:
         if rule != "Close" and any(x.get("m") == "L" for x in last2):  # slow songs alone, >= 2 songs apart
             pool = [t for t in pool if t.get("m") != "L"] or pool
         recent_leads = [self.lib.get(i) or {} for i in hist[-3:]]   # songs, for artist_clash (2026-12-01)
+        # house rule "no artist of the last 3 tracks" as a filter (12-01 sim: the -8 penalty lost to anthem/style
+        # bonuses for featured artists 3 songs back: Galin & Azis -> Azis); only if something else is left
+        pool = [t for t in pool if not artist_clash(t, recent_leads)] or pool
         last_filler = bool(hist) and self.lib.get(hist[-1], {}).get("p", 5) <= FILLER_P
         size = self.block()[1]
         done_frac = 1.0 - (self.s.get("wave_left", size) - 1) / max(1, size - 1) if size > 1 else 0.5
