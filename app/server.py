@@ -423,7 +423,9 @@ def find_in_library(query: str) -> dict | None:
     return None
 
 
-def pipeline(rid: str, mode: str = "soon", tid: int | None = None):
+def pipeline(rid: str, mode: str = "soon", tid: int | None = None, guest: bool = False):
+    """guest=True: a guest's auto-accepted request (api_request). The booth's own downloads and the host's
+    approve / ▶ Next on a guest request call it with guest=False: the host is never limited."""
     rs = read_json(REQUESTS, {"items": []}) or {"items": []}
     r = next((x for x in rs["items"] if x["id"] == rid), None)
     if not r:
@@ -450,6 +452,15 @@ def pipeline(rid: str, mode: str = "soon", tid: int | None = None):
                 raise RuntimeError("analysis failed")
             if (read_json(STATE, {}) or {}).get("mode") != "render-ahead":   # player mode: no Mixxx to rescan
                 update_json(CONTROL, DEFAULT_CONTROL, lambda c: c.update(rescan=True))  # make Mixxx see the file
+        ago = recently_played(hit["i"]) if guest and tid is None else None
+        if ago is not None:
+            # 2026-12-01: free text that resolves to a library song skipped the replay rule that api_request
+            # applies to a picked library song (a guest could re-request the song that just played)
+            left = REPLAY_SONGS - ago
+            _set_req(rid, status="too_soon", track=hit["i"], title=f"{hit.get('a', '')} – {hit.get('t', '')}",
+                     msg=f"Тази мина току-що 🙂 Пробвай пак след {left} песни / just played - try again in {left} songs")
+            feed(f"request too soon (played {ago} songs ago): {q[:60]}", "req")
+            return
         lane = place_in_queue(hit["i"], mode, who, rid)
         title = f"{hit.get('a', '')} – {hit.get('t', '')}"
         status = {"up_next": "next", "soon": "queued", "cooldown": "cooldown", "vote": "queued",
@@ -481,6 +492,25 @@ def json_body(fn):
 REQ_MAX_WAITING = 2  # per phone (host 11-30: "a single person can request only a few, not back to back")
 REQ_EVERY = 3        # songs between two requests from one phone; their songs also play >= 3 apart (queue "at")
 REPLAY_SONGS = 12   # a guest may request a song again once 12 others played (~40 min; host 11-30, was 60)
+REQ_STALE_S = 12 * 3600   # 2026-12-01: older requests are from another night (the "t" stamp, new since 12-01)
+REQ_STALE_SONGS = 25      # ... or made > 25 songs ago and in no queue lane (the player's _reconcile_requests window)
+
+
+def _req_tonight(r: dict, c: dict) -> bool:
+    """2026-12-01: does this request still count for the phone limits? requests.json keeps 300 items across
+    nights, but the player's play counter (n_played, stored as n0) restarts at 0 on a new night, so last
+    night's n0 made "songs since" negative (blocked a phone for up to 12 songs) and last night's never-played
+    'queued' requests counted as "2 songs waiting" all night. Old items have only "ts" = HH:MM, no date."""
+    t = r.get("t")
+    if t is not None and time.time() - float(t) > REQ_STALE_S:
+        return False
+    n0 = r.get("n0")
+    if n0 is None:
+        return True
+    ago = c["n"] - int(n0)
+    if ago < 0:                                   # the counter restarted since: another night
+        return False
+    return ago <= REQ_STALE_SONGS or r.get("track") in c["inq"] or r.get("track") in (c["next"], c["now"])
 
 
 def songs_since(tid: int, hist: list[int], lib: dict) -> int | None:
@@ -526,7 +556,10 @@ def api_request(request: Request, body: dict):
     def fn(rs):
         items = rs.setdefault("items", [])
         c = _play_ctx(read_json(STATE, {}) or {}, read_json(QUEUE, DEFAULT_QUEUE) or {})
-        mine = [r for r in items if r.get("ip") == ip and r.get("status") not in ("failed", "vetoed")]
+        # 2026-12-01: only tonight's requests count (_req_tonight); a free-text request refused as "too_soon"
+        # (just played) doesn't use up the phone's turn, like the library path's 409 that stores nothing
+        mine = [r for r in items if r.get("ip") == ip and r.get("status") not in ("failed", "vetoed", "too_soon")
+                and _req_tonight(r, c)]
         if sum(1 for r in mine if derive_status(r, c) in LIVE_REQ) >= REQ_MAX_WAITING:
             raise HTTPException(429, f"Макс. {REQ_MAX_WAITING} чакащи песни / you already have "
                                      f"{REQ_MAX_WAITING} songs waiting - wait until one plays")
@@ -536,6 +569,7 @@ def api_request(request: Request, body: dict):
             raise HTTPException(429, f"Следваща заявка след {left} песни / next request in {left} "
                                      f"song{'s' if left > 1 else ''} 🙂")
         items.append({"id": rid, "q": q, "name": name, "ip": ip, "ts": time.strftime("%H:%M"),
+                      "t": round(time.time()),        # 2026-12-01: tells last night's requests apart
                       "status": "approved" if auto else "pending", "track": tid,
                       "n0": (read_json(STATE, {}) or {}).get("n_played", 0)})
         rs["items"] = items[-300:]
@@ -543,7 +577,7 @@ def api_request(request: Request, body: dict):
     update_json(REQUESTS, {"items": []}, fn)
     feed(f"new request: {q[:70]}{' – ' + name if name else ''}{' (auto)' if auto else ''}", "req")
     if auto:
-        threading.Thread(target=pipeline, args=(rid, "soon", tid), daemon=True).start()
+        threading.Thread(target=pipeline, args=(rid, "soon", tid), kwargs={"guest": True}, daemon=True).start()
     return {"ok": True, "id": rid, "auto": auto}
 
 
@@ -943,7 +977,7 @@ def api_booth_request(request: Request, body: dict):
 
     def fn(rs):
         rs.setdefault("items", []).append({"id": rid, "q": q, "name": "DJ", "ip": "booth", "ts": time.strftime("%H:%M"),
-                                           "status": "approved", "track": None,
+                                           "t": round(time.time()), "status": "approved", "track": None,
                                            "n0": (read_json(STATE, {}) or {}).get("n_played", 0)})
         rs["items"] = rs["items"][-300:]
     update_json(REQUESTS, {"items": []}, fn)
@@ -1086,7 +1120,8 @@ const split=s=>{s=String(s||'');const k=s.indexOf(' – ');return k<0?[s,'']:[s.
 const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ST={pending:['waiting for the DJ','gr'],approved:['looking for it…','gr'],downloading:['downloading…','gr'],analyzing:['getting it ready…','gr'],
  queued:['in the queue · soon','ok'],cooldown:['for the chill part','gr'],next:['NEXT! 🔥','hot'],
- playing:['PLAYING NOW 🎉','go'],played:['played ✅','gr'],failed:["couldn't find it 😕",'gr'],vetoed:['the DJ skipped it','gr']};
+ playing:['PLAYING NOW 🎉','go'],played:['played ✅','gr'],failed:["couldn't find it 😕",'gr'],vetoed:['the DJ skipped it','gr'],
+ too_soon:['just played – try later 🙂','gr']};
 let sending=false;
 async function send(body){if(sending)return false;sending=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);
  try{const r=await fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,name}),signal:ac.signal});
@@ -1126,7 +1161,7 @@ async function refresh(){if(gbusy)return;gbusy=true;const ac=new AbortController
  $('soonc').style.display=items.length?'':'none';
  $('soon').innerHTML=items.map((x,k)=>`<div class="row"><span class="n">${k+1}</span><div class="t"><b>${esc(x.t)}</b></div>${x.r?'<span class="bd req">🔥 request</span>':'<span class="bd ai">✨ AI</span>'}</div>`).join('');
  $('minec').style.display=(j.mine||[]).length?'':'none';
- $('mine').innerHTML=(j.mine||[]).map(r=>{const s=ST[r.status]||[r.status,'gr'];return `<div class="row"><div class="t"><b>${esc(r.title)}</b></div><span class="bd ${s[1]}">${s[0]}</span></div>`}).join('');
+ $('mine').innerHTML=(j.mine||[]).map(r=>{const s=r.status==='too_soon'&&r.msg?[esc(en(r.msg)),'gr']:ST[r.status]||[r.status,'gr'];return `<div class="row"><div class="t"><b>${esc(r.title)}</b></div><span class="bd ${s[1]}">${s[0]}</span></div>`}).join('');
 gfail=0}catch(e){if(++gfail>=3)$('nt').textContent="⚠ Can't reach the DJ – retrying…"}finally{clearTimeout(tm);gbusy=false}}
 let gfail=0;refresh();setInterval(refresh,3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
