@@ -54,7 +54,7 @@ Source: `C:\Users\stefa\reports\Chalga autopilot DJ research.md` (real Serato lo
 - An **anchor** (p ≥ 8) every 2–4 tracks (every 3rd in a manual mood), only if its energy is within 0.35 of the current song when there is such a choice; anthems saved for anthem slots. Never two fillers in a row.
 - **Style blocks:** Welcome → Build → Peak → Kyuchek run → Retro singalong → Kyuchek table → Peak 2 → Close, then loops from Build. Each is 10–18 songs, and a new block opens with a song that bridges both. Retro (2000s or older, tier R or bucket R) never plays in Welcome, Build, Peak, Peak 2 or Close, and Close never goes below 0.25 energy. Energy follows `BLOCK_ENERGY` (song_feats energy percentile; E2 since 12-01, `data/energy2_on`: drums, loudness and stem articulation, no tempo term, so loud ballads rate lower).
 - Slow songs one at a time (except Close). No repeats in a night; a Tier S anthem may return once ≥ 40 songs later.
-- Transitions (the host's listening feedback): never cut a singer; longer smooth overlaps; no "instant zero vibe" cuts; one voice at a time; tempo stretch ≤ 4% and glided back; keep a good intro.
+- Transitions (the host's listening feedback): never cut a singer; longer smooth overlaps; no "instant zero vibe" cuts; one voice at a time; tempo stretch ≤ 6% (`plan.py` match limit) and glided back; keep a good intro.
 - No artist (lead or featured) of the last 3 tracks again; the same song under another spelling not twice in a night.
 
 ## Requests
@@ -64,6 +64,7 @@ Source: `C:\Users\stefa\reports\Chalga autopilot DJ research.md` (real Serato lo
   - ▶ Next / ⏱ Soon / ✕ veto on requests;
   - the AI queue: pin, skip, add, move;
   - mood, Mix out soon, Pause;
+  - **🌙 Night plan**: every Auto Wave block in order, the current one marked, a preview of songs per block (`/api/booth/blocks`); ▶ jumps to a block (control `block` → `player.jump_block`, manual mood → Auto) and the wave goes on by itself;
   - **✕ Not this one** on the locked next song: re-plans that slot (your Up next first, else the AI queue); the vetoed song is skipped for the night;
   - "Add a song": library search, plus **⬇ Download · play next / soon** for a song that isn't in the library or for any YouTube / Spotify link (`/api/booth/request`). Mobile and youtu.be links are rewritten to YT Music for the Premium 256k stream.
 - **Unknown songs:** no library hit → the guest presses Enter or "🔎 Find & play". The server searches YT Music, accepts only a title match (≥ 0.75, transliteration-aware; otherwise "send a link"), downloads 256 kbps with no re-encode, Then the player analyses it on the laptop GPU (Demucs via DirectML on the RX 6700S, ~1–2 min per song, one at a time), so its transitions are smart from the next one on. Until then it plays with a crossfade.

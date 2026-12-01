@@ -74,9 +74,11 @@ def kill(script: str):
 
 def start(script: Path, logname: str):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
-    subprocess.Popen([PY, str(script)], cwd=str(script.parent), env=env, creationflags=HIDDEN,
-                     stdout=open(DATA / f"{logname}.log", "a", encoding="utf-8"),
-                     stderr=open(DATA / f"{logname}.err", "a", encoding="utf-8"))
+    # the child gets its own copies of the handles; close ours (12-01 review: the watchdog leaked 2 per restart)
+    with (open(DATA / f"{logname}.log", "a", encoding="utf-8") as out,
+          open(DATA / f"{logname}.err", "a", encoding="utf-8") as err):
+        subprocess.Popen([PY, str(script)], cwd=str(script.parent), env=env, creationflags=HIDDEN,
+                         stdout=out, stderr=err)
 
 
 def server_ok() -> bool:

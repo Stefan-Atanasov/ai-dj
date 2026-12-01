@@ -49,14 +49,15 @@ if ($Mixxx) {
 
 # request server + booth in its own window (once)
 if (-not (Test-Running '*server.py*')) {
-    # its window AND data\server_live.log (UTF-8, as the watchdog's restarts write it)
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUNBUFFERED='1'; `$u = New-Object System.Text.UTF8Encoding `$false; & '$py' '$root\app\server.py' 2>&1 | ForEach-Object { `$l = `"`$_`"; `$l; [IO.File]::AppendAllText('$root\data\server_live.log', `$l + `"``r``n`", `$u) }"
+    # its window AND data\server_live.log (UTF-8, as the watchdog's restarts write it); no -NoExit: the log keeps
+    # the output, and dead windows piled up after watchdog restarts (12-01 review)
+    Start-Process powershell -ArgumentList '-Command', "`$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUNBUFFERED='1'; `$u = New-Object System.Text.UTF8Encoding `$false; & '$py' '$root\app\server.py' 2>&1 | ForEach-Object { `$l = `"`$_`"; `$l; [IO.File]::AppendAllText('$root\data\server_live.log', `$l + `"``r``n`", `$u) }"
     Start-Sleep -Seconds 3
 }
 
 # optional: Colab conveyor (stems + analysis from Google Drive)
 if ($Conveyor -and -not (Test-Running '*colab_pull.py*')) {
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$env:PYTHONIOENCODING='utf-8'; Set-Location '$root\scripts'; & '$py' colab_pull.py"
+    Start-Process powershell -ArgumentList '-Command', "`$env:PYTHONIOENCODING='utf-8'; Set-Location '$root\scripts'; & '$py' colab_pull.py"
 }
 
 # links for the phones

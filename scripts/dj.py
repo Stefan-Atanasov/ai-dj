@@ -26,7 +26,6 @@ from djcore import (BUCKETS, CONTROL, DATA, DEFAULT_CONTROL, DEFAULT_QUEUE, QUEU
                     feed, load_library, read_json, tail_feed, update_json)
 
 FORECAST = DATA / "forecast.json"   # the player's AI queue (written by its forecaster thread)
-from tag_library import norm  # noqa: E402
 
 
 def row(t: dict) -> str:
@@ -34,10 +33,13 @@ def row(t: dict) -> str:
 
 
 def find(lib: list[dict], q: str, n: int = 8) -> list[dict]:
-    nq = norm(q)
+    # dj_brief.name_toks: one spelling for Cyrillic / Latin / shlyokavitsa ('азис няма' = 'Azis Nyama' = 'nqma').
+    # 12-01: norm() dropped every Cyrillic letter, so Cyrillic queries and titles never matched.
+    from dj_brief import name_toks
+    nq = " ".join(name_toks(q))
     scored = []
     for t in lib:
-        hay = norm(f"{t.get('a', '')} {t.get('t', '')}")
+        hay = " ".join(name_toks(f"{t.get('a', '')} {t.get('t', '')}"))
         s = difflib.SequenceMatcher(None, nq, hay).ratio()
         if nq and nq in hay:
             s += 1
@@ -143,6 +145,10 @@ def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 0
+    try:   # Cyrillic titles on a cp1252 console crashed `dj find` (12-01)
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
     cmd, args = argv[0].lower(), argv[1:]
     lib = load_library()
     by_id = {t["i"]: t for t in lib}

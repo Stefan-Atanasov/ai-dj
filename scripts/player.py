@@ -541,6 +541,9 @@ class Player:
                                                            "target_play_time": f"{int(tp) // 60}:{int(tp) % 60:02d}"})
             else:
                 c0, how, src = cs[0], "", "score"
+            # who chose and how long it took ("deepseek 3.2s" / "sonnet 12.0s" / "score"), for slow-night checks
+            print(f"  transition choice for {ap.label(b)}: {src} -> {c0['type']}"
+                  f"{' (not the top score)' if c0 is not cs[0] else ''}", flush=True)
             order = [c0] + [c for c in cs if c is not c0][:3]
             for c in order:
                 tries = [self.pick_recipe(c, cur)] if RECIPES else ["classic"]
@@ -863,6 +866,26 @@ class Player:
             if gen == self.gen:
                 ap.feed("✕ no other clean transition in time - keeping the planned next song", "warn")
 
+    def jump_block(self, name: str):
+        """Booth night plan (12-01, host: every block choosable, then on automatically): the auto wave continues
+        from block `name` with its full length. Switches a manual mood back to Auto. The AI queue is rebuilt; the
+        NEXT song stays (it is already rendered) unless the mood switch logic replaces it."""
+        def clear(x):   # update_json keeps a returned value: return nothing
+            x.pop("block", None)
+            x["mood"] = "auto"
+        update_json(CONTROL, DEFAULT_CONTROL, clear)
+        names = [b[0] for b in ap.BLOCKS]
+        if name not in names:
+            return
+        i = names.index(name)
+        self.s["wave_i"], self.s["wave_left"], self.s["cur_block"] = i, ap.BLOCKS[i][1], name
+        self.planner.s = self.s
+        self.mood = "auto"
+        self.fc_dirty = self.fc_full = True
+        self.mood_ack = {"mood": "block:" + name, "t": round(time.time(), 1),
+                         "msg": f"{name} now ({ap.BLOCKS[i][1]} songs), then the night goes on by itself"}
+        ap.feed(f"night plan → {name} ({ap.BLOCKS[i][1]} songs), then on automatically", "dj")
+
     def mood_replan(self):
         """Booth mood switch -> _mood_replan, then state.json `mood_ack` {mood, t, msg}: the booth shows the outcome
         when it lands instead of guessing with a 15 s timer (12-01)."""
@@ -990,6 +1013,11 @@ class Player:
                 first = False
         finally:
             p.kill()
+            try:   # reap it and close the pipe (12-01 review: killed ffmpegs were never waited for)
+                p.stdout.close()
+                p.wait(timeout=5)
+            except Exception:  # noqa: BLE001
+                pass
 
     def emit(self, y: np.ndarray, join: bool = False):
         """Push audio, keeping the last XF samples back. join=True (first chunk of a new segment: body <->
@@ -1306,6 +1334,9 @@ class Player:
         while True:
             try:
                 c = self.control()
+                if c.get("block") and self._ctl_seen:
+                    self.jump_block(str(c["block"]))
+                    c = self.control()
                 new = c.get("mood", "auto")
                 if new != self.mood and self._ctl_seen:
                     self._mood_at = time.time()
@@ -1334,8 +1365,34 @@ class Player:
             time.sleep(1)
 
 
+class _Stamped:
+    """stdout with an HH:MM:SS prefix on every line (12-01 review: player_live.log's candidate/check lines had no
+    times, so they couldn't be matched with feed.jsonl / watchdog.log after a party)."""
+
+    def __init__(self, f):
+        self.f, self.bol, self.lock = f, True, threading.Lock()
+
+    def write(self, s: str) -> int:
+        with self.lock:
+            out = []
+            for part in s.splitlines(keepends=True):
+                if self.bol:
+                    out.append(time.strftime("%H:%M:%S "))
+                out.append(part)
+                self.bol = part.endswith(("\n", "\r"))
+            self.f.write("".join(out))
+        return len(s)
+
+    def flush(self):
+        self.f.flush()
+
+    def __getattr__(self, k):
+        return getattr(self.f, k)
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout = _Stamped(sys.stdout)
     a = argparse.ArgumentParser()
     a.add_argument("--dry", action="store_true")
     a.add_argument("--n", type=int, default=4)

@@ -60,6 +60,8 @@ def mood_fits(t: dict, mood: str) -> bool:
         return _retro(t) and m != "P"
     if mood == "P":                 # WhiteGirl Pop = English pop (host 11-30); untagged songs count as English
         return m == "P" and song_lang(t) in ("", "en")
+    if mood == "W":                 # Warmup = the Welcome block's rules: no kyuchek feel, no retro (12-01 review,
+        return m == "W" and _not_k(t) and not _era_retro(t)   # verified: 84 kyuchek-feel W songs leaked in); 212 songs
     return m == mood
 CLOSE_MIN_E = 0.25   # Close winds down, it doesn't stop the floor (unanalysed songs pass)
 
@@ -96,6 +98,7 @@ BLOCK_ENERGY = {"Welcome": (0.35, 0.55), "Build": (0.5, 0.78), "Peak": (0.75, 0.
                 "Peak 2": (0.75, 0.95), "Close": (0.6, 0.3)}
 SOON_MIN_AGE = 1          # "soon" requests: not before the 2nd song from now ...
 SOON_MAX_AGE = 5          # ... and at the latest as the 6th (earlier when one fits the flow)
+COOLDOWN_MAX_AGE = 12     # slow requests parked during a peak play as a breather after this many songs
 USE_LLM = True            # DeepSeek picks the next song from the shortlist (falls back to the top score)
 LOOKAHEAD_W = 0.5         # weight of "is there a good song after this one" (2-step lookahead)
 LOOP_FROM = 1
@@ -106,7 +109,8 @@ PEAK_BLOCKS = {"Peak", "Kyuchek run", "Kyuchek table", "Peak 2"}
 MOOD_BLOCK = {"Warmup_PopFolk": "Welcome", "Modern_Club_Bangers": "Peak", "Retro_2000s_Singalongs": "Retro singalong",
               "Heavy_Kyuchek": "Kyuchek run", "LateNight_Emotional": "Close"}
 WAVE = [(b[2], b[1]) for b in BLOCKS]  # (bucket, songs) - kept for state/booth compatibility
-ANCHOR_POP = 8            # p >= 8 = Tier S/A/R (and Bulgarian songs with 35M+ plays)
+ANCHOR_POP = 8            # p >= 8 = Tier S/A/R (and Bulgarian songs with 35M+ plays)
+HIT_POP = 7               # the anchor slot's stand-in once no fitting anthem is left (12-01)
 NO_REPEAT = 400           # no song repeats within a night (history keeps 400) ...
 S_REPEAT_AFTER = 40       # ... except Tier S: once more, >= 40 songs (~2 h) later, in a peak block
 NEW_NIGHT_AFTER = 8 * 3600  # state.json older than this = a new party (no-repeat history resets)
@@ -155,6 +159,12 @@ def artists_of(t: dict | None) -> tuple[str, frozenset]:
 def lead(t: dict | None) -> str:
     """The lead artist, the same key as dj_brief.lead_key (✕ learning)."""
     return artists_of(t)[0]
+
+
+def pop_ok_slow(lib: dict, hist: list, cur: dict | None) -> bool:
+    """A slow (L) song may play now: neither the current nor the previous song is slow (slow songs one at a time)."""
+    last = [lib.get(i, {}) for i in hist[-2:]] + ([cur] if cur else [])   # hist may already end with cur
+    return not any((x or {}).get("m") == "L" for x in last)
 
 
 def artist_clash(t: dict, recent: list) -> bool:
@@ -503,6 +513,16 @@ class Planner:
             item = queue["cooldown"].pop(0)
             if item["i"] in self.lib:
                 return self.lib[item["i"]], "cooldown request"
+        # ...but never longer than COOLDOWN_MAX_AGE songs (12-01 review, verified: Welcome -> Close is ~74 songs, a
+        # slow request at 23:30 waited until ~03:00): then it plays as a breather, if the last 2 songs weren't slow
+        if queue.get("cooldown") and pop_ok_slow(self.lib, hist, cur):
+            n_now = self.s.get("n_played", 0)
+            old = [x for x in queue["cooldown"] if n_now - x.get("at", n_now) >= COOLDOWN_MAX_AGE and x["i"] in self.lib]
+            if old:
+                item = old[0]
+                queue["cooldown"] = [y for y in queue["cooldown"] if y is not item]
+                who = f" from {item['by']}" if item.get("by") else ""
+                return self.lib[item["i"]], f"request{who} · slow song as a breather (waited {COOLDOWN_MAX_AGE}+ songs)"
         keys = [song_key(self.lib[i]) for i in hist if i in self.lib]
         recent = set(keys[-NO_REPEAT:])
         if cur:
@@ -560,8 +580,13 @@ class Planner:
                 anchors = [t for t in anchors if feats(t).get("energy") is None
                            or abs(feats(t)["energy"] - ce) <= 0.35]
         if want_anchor and not anchors:
-            # no anthem left that fits (Build/Peak have ~26): an ordinary slot. 12-01 review (verified): the 3x
-            # popularity weight stayed on for every pick, since since_anchor only resets when an anthem plays
+            # no anthem left that fits (Build/Peak have 28 club anthems for ~29 slots a night, 12-01 review): the slot
+            # goes to the biggest remaining hits (p >= HIT_POP: 155 club songs); played() counts it as the anchor
+            ce = feats(cur).get("energy") if cur else None
+            anchors = [t for t in pool if t.get("p", 0) >= HIT_POP and (ce is None or feats(t).get("energy") is None
+                                                                      or abs(feats(t)["energy"] - ce) <= 0.35)]
+        if want_anchor and not anchors:
+            # nothing at all: an ordinary slot (the 3x popularity weight must not stay on for every pick)
             want_anchor = False
         if want_anchor:
             pool = anchors or pool
@@ -649,7 +674,11 @@ class Planner:
     def played(self, t: dict, mood: str):
         self.s.setdefault("history", []).append(t["i"])
         self.s["history"] = self.s["history"][-400:]
-        self.s["since_anchor"] = 0 if t.get("p", 0) >= ANCHOR_POP else self.s.get("since_anchor", 0) + 1
+        every = 3 if mood in BUCKETS else self.block()[3]
+        due = self.s.get("since_anchor", 0) >= every - 1
+        # an anthem, or the biggest-hit stand-in in an anthem slot (pick() when no anthem is left), resets the count
+        hit = t.get("p", 0) >= ANCHOR_POP or (due and t.get("p", 0) >= HIT_POP)
+        self.s["since_anchor"] = 0 if hit else self.s.get("since_anchor", 0) + 1
         self.s["n_played"] = self.s.get("n_played", 0) + 1
         self.s["cur_block"] = self.block_name(mood)
         self.advance(mood)

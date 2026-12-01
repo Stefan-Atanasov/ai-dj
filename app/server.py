@@ -444,10 +444,15 @@ def pipeline(rid: str, mode: str = "soon", tid: int | None = None, guest: bool =
             _set_req(rid, status="downloading", msg=query[:80])
             path = download(query)
             _set_req(rid, status="analyzing", msg=path.name[:80])
-            subprocess.run([PY, str(ROOT / "scripts" / "tag_library.py"), "--only", str(path)],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
-                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-            hit = next((t for t in load_library() if t["f"] == str(path)), None)
+            # DeepSeek first (12-01 review, verified: the default was `claude -p`, which fails on a party laptop
+            # where Claude isn't logged in, so the download ended as "analysis failed"); the CLI as the fallback
+            for llm in ("deepseek", "claude"):
+                subprocess.run([PY, str(ROOT / "scripts" / "tag_library.py"), "--only", str(path), "--llm", llm],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+                               env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                hit = next((t for t in load_library() if t["f"] == str(path)), None)
+                if hit is not None:
+                    break
             if hit is None:
                 raise RuntimeError("analysis failed")
             if (read_json(STATE, {}) or {}).get("mode") != "render-ahead":   # player mode: no Mixxx to rescan
@@ -894,8 +899,57 @@ def api_control(request: Request, body: dict):
     for k in ("paused", "skip", "skip_next", "rescan", "auto_requests"):
         if k in body:
             upd[k] = bool(body[k])
+    if "block" in body:          # night plan: the player jumps to this block, then the wave goes on by itself
+        import autopilot as ap
+        b = str(body["block"])
+        if b not in [x[0] for x in ap.BLOCKS]:
+            raise HTTPException(400, "unknown block")
+        upd["block"] = b
+        dj_brief.drop_mood_rules()
+        feed(f"night plan: {b} requested", "dj")
     update_json(CONTROL, DEFAULT_CONTROL, lambda c: c.update(upd))
     return {"ok": True}
+
+
+_BLOCKS_CACHE: dict = {"ts": 0.0, "key": None, "v": None}
+
+
+@app.get("/api/booth/blocks")
+def api_booth_blocks(request: Request):
+    """The night plan for the booth: every auto block in order with its size, energy range and a preview of the
+    songs it would play (most popular fresh songs that fit, as Planner.pick filters them). Cached 30 s."""
+    require_key(request)
+    import autopilot as ap
+    st = read_json(STATE, {}) or {}
+    key = (st.get("wave_i"), len(st.get("history") or []))
+    c = _BLOCKS_CACHE
+    if c["v"] is not None and c["key"] == key and time.time() - c["ts"] < 30:
+        return c["v"]
+    played = set(st.get("history") or [])
+    no = {int(x) for x in (read_json(DATA / "blocklist.json", {}) or {}).get("ids", [])}
+    no |= set((read_json(QUEUE, DEFAULT_QUEUE) or {}).get("skip") or [])
+    try:
+        no |= ap.muffled_ids()
+    except Exception:  # noqa: BLE001
+        pass
+    lib = [t for t in load_library() if t["i"] not in played and t["i"] not in no and t.get("m") != "P"
+           and not t.get("foreign") and not dj_brief.banned(t)]
+    cur = (st.get("wave_i") or 0) % len(ap.BLOCKS)
+    out = []
+    for k, (name, size, _b, _every, flt) in enumerate(ap.BLOCKS):
+        e0, e1 = ap.BLOCK_ENERGY.get(name, (0.5, 0.7))
+        lo, hi = min(e0, e1), max(e0, e1)
+
+        def off(t, lo=lo, hi=hi):   # distance from the block's energy range (0 inside), in 0.1 steps
+            e = ap.feats(t).get("energy")
+            return 9 if e is None else round(max(lo - e, e - hi, 0.0) * 10)
+        fit = sorted((t for t in lib if flt(t)), key=lambda t: (off(t), -t.get("p", 0)))
+        out.append({"name": name, "size": size, "energy": [round(min(e0, e1), 2), round(max(e0, e1), 2)],
+                    "fresh": len(fit), "now": k == cur, "left": st.get("wave_left") if k == cur else None,
+                    "preview": [{"i": t["i"], "title": ap.label(t)} for t in fit[:4]]})
+    v = {"blocks": out, "loop_from": ap.BLOCKS[ap.LOOP_FROM][0]}
+    c.update(ts=time.time(), key=key, v=v)
+    return v
 
 
 @app.post("/api/queue/remove/{tid}")
@@ -1302,6 +1356,8 @@ def _chat_mood(a: dict) -> str:
             prev = r.get("prev") or prev
     dj_brief.drop_mood_rules()
     update_json(CONTROL, DEFAULT_CONTROL, lambda c: c.update(mood=v))
+    if v != "auto":   # as the booth's mood menu (12-01 review): "kyuchek now" must not fight a "less kyuchek" rule
+        dj_brief.drop_style_rules_for(v)
     if minutes >= 1 and v != prev:
         dj_brief.add_rule("mood", None, v, minutes, "", "chat", prev=prev)
         return f"mood {dj_brief.MOODS[v]} for {int(minutes)} min, then {dj_brief.MOODS.get(prev, prev)}"
@@ -1404,6 +1460,7 @@ h2{font-size:.75rem;color:var(--mut);margin:0 0 6px;text-transform:uppercase;let
 .bd{font-size:.68rem;padding:2px 7px;border-radius:99px;font-weight:700;white-space:nowrap}
 .bd.dj{background:#1d3b63;color:#a8d1ff}.bd.req{background:#4a1d38;color:#ff9cc6}.bd.ai{background:#2b2460;color:#bdb3ff}
 .row.ai .t b{color:#d7d1ff}
+.pl .row.cur .t b{color:var(--acc2)}.pl .row .x{line-height:1.45}.pl .row button.go{min-width:64px}
 .empty{color:var(--mut);padding:10px 0;font-size:.92rem}
 #q{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0e0c15;padding:0 14px;font-size:1.05rem}
 .res .row .t small .bd{background:#2a2340;color:var(--mut)}
@@ -1446,6 +1503,8 @@ details summary{cursor:pointer;font-weight:700;color:var(--mut);min-height:36px;
  <div class="card"><h2>💬 Tell the DJ</h2>
   <div class="ctl" style="margin-top:0"><input id="cq" placeholder="more retro for 20 min · no Azis tonight · play some Preslava soon" autocomplete="off" enterkeyhint="send"><button id="cs">Send</button></div>
   <div class="rules" id="rules"></div><div class="chat" id="chat"></div></div>
+ <div class="card pl"><h2>🌙 Night plan</h2><div id="plan" class="mut">…</div>
+  <div class="mut" style="font-size:.8rem;margin-top:6px">Auto Wave plays these blocks in order and moves on by itself. ▶ jumps to a block (it starts after the locked next song) and the night carries on from there. Tap a block to see songs it would play.</div></div>
  <div class="card" id="apc" style="display:none"><h2>Requests to approve</h2><div id="aps"></div></div>
  <div class="card"><details><summary>⚙ Settings &amp; log</summary>
   <button class="sw" id="au"></button>
@@ -1522,6 +1581,8 @@ function render(){const st=S.state||{},d=st.decks||{},c=S.control||{};
  else if(off)w+=`<div class="b bad">⚠ AUTOPILOT OFFLINE for ${fmt(S.age)} – shown info is stale and buttons won't act until it's back</div>`;
  else if(st.mixxx==='frozen')w+=`<div class="b amb">⚠ Mixxx froze – the song keeps playing; the AI restarts it at the mix point</div>`;
  if(!off&&(st.underruns||0)>0)w+=`<div class="b amb">⚠ Audio dropouts: ${st.underruns} underrun${st.underruns>1?'s':''} – close other apps / check USB</div>`;
+ /* 12-01 review: PortAudio's late callbacks (state.late) are stutters too, and were never shown */
+ if(!off&&(st.late||0)>0)w+=`<div class="b amb">⚠ Audio stutter: ${st.late} late callback${st.late>1?'s':''} – close other apps / check USB</div>`;
  $('banner').innerHTML=w;
  const parts=String(x.title||'').split(' – ');
  $('nt').textContent=x.title?(parts.length>1?parts.slice(1).join(' – '):x.title):'—';$('na').textContent=parts.length>1?parts[0]:'';
@@ -1574,6 +1635,22 @@ $('mood').onchange=e=>{const v=e.target.value,l=(MOODS.find(m=>m[0]===v)||[v,v])
  if(v!=='auto')pend('re-planning for '+l+' – the AI queue refreshes in a few s; next song changes if it doesn\'t fit',60000,v);
  ctl({mood:v},()=>{S.control.mood=v})};
 $('au').onclick=()=>ctl({auto_requests:S.control.auto_requests===false},()=>{S.control.auto_requests=S.control.auto_requests===false});
+/* 12-01 night plan: every Auto Wave block, the current one marked, a preview of its songs, ▶ jumps there */
+let PLAN=null,PLOPEN=null;
+function renderPlan(){const el=$('plan');if(!PLAN){el.textContent='…';return}
+ const manual=S.control&&S.control.mood&&S.control.mood!=='auto';
+ el.classList.remove('mut');
+ el.innerHTML=PLAN.blocks.map((b,k)=>{const cur=b.now&&!manual;
+  const sub=`${b.size} songs · energy ${b.energy[0]}–${b.energy[1]}`+(cur?` · ▶ now${b.left!=null?', '+b.left+' left':''}`:'')+(b.fresh<b.size?` · only ${b.fresh} fresh`:'');
+  const pv=b.preview.length?b.preview.map(p=>esc(p.title)).join(' · '):'no fresh songs left for this block';
+  return `<div class="row${cur?' cur':''}${PLOPEN===b.name?' open':''}" data-b="${esc(b.name)}"><div class="t"><b>${k+1}. ${esc(b.name)}</b><small>${esc(sub)}</small><div class="x">e.g. ${pv}</div></div><button class="go"${cur||NXP?' disabled':''} aria-label="Play ${esc(b.name)} now">▶</button></div>`}).join('')
+  +`<div class="mut" style="font-size:.8rem;margin-top:6px">After ${esc(PLAN.blocks[PLAN.blocks.length-1].name)} the night loops back to ${esc(PLAN.loop_from)}.${manual?' A manual mood is on: ▶ switches back to Auto Wave.':''}</div>`;
+ el.querySelectorAll('.row').forEach(r=>{const n=r.dataset.b;
+  r.querySelector('.t').onclick=()=>{PLOPEN=PLOPEN===n?null:n;renderPlan()};
+  r.querySelector('.go').onclick=()=>{if(NXP)return;pend('switching to '+n+' – the AI queue refreshes in a few s',60000,'block:'+n);
+   act(()=>{},()=>api('/api/control',{block:n})).then(()=>setTimeout(loadPlan,4000))}})}
+async function loadPlan(){try{PLAN=await api('/api/booth/blocks');renderPlan()}catch(e){}}
+loadPlan();setInterval(loadPlan,30000);
 /* ---------- search ---------- */
 let tmr,seq=0,RES=[];
 $('q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,150)};

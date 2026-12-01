@@ -355,7 +355,11 @@ def learn_from_veto(t: dict, ctx: dict | None = None, use_llm: bool = True) -> d
         def rec(d):
             d["vetoes"] = (list(d.get("vetoes") or []) + [v])[-40:]
         update_json(BRIEF, DEFAULT, rec)
-        name = (t.get("a") or "").split(",")[0].strip()
+        # the lead artist as artists() splits it (12-01 review, verified: split(",") kept 'Azis & Galena' whole,
+        # and that rule matched no song, since artist_match wants every word inside ONE credited artist)
+        parts = re.split(r",|&|\bfeat\.?|\bft\.?|\bx\b|\bи\b|\band\b", re.sub(r"\(.*?\)", " ", t.get("a") or ""),
+                         flags=re.I)
+        name = next((p.strip() for p in parts if name_toks(p)), (t.get("a") or "").strip())
         # deterministic floor: the same lead artist vetoed twice tonight -> no more of them tonight
         if v["lead"] and any(x.get("lead") == v["lead"] for x in prior) and not _veto_blocked("artist", name, ctx):
             r = add_rule("ban", "artist", name, TONIGHT_MIN, f"no more {name} tonight", "veto")
