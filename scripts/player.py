@@ -1098,7 +1098,12 @@ class Player:
             return
         rs = (read_json(DATA / "requests.json", {}) or {}).get("items", [])
         rids = [r["id"] for r in rs if r.get("track") == i and r.get("status") in ("queued", "next", "approved")]
-        by = next((r.get("name") for r in reversed(rs) if r.get("track") == i and r.get("name")), "guest")
+        # who asked: a guest's name from requests.json, else the "from X" the planned why already said (the booth's
+        # own picks are in no request: 12-01 live, the host's pinned song came back as "request from guest")
+        import re as _re
+        said = _re.search(r"request from ([^)]+?)(?: x\d+)?\)", nx.get("why") or "")
+        by = next((r.get("name") for r in reversed(rs) if r.get("track") == i and r.get("name")),
+                  said.group(1).strip() if said else "guest")
         self.restore_queue([("up_next", {"i": i, "force": True, "by": by, "at": st.get("n_played", 0),
                                          "votes": max(1, len(rids)), "rids": rids})])
         ap.feed(f"↻ {ap.label(self.all[i])} was planned next before the restart - still next", "sys")
