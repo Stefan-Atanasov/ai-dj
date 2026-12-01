@@ -69,6 +69,7 @@ Source: `C:\Users\stefa\reports\Chalga autopilot DJ research.md` (real Serato lo
   - "Add a song": library search, plus **⬇ Download · play next / soon** for a song that isn't in the library or for any YouTube / Spotify link (`/api/booth/request`). Mobile and youtu.be links are rewritten to YT Music for the Premium 256k stream.
 - **Unknown songs:** no library hit → the guest presses Enter or "🔎 Find & play". The server searches YT Music, accepts only a title match (≥ 0.75, transliteration-aware; otherwise "send a link"), downloads 256 kbps with no re-encode, Then the player analyses it on the laptop GPU (Demucs via DirectML on the RX 6700S, ~1–2 min per song, one at a time), so its transitions are smart from the next one on. Until then it plays with a crossfade.
 - **Mix out soon** mixes into the song already announced as next. A request the player tried but didn't use goes back to its lane.
+- A pinned song or request that only a hard cut reaches gets one **bridge** song first that blends both ways (`player.BRIDGE`). Booth ▶ Next stays forced.
 
 If the DJ asks you for a song: `dj find`, then `dj queue` or `dj next`. Not in the library → tell them to submit it on the request page.
 

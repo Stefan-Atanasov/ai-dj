@@ -509,7 +509,8 @@ class Planner:
                 queue[lst].pop(0)
                 if t:
                     who = f" (request{' from ' + item['by'] if item.get('by') else ''})"
-                    return t, f"queue{who}"
+                    # "▶ next": the host pressed ▶ Next (force) - it plays next even by a cut (player: no bridge)
+                    return t, f"queue{who}" + (" · ▶ next" if item.get("force") else "")
         # 2) slow requests parked for a low-energy block
         if bucket in LOW_ENERGY and queue.get("cooldown"):
             item = queue["cooldown"].pop(0)

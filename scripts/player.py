@@ -39,6 +39,9 @@ from djcore import (CONTROL, DATA, DEFAULT_CONTROL, DEFAULT_QUEUE, QUEUE, STATE,
 SR = rm.SR
 FORECAST = DATA / "forecast.json"
 FORECAST_N = 6                 # AI queue length shown/edited on the booth
+BRIDGE = True                  # a request only a hard cut reaches gets a bridge song first (host 12-01)
+BRIDGE_TRIES = 14              # songs tried as the bridge: the AI queue, then block songs closest in tempo
+BRIDGE_BUDGET = (20.0, 8.0)    # seconds of searching (normal, Mix out soon); one song costs ~1.5 s
 XF = int(0.02 * SR)            # crossfade at every join (original file <-> stem render)
 AHEAD_S = 8.0                  # audio decoded ahead of the speakers
 GPU_PY = Path(r"C:\AI-DJ\.venv-gpu\Scripts\python.exe")
@@ -516,6 +519,14 @@ class Player:
             if plan.REACH and not reach and not (attempt == 0 and prefer):
                 blend = False
                 print(f"  {ap.label(b)}: no entry leaves it a clean exit", flush=True)
+            if (BRIDGE and is_request and all(c["type"] == "phrase_cut" for c in cs) and not hurry
+                    and "▶ next" not in why and not (attempt == 0 and prefer)):
+                # a pinned song / request reachable only by a hard cut (12-01 live: Djeale -> pinned Окадар, a cut,
+                # and Mix out soon into it, a cut again): one AI-queue song that blends in from cur and out into
+                # it plays first; plan_next puts the request back at the front of its lane (one song later)
+                br = self._bridge(cur, b, start, not_before, target, exclude, earliest)
+                if br:
+                    return br
             if not blend and not is_request and not hurry and attempt < 8:
                 # user: cuts = "zero vibe". A different song that blends beats the planner's first choice.
                 if cut_only is None or ((_fallback_rank(cs) > _fallback_rank(cut_only[2])) if plan.REACH else
@@ -530,6 +541,55 @@ class Player:
         if cut_only:
             b, why, cs = cut_only
             return self._render_best(cur, b, why, cs, llm=not (earliest or hurry))
+        return None
+
+    def _bridge(self, cur: dict, req: dict, start: float, not_before: float, target: float, exclude: set[int],
+                earliest: bool = False) -> dict | None:
+        """A song between cur and a request that only a hard cut could reach: the first song with a real
+        transition (not a cut) from cur AND one into the request. Tried: the AI queue, then songs that fit the
+        block, closest to cur's tempo (12-01 Djeale -> Окадар: 8 of 60 hits blend both ways, none of the 6 AI-queue
+        songs did). -> the rendered plan cur -> bridge, or None."""
+        blk = self.planner.block_name(self.mood)
+        with self.fc_lock:
+            pool = [x["i"] for x in self.forecast]
+        try:
+            pool += [t["i"] for t in self.mood_pool(cur)]
+        except Exception as e:  # noqa: BLE001
+            print(f"! bridge pool: {e}", flush=True)
+        smooth = lambda cs: any(c["type"] != "phrase_cut" for c in cs)  # noqa: E731
+        t_end, tried, seen = time.time() + BRIDGE_BUDGET[bool(earliest)], 0, set()
+        for i in pool:
+            c_ = self.all.get(i)
+            if (not c_ or i in seen or i in exclude or i in (cur["i"], req["i"]) or i not in self.ready_ids
+                    or self._too_recent(c_, "")):
+                continue
+            seen.add(i)
+            if tried >= BRIDGE_TRIES or time.time() > t_end:
+                break
+            tried += 1
+            try:
+                cs = plan.candidates(cur, c_, start, target, self.last_types[-2:], blk, early=earliest,
+                                     min_h=not_before + LEAD)
+                cs = [c for c in cs if c["exit"]["h"] - c["pre"] - LEAD >= not_before]
+                if not smooth(cs):                  # the hard side first: most songs fail here
+                    continue
+                out = plan.candidates(c_, req, 0.0, ap.play_target(c_, blk), [], blk)
+            except Exception as e:  # noqa: BLE001
+                print(f"! bridge candidates {i}: {e}", flush=True)
+                continue
+            if not (smooth(cs) and smooth(out)):
+                continue
+            nx = self._render_best(cur, c_, f"bridge into {ap.label(req)} (only a hard cut reached it)",
+                                   [c for c in cs if c["type"] != "phrase_cut"], llm=not earliest)
+            if nx:
+                with self.fc_lock:                  # it leaves the AI queue: it plays now
+                    self.forecast = [x for x in self.forecast if x["i"] != i]
+                    self.fc_ver += 1
+                    self.fc_dirty = True
+                ap.feed(f"🌉 {ap.label(req)} only had a hard cut from {ap.label(cur)}: "
+                        f"{ap.label(c_)} bridges first, then {ap.label(req)}", "dj")
+                return nx
+        print(f"  no bridge into {ap.label(req)} ({tried} songs tried): a hard cut it is", flush=True)
         return None
 
     def _render_best(self, cur: dict, b: dict, why: str, cs: list[dict], llm: bool = True) -> dict | None:
