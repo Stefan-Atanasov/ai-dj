@@ -85,7 +85,7 @@ At 23:52 on 11-30 the host went to sleep: `data\party_off` is set (the watchdog 
 ## Switches on now (files in `data\`, not in git)
 - `tx2_on`: transitions v2. Off = delete the file and restart the player.
 - `tag_overrides_on`: 296 web-checked era fixes. Off = delete the file and restart the player and the server. `python scripts\web_tags.py --report` lists more proposals; never use its style or kyuchek answers.
-- New transition sound still needs the host's OK. They asked for TX2 to be switched on before hearing the A/B MP3s, and those were made before the 3 review fixes (not sent yet: re-render the "after" files or say so).
+- TX2 is approved by ear (12-01 evening: fresh v1/v2 pairs with all fixes, `data/renders/tx2ab`; host: "v2 also good, sometimes even better").
 - **On since 12-01 (host by ear): `reach_on`** (late-entry fix; the host liked `rx 05on`) and **`style_on`** (sound-alike song choice; "on better"). Off = delete the file + restart the player.
 - **On since 12-01 evening (host by ear: "more accurate"): `energy2_on`**: energy E2 (HISTORY). Off = delete the file, then `python scripts\song_feats.py` (no player restart: autopilot reloads song_feats.json).
 - Off: `blendmap_on` (WIP), `crowd_on` (applause penalty, new 12-01) and `AIDJ_RECIPES` (effects, rejected by the host).
