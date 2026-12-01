@@ -1165,10 +1165,12 @@ class Player:
             info = nx["info"]
             g_clip = self.out.queued
             self.timeline.append({"g0": g_clip, "kind": "clip", "t": self.cur, "src0": info["a_from"]})
-            self.timeline.append({"g0": g_clip + int(info["transition_at"] * SR), "kind": "clip",
-                                  "t": nx["b"], "src0": info["b_start"]})
-            threading.Thread(target=self._announce, args=(nx, g_clip + int(info["transition_at"] * SR)),
-                             daemon=True).start()
+            # B is "on air" (booth now playing, feed ▶) from the HANDOVER, not from the start of the mix: during the
+            # pre-roll A is still singing its last line (12-01 review, verified: transition_at = h - pre)
+            t_h = info["transition_at"] + float(info.get("pre") or 0)
+            self.timeline.append({"g0": g_clip + int(t_h * SR), "kind": "clip",
+                                  "t": nx["b"], "src0": info["b_start"] + float(info.get("pre") or 0) * float(nx["c"].get("tempo_b") or 1.0)})
+            threading.Thread(target=self._announce, args=(nx, g_clip + int(t_h * SR)), daemon=True).start()
             y = nx["y"]                     # emit() holds its last XF back = B [b_end - XF, b_end] for the join
             while self.out.ahead() > AHEAD_S:
                 time.sleep(0.05)
@@ -1176,9 +1178,9 @@ class Player:
             self.last_types.append(nx["c"]["type"])
             a_id = self.cur["i"]
             self.cur, self.cur_start = nx["b"], info["b_end"] - XF / SR
-            self.timeline[-1]["src0"] = info["b_end"] - (len(y) / SR - info["transition_at"])
+            self.timeline[-1]["src0"] = info["b_end"] - (len(y) / SR - t_h)
             # committed A -> B (published): a restart inside the transition window resumes B where it would be
-            self.tx_log = (self.tx_log + [{"a": a_id, "h": round(info["a_from"] + info["transition_at"], 2),
+            self.tx_log = (self.tx_log + [{"a": a_id, "h": round(info["a_from"] + t_h, 2),
                                            "id": nx["b"]["i"], "b_at": round(self.timeline[-1]["src0"], 2)}])[-3:]
             self.timeline = self.timeline[-12:]
 
