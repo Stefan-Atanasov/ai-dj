@@ -132,6 +132,9 @@ def ask_sonnet(prompt: str, n: int, timeout: float = 40.0) -> tuple[int, str] | 
         return None
 
 
+CHOOSE_BUDGET = 25.0     # s for the whole LLM chain of one transition choice; then the planner's top pick
+
+
 def choose(a: dict, b: dict, cands: list[dict], ctx: dict, top_n: int = 4) -> tuple[dict, str, str]:
     """-> (candidate, reason, source) ; source = deepseek | sonnet | score"""
     smooth = [c for c in cands if c["type"] != "phrase_cut"]
@@ -142,8 +145,14 @@ def choose(a: dict, b: dict, cands: list[dict], ctx: dict, top_n: int = 4) -> tu
         return top[0], "only safe option", "score"
     prompt = _prompt(a, b, top, ctx)
     t0 = time.time()
-    for name, fn in (("deepseek", ask_deepseek), ("sonnet", ask_sonnet)):
-        r = fn(prompt, len(top))
+    # one budget for the whole chain (12-01 review, verified): on a hanging network it was 20 s (DeepSeek thinking)
+    # + 20 s (non-thinking) + 40 s (claude CLI) = 80 s inside the planning thread, enough to run the song out
+    deadline = t0 + CHOOSE_BUDGET
+    for name, fn, share in (("deepseek", ask_deepseek, 0.5), ("sonnet", ask_sonnet, 1.0)):
+        left = deadline - time.time()
+        if left < 4:
+            break
+        r = fn(prompt, len(top), timeout=min(20.0 if name == "deepseek" else 40.0, left * share))
         if r:
             k, reason = r
             return top[k], reason, f"{name} {time.time() - t0:.1f}s"
