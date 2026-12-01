@@ -10879,5 +10879,824 @@
   "cut": 20090,
   "wall": 58.3,
   "clip": 542.4
+ },
+ "1210": {
+  "t": "Aaron Smith, Krono, Luvli – Dancin (feat. Luvli) - Krono Extended Remix",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Aaron Smith, Krono, Luvli - Dancin (feat. Luvli) - Krono Extended Remix.opus",
+  "kbps": 257,
+  "codec": "opus",
+  "cut": 20139,
+  "wall": 60.2,
+  "clip": 150.0
+ },
+ "1211": {
+  "t": "Akon – Right Now (Na Na Na)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Akon - Right Now (Na Na Na).opus",
+  "kbps": 136,
+  "codec": "opus",
+  "cut": 20058,
+  "wall": 54.1,
+  "clip": 814.8
+ },
+ "1212": {
+  "t": "Ariana Grande – 7 rings",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Ariana Grande - 7 rings.opus",
+  "kbps": 130,
+  "codec": "opus",
+  "cut": 20020,
+  "wall": 53.7,
+  "clip": 90.0
+ },
+ "1213": {
+  "t": "Ariana Grande, Nicki Minaj – Side To Side",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Ariana Grande, Nicki Minaj - Side To Side.opus",
+  "kbps": 254,
+  "codec": "opus",
+  "cut": 19983,
+  "wall": 43.4,
+  "clip": 276.0
+ },
+ "1214": {
+  "t": "Avicii – Wake Me Up",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Avicii - Wake Me Up.opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 20333,
+  "wall": 62.4,
+  "clip": 0.0
+ },
+ "1215": {
+  "t": "Bebe Rexha, Faithless – New Religion",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Bebe Rexha, Faithless - New Religion.opus",
+  "kbps": 256,
+  "codec": "opus",
+  "cut": 20247,
+  "wall": 61.0,
+  "clip": 315.6
+ },
+ "1216": {
+  "t": "Beyoncé – Halo",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Beyoncé - Halo.opus",
+  "kbps": 131,
+  "codec": "opus",
+  "cut": 20295,
+  "wall": 62.9,
+  "clip": 9.6
+ },
+ "1217": {
+  "t": "Black Eyed Peas – Boom Boom Pow",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Black Eyed Peas - Boom Boom Pow.m4a",
+  "kbps": 130,
+  "codec": "aac",
+  "cut": 15595,
+  "wall": 25.8,
+  "clip": 25.2
+ },
+ "1218": {
+  "t": "Black Eyed Peas – Pump It",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Black Eyed Peas - Pump It.opus",
+  "kbps": 117,
+  "codec": "opus",
+  "cut": 20037,
+  "wall": 55.4,
+  "clip": 244.8
+ },
+ "1219": {
+  "t": "Black Eyed Peas, Shakira, David Guetta – DON'T YOU WORRY",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Black Eyed Peas, Shakira, David Guetta - DON'T YOU WORRY.opus",
+  "kbps": 135,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 55.1,
+  "clip": 271.2
+ },
+ "1220": {
+  "t": "Britney Spears – ...Baby One More Time",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Britney Spears - ...Baby One More Time.opus",
+  "kbps": 251,
+  "codec": "opus",
+  "cut": 20204,
+  "wall": 58.0,
+  "clip": 91.2
+ },
+ "1221": {
+  "t": "Britney Spears – Criminal",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Britney Spears - Criminal.opus",
+  "kbps": 266,
+  "codec": "opus",
+  "cut": 20182,
+  "wall": 56.5,
+  "clip": 319.2
+ },
+ "1222": {
+  "t": "Britney Spears – Toxic",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Britney Spears - Toxic.opus",
+  "kbps": 126,
+  "codec": "opus",
+  "cut": 20177,
+  "wall": 60.6,
+  "clip": 187.2
+ },
+ "1223": {
+  "t": "Bruno Mars – Marry You",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Bruno Mars - Marry You.opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 20101,
+  "wall": 58.8,
+  "clip": 88.8
+ },
+ "1224": {
+  "t": "Carly Rae Jepsen – Call Me Maybe",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Carly Rae Jepsen - Call Me Maybe.opus",
+  "kbps": 266,
+  "codec": "opus",
+  "cut": 20424,
+  "wall": 55.9,
+  "clip": 423.6
+ },
+ "1225": {
+  "t": "Cascada – Everytime We Touch - Radio Edit",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Cascada - Everytime We Touch - Radio Edit.opus",
+  "kbps": 254,
+  "codec": "opus",
+  "cut": 20139,
+  "wall": 56.7,
+  "clip": 1.2
+ },
+ "1226": {
+  "t": "Clean Bandit, Anne-Marie, Sean Paul – Rockabye (feat. Sean Paul & Anne-Marie)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Clean Bandit, Anne-Marie, Sean Paul - Rockabye (feat. Sean Paul & Anne-Marie).opus",
+  "kbps": 137,
+  "codec": "opus",
+  "cut": 20134,
+  "wall": 60.3,
+  "clip": 14.4
+ },
+ "1227": {
+  "t": "David Guetta, Akon, Ne-Yo – Play Hard",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\David Guetta, Akon, Ne-Yo - Play Hard.opus",
+  "kbps": 131,
+  "codec": "opus",
+  "cut": 20020,
+  "wall": 50.1,
+  "clip": 1149.6
+ },
+ "1228": {
+  "t": "David Guetta, Bebe Rexha – I'm Good (Blue)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\David Guetta, Bebe Rexha - I'm Good (Blue).opus",
+  "kbps": 262,
+  "codec": "opus",
+  "cut": 20069,
+  "wall": 57.5,
+  "clip": 10.8
+ },
+ "1229": {
+  "t": "David Guetta, Kid Cudi – Memories (feat. Kid Cudi)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\David Guetta, Kid Cudi - Memories (feat. Kid Cudi).opus",
+  "kbps": 223,
+  "codec": "opus",
+  "cut": 18449,
+  "wall": 42.6,
+  "clip": 0.0
+ },
+ "1230": {
+  "t": "David Guetta, Sia – Titanium (feat. Sia)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\David Guetta, Sia - Titanium (feat. Sia).opus",
+  "kbps": 263,
+  "codec": "opus",
+  "cut": 20225,
+  "wall": 63.0,
+  "clip": 2.4
+ },
+ "1231": {
+  "t": "Demi Lovato – Cool for the Summer",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Demi Lovato - Cool for the Summer.opus",
+  "kbps": 125,
+  "codec": "opus",
+  "cut": 20123,
+  "wall": 59.1,
+  "clip": 56.4
+ },
+ "1232": {
+  "t": "Drake, Wizkid, Kyla – One Dance",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Drake, Wizkid, Kyla - One Dance.opus",
+  "kbps": 144,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 52.9,
+  "clip": 543.6
+ },
+ "1233": {
+  "t": "Dua Lipa – Be the One",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Dua Lipa - Be the One.opus",
+  "kbps": 266,
+  "codec": "opus",
+  "cut": 19983,
+  "wall": 51.5,
+  "clip": 0.0
+ },
+ "1234": {
+  "t": "Dua Lipa – IDGAF",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Dua Lipa - IDGAF.opus",
+  "kbps": 253,
+  "codec": "opus",
+  "cut": 19988,
+  "wall": 55.4,
+  "clip": 0.0
+ },
+ "1235": {
+  "t": "Dua Lipa, DaBaby – Levitating (feat. DaBaby)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Dua Lipa, DaBaby - Levitating (feat. DaBaby).opus",
+  "kbps": 123,
+  "codec": "opus",
+  "cut": 20090,
+  "wall": 58.7,
+  "clip": 94.8
+ },
+ "1236": {
+  "t": "Duke Dumont – Ocean Drive",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Duke Dumont - Ocean Drive.opus",
+  "kbps": 247,
+  "codec": "opus",
+  "cut": 17237,
+  "wall": 39.2,
+  "clip": 169.2
+ },
+ "1237": {
+  "t": "Ed Sheeran – Galway Girl",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Ed Sheeran - Galway Girl.opus",
+  "kbps": 124,
+  "codec": "opus",
+  "cut": 20171,
+  "wall": 58.7,
+  "clip": 595.2
+ },
+ "1238": {
+  "t": "Eva Simons, Konshens – Policeman",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Eva Simons, Konshens - Policeman.opus",
+  "kbps": 131,
+  "codec": "opus",
+  "cut": 15741,
+  "wall": 36.6,
+  "clip": 246.0
+ },
+ "1239": {
+  "t": "Flo Rida – Whistle",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Flo Rida - Whistle.opus",
+  "kbps": 253,
+  "codec": "opus",
+  "cut": 20134,
+  "wall": 61.8,
+  "clip": 0.0
+ },
+ "1240": {
+  "t": "Flo Rida, Kesha – Right Round",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Flo Rida, Kesha - Right Round.opus",
+  "kbps": 106,
+  "codec": "opus",
+  "cut": 6675,
+  "wall": 12.1,
+  "clip": 0.0
+ },
+ "1241": {
+  "t": "Flo Rida, T-Pain – Low (feat. T-Pain)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Flo Rida, T-Pain - Low (feat. T-Pain).opus",
+  "kbps": 266,
+  "codec": "opus",
+  "cut": 20166,
+  "wall": 53.7,
+  "clip": 0.0
+ },
+ "1242": {
+  "t": "Gym Class Heroes, Adam Levine – Stereo Hearts (feat. Adam Levine)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Gym Class Heroes, Adam Levine - Stereo Hearts (feat. Adam Levine).opus",
+  "kbps": 260,
+  "codec": "opus",
+  "cut": 19988,
+  "wall": 49.0,
+  "clip": 24.0
+ },
+ "1243": {
+  "t": "Iggy Azalea, Rita Ora – Black Widow",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Iggy Azalea, Rita Ora - Black Widow.opus",
+  "kbps": 133,
+  "codec": "opus",
+  "cut": 15778,
+  "wall": 40.9,
+  "clip": 0.0
+ },
+ "1244": {
+  "t": "Jason Derulo, Nicki Minaj, Ty Dolla $ign – Swalla (feat. Nicki Minaj & Ty Dolla $ign)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jason Derulo, Nicki Minaj, Ty Dolla $ign - Swalla (feat. Nicki Minaj & Ty Dolla $ign).opus",
+  "kbps": 122,
+  "codec": "opus",
+  "cut": 20257,
+  "wall": 63.8,
+  "clip": 1471.2
+ },
+ "1245": {
+  "t": "Jennifer Lopez – Ain't Your Mama",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jennifer Lopez - Ain't Your Mama.opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 19261,
+  "wall": 26.5,
+  "clip": 226.8
+ },
+ "1246": {
+  "t": "Jennifer Lopez, Pitbull – On The Floor - Radio Edit",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jennifer Lopez, Pitbull - On The Floor - Radio Edit.opus",
+  "kbps": 129,
+  "codec": "opus",
+  "cut": 19977,
+  "wall": 54.2,
+  "clip": 0.0
+ },
+ "1247": {
+  "t": "Jennifer Lopez, Pitbull – On The Floor",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jennifer Lopez, Pitbull - On The Floor.opus",
+  "kbps": 130,
+  "codec": "opus",
+  "cut": 20069,
+  "wall": 56.7,
+  "clip": 277.2
+ },
+ "1248": {
+  "t": "Jessie J, Ariana Grande, Nicki Minaj – Bang Bang",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jessie J, Ariana Grande, Nicki Minaj - Bang Bang.opus",
+  "kbps": 125,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 52.3,
+  "clip": 0.0
+ },
+ "1249": {
+  "t": "Jonas Blue, William Singe – Mama",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Jonas Blue, William Singe - Mama.opus",
+  "kbps": 133,
+  "codec": "opus",
+  "cut": 20010,
+  "wall": 53.2,
+  "clip": 0.0
+ },
+ "1250": {
+  "t": "Katy Perry – E.T.",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Katy Perry - E.T.opus",
+  "kbps": 122,
+  "codec": "opus",
+  "cut": 20230,
+  "wall": 61.9,
+  "clip": 21.6
+ },
+ "1251": {
+  "t": "Katy Perry – Teenage Dream",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Katy Perry - Teenage Dream.opus",
+  "kbps": 127,
+  "codec": "opus",
+  "cut": 20031,
+  "wall": 51.7,
+  "clip": 225.6
+ },
+ "1252": {
+  "t": "Katy Perry, Juicy J – Dark Horse",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Katy Perry, Juicy J - Dark Horse.opus",
+  "kbps": 129,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 52.3,
+  "clip": 86.4
+ },
+ "1253": {
+  "t": "Katy Perry, Snoop Dogg – California Gurls",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Katy Perry, Snoop Dogg - California Gurls.opus",
+  "kbps": 122,
+  "codec": "opus",
+  "cut": 20015,
+  "wall": 48.1,
+  "clip": 420.0
+ },
+ "1254": {
+  "t": "Kesha, Slayyyter, Rose Gray – ATTENTION!",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Kesha, Slayyyter, Rose Gray - ATTENTION!.opus",
+  "kbps": 260,
+  "codec": "opus",
+  "cut": 20198,
+  "wall": 58.2,
+  "clip": 1212.0
+ },
+ "1255": {
+  "t": "LMFAO – Sexy And I Know It",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\LMFAO - Sexy And I Know It.opus",
+  "kbps": 281,
+  "codec": "opus",
+  "cut": 20010,
+  "wall": 56.0,
+  "clip": 0.0
+ },
+ "1256": {
+  "t": "LMFAO, Lauren Bennett, GoonRock – Party Rock Anthem",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\LMFAO, Lauren Bennett, GoonRock - Party Rock Anthem.opus",
+  "kbps": 250,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 52.8,
+  "clip": 0.0
+ },
+ "1257": {
+  "t": "Lady Gaga – Paparazzi",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lady Gaga - Paparazzi.opus",
+  "kbps": 132,
+  "codec": "opus",
+  "cut": 20069,
+  "wall": 55.7,
+  "clip": 3.6
+ },
+ "1258": {
+  "t": "Lady Gaga, Colby O'Donis – Just Dance",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lady Gaga, Colby O'Donis - Just Dance.opus",
+  "kbps": 131,
+  "codec": "opus",
+  "cut": 15886,
+  "wall": 51.7,
+  "clip": 1.2
+ },
+ "1259": {
+  "t": "Lana Del Rey – Summertime Sadness",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lana Del Rey - Summertime Sadness.opus",
+  "kbps": 123,
+  "codec": "opus",
+  "cut": 20080,
+  "wall": 57.0,
+  "clip": 0.0
+ },
+ "1260": {
+  "t": "Lil Nas X, Jack Harlow – INDUSTRY BABY",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lil Nas X, Jack Harlow - INDUSTRY BABY.opus",
+  "kbps": 135,
+  "codec": "opus",
+  "cut": 20230,
+  "wall": 63.0,
+  "clip": 79.2
+ },
+ "1261": {
+  "t": "Lucenzo, Big Ali – Vem Dancar Kuduro",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lucenzo, Big Ali - Vem Dancar Kuduro.opus",
+  "kbps": 255,
+  "codec": "opus",
+  "cut": 20160,
+  "wall": 58.7,
+  "clip": 0.0
+ },
+ "1262": {
+  "t": "Lucenzo, Don Omar – Danza Kuduro - Version MTO",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Lucenzo, Don Omar - Danza Kuduro - Version MTO.m4a",
+  "kbps": 130,
+  "codec": "aac",
+  "cut": 14255,
+  "wall": 58.7,
+  "clip": 0.0
+ },
+ "1263": {
+  "t": "MC L da Vinte, MC Gury, DJ Swat – Parado no Bailão",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\MC L da Vinte, MC Gury, DJ Swat - Parado no Bailão.opus",
+  "kbps": 140,
+  "codec": "opus",
+  "cut": 20010,
+  "wall": 49.3,
+  "clip": 2522.4
+ },
+ "1264": {
+  "t": "Macklemore, Ryan Lewis, Macklemore & Ryan Lewis, Ray Dalton – Can't Hold Us (feat. Ray Dalton)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Macklemore, Ryan Lewis, Macklemore & Ryan Lewis, Ray Dalton - Can't Hold Us (feat. Ray Dalton).opus",
+  "kbps": 134,
+  "codec": "opus",
+  "cut": 20198,
+  "wall": 59.6,
+  "clip": 104.4
+ },
+ "1265": {
+  "t": "Madonna – Hung Up",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Madonna - Hung Up.opus",
+  "kbps": 128,
+  "codec": "opus",
+  "cut": 15945,
+  "wall": 44.9,
+  "clip": 0.0
+ },
+ "1266": {
+  "t": "Major Lazer, DJ Snake, MØ, Diplo – Lean On",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Major Lazer, DJ Snake, MØ, Diplo - Lean On.opus",
+  "kbps": 131,
+  "codec": "opus",
+  "cut": 20112,
+  "wall": 60.5,
+  "clip": 675.6
+ },
+ "1267": {
+  "t": "Maroon 5 – Maps",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Maroon 5 - Maps.opus",
+  "kbps": 258,
+  "codec": "opus",
+  "cut": 20026,
+  "wall": 50.5,
+  "clip": 0.0
+ },
+ "1268": {
+  "t": "Maroon 5, Cardi B – Girls Like You (feat. Cardi B) - Cardi B Version",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Maroon 5, Cardi B - Girls Like You (feat. Cardi B) - Cardi B Version.opus",
+  "kbps": 132,
+  "codec": "opus",
+  "cut": 20031,
+  "wall": 53.2,
+  "clip": 3.6
+ },
+ "1269": {
+  "t": "Michael Jackson – Billie Jean",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Michael Jackson - Billie Jean.opus",
+  "kbps": 267,
+  "codec": "opus",
+  "cut": 20354,
+  "wall": 61.4,
+  "clip": 0.0
+ },
+ "1270": {
+  "t": "Mike WiLL Made-It, Miley Cyrus, Wiz Khalifa, Juicy J – 23",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Mike WiLL Made-It, Miley Cyrus, Wiz Khalifa, Juicy J - 23.opus",
+  "kbps": 128,
+  "codec": "opus",
+  "cut": 20112,
+  "wall": 60.0,
+  "clip": 0.0
+ },
+ "1271": {
+  "t": "Miley Cyrus – Party In The U.S.A.",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Miley Cyrus - Party In The U.S.A.opus",
+  "kbps": 251,
+  "codec": "opus",
+  "cut": 20193,
+  "wall": 56.4,
+  "clip": 0.0
+ },
+ "1272": {
+  "t": "Miley Cyrus – We Can't Stop",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Miley Cyrus - We Can't Stop.opus",
+  "kbps": 260,
+  "codec": "opus",
+  "cut": 19488,
+  "wall": 34.5,
+  "clip": 0.0
+ },
+ "1273": {
+  "t": "Nelly Furtado – Say It Right",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Nelly Furtado - Say It Right.opus",
+  "kbps": 264,
+  "codec": "opus",
+  "cut": 20139,
+  "wall": 57.5,
+  "clip": 0.0
+ },
+ "1274": {
+  "t": "Nelly Furtado, Timbaland – Promiscuous",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Nelly Furtado, Timbaland - Promiscuous.opus",
+  "kbps": 129,
+  "codec": "opus",
+  "cut": 20074,
+  "wall": 61.6,
+  "clip": 0.0
+ },
+ "1275": {
+  "t": "OneRepublic – Counting Stars",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\OneRepublic - Counting Stars.opus",
+  "kbps": 129,
+  "codec": "opus",
+  "cut": 20020,
+  "wall": 52.7,
+  "clip": 0.0
+ },
+ "1276": {
+  "t": "PSY – Gentleman",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\PSY - Gentleman.opus",
+  "kbps": 125,
+  "codec": "opus",
+  "cut": 20187,
+  "wall": 60.8,
+  "clip": 639.6
+ },
+ "1277": {
+  "t": "Pitbull, AFROJACK, Ne-Yo, Nayer – Give Me Everything (feat. Nayer)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, AFROJACK, Ne-Yo, Nayer - Give Me Everything (feat. Nayer).opus",
+  "kbps": 121,
+  "codec": "opus",
+  "cut": 20031,
+  "wall": 54.2,
+  "clip": 1094.4
+ },
+ "1278": {
+  "t": "Pitbull, Chris Brown – Fun (feat. Chris Brown)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, Chris Brown - Fun (feat. Chris Brown).opus",
+  "kbps": 262,
+  "codec": "opus",
+  "cut": 19934,
+  "wall": 47.4,
+  "clip": 0.0
+ },
+ "1279": {
+  "t": "Pitbull, Chris Brown – International Love (feat. Chris Brown)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, Chris Brown - International Love (feat. Chris Brown).opus",
+  "kbps": 127,
+  "codec": "opus",
+  "cut": 20004,
+  "wall": 50.3,
+  "clip": 0.0
+ },
+ "1280": {
+  "t": "Pitbull, Kesha – Timber",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, Kesha - Timber.opus",
+  "kbps": 206,
+  "codec": "opus",
+  "cut": 19181,
+  "wall": 48.1,
+  "clip": 0.0
+ },
+ "1281": {
+  "t": "Pitbull, Mohombi, Wisin – Baddest Girl In Town",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, Mohombi, Wisin - Baddest Girl In Town.opus",
+  "kbps": 256,
+  "codec": "opus",
+  "cut": 20166,
+  "wall": 55.5,
+  "clip": 103.2
+ },
+ "1282": {
+  "t": "Pitbull, T-Pain – Hey Baby (Drop It to the Floor) (feat. T-Pain)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Pitbull, T-Pain - Hey Baby (Drop It to the Floor) (feat. T-Pain).opus",
+  "kbps": 255,
+  "codec": "opus",
+  "cut": 19132,
+  "wall": 26.1,
+  "clip": 547.2
+ },
+ "1283": {
+  "t": "ROSÉ, Bruno Mars – APT.",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\ROSÉ, Bruno Mars - APT.opus",
+  "kbps": 249,
+  "codec": "opus",
+  "cut": 19956,
+  "wall": 49.2,
+  "clip": 1096.8
+ },
+ "1284": {
+  "t": "Rihanna – Diamonds",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Rihanna - Diamonds.opus",
+  "kbps": 130,
+  "codec": "opus",
+  "cut": 20096,
+  "wall": 59.8,
+  "clip": 361.2
+ },
+ "1285": {
+  "t": "Rihanna – Don't Stop The Music",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Rihanna - Don't Stop The Music.opus",
+  "kbps": 128,
+  "codec": "opus",
+  "cut": 20037,
+  "wall": 53.5,
+  "clip": 184.8
+ },
+ "1286": {
+  "t": "Rihanna – S&M",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Rihanna - S&M.opus",
+  "kbps": 259,
+  "codec": "opus",
+  "cut": 20376,
+  "wall": 59.0,
+  "clip": 25.2
+ },
+ "1287": {
+  "t": "Robin Thicke, T.I., Pharrell Williams – Blurred Lines",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Robin Thicke, T.I., Pharrell Williams - Blurred Lines.opus",
+  "kbps": 135,
+  "codec": "opus",
+  "cut": 19994,
+  "wall": 53.8,
+  "clip": 0.0
+ },
+ "1288": {
+  "t": "Sean Kingston – Take You There",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Sean Kingston - Take You There.opus",
+  "kbps": 247,
+  "codec": "opus",
+  "cut": 20004,
+  "wall": 51.7,
+  "clip": 105.6
+ },
+ "1289": {
+  "t": "Selena Gomez & The Scene – A Year Without Rain",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Selena Gomez & The Scene - A Year Without Rain.opus",
+  "kbps": 249,
+  "codec": "opus",
+  "cut": 20160,
+  "wall": 59.4,
+  "clip": 0.0
+ },
+ "1290": {
+  "t": "Shakira – Whenever, Wherever",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Shakira - Whenever, Wherever.opus",
+  "kbps": 259,
+  "codec": "opus",
+  "cut": 20204,
+  "wall": 57.4,
+  "clip": 0.0
+ },
+ "1291": {
+  "t": "Shakira, Rihanna – Can't Remember to Forget You (feat. Rihanna)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Shakira, Rihanna - Can't Remember to Forget You (feat. Rihanna).opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 20144,
+  "wall": 56.1,
+  "clip": 0.0
+ },
+ "1292": {
+  "t": "Shawn Mendes – There's Nothing Holdin' Me Back",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Shawn Mendes - There's Nothing Holdin' Me Back.opus",
+  "kbps": 126,
+  "codec": "opus",
+  "cut": 16209,
+  "wall": 34.8,
+  "clip": 0.0
+ },
+ "1293": {
+  "t": "Sia – Cheap Thrills",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Sia - Cheap Thrills.opus",
+  "kbps": 258,
+  "codec": "opus",
+  "cut": 20047,
+  "wall": 57.5,
+  "clip": 0.0
+ },
+ "1294": {
+  "t": "Sia, Sean Paul – Cheap Thrills (feat. Sean Paul)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Sia, Sean Paul - Cheap Thrills (feat. Sean Paul).opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 19100,
+  "wall": 28.6,
+  "clip": 56.4
+ },
+ "1295": {
+  "t": "The Chainsmokers, ROZES – Roses (feat. ROZES)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\The Chainsmokers, ROZES - Roses (feat. ROZES).opus",
+  "kbps": 262,
+  "codec": "opus",
+  "cut": 20020,
+  "wall": 58.2,
+  "clip": 0.0
+ },
+ "1296": {
+  "t": "The Weeknd – Can't Feel My Face",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\The Weeknd - Can't Feel My Face.opus",
+  "kbps": 120,
+  "codec": "opus",
+  "cut": 19482,
+  "wall": 21.6,
+  "clip": 122.4
+ },
+ "1297": {
+  "t": "The Weeknd – Dancing In The Flames",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\The Weeknd - Dancing In The Flames.opus",
+  "kbps": 133,
+  "codec": "opus",
+  "cut": 20150,
+  "wall": 56.5,
+  "clip": 64.8
+ },
+ "1298": {
+  "t": "Timmy Trumpet, Savage – Freaks",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Timmy Trumpet, Savage - Freaks.opus",
+  "kbps": 261,
+  "codec": "opus",
+  "cut": 18239,
+  "wall": 30.8,
+  "clip": 0.0
+ },
+ "1299": {
+  "t": "USHER, Pitbull – DJ Got Us Fallin' In Love (feat. Pitbull)",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\USHER, Pitbull - DJ Got Us Fallin' In Love (feat. Pitbull).opus",
+  "kbps": 254,
+  "codec": "opus",
+  "cut": 15897,
+  "wall": 59.7,
+  "clip": 0.0
+ },
+ "1300": {
+  "t": "Zara Larsson – Lush Life",
+  "f": "C:\\Music\\Chalga\\WhiteGirl\\Zara Larsson - Lush Life.opus",
+  "kbps": 262,
+  "codec": "opus",
+  "cut": 20160,
+  "wall": 57.2,
+  "clip": 0.0
  }
 }

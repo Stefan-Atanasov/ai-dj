@@ -40,6 +40,10 @@ def run(cmd: list[str], timeout: int = 1800) -> int:
     with open(LOG, "a", encoding="utf-8") as log:
         r = subprocess.run(cmd, cwd=str(Path(__file__).parent), stdout=log, stderr=subprocess.STDOUT, env=env,
                            creationflags=0x00004000, timeout=timeout)
+    if r.returncode != 0:
+        # 2026-12-01: a killed child showed only as "FAILED in 4s" with nothing in the log. Windows codes in hex
+        # too: 0xC000013A = Ctrl+C / console closed, 0xC0000005 = crash, 1 = a Python error (traceback above)
+        say(f"  {Path(cmd[1]).name if len(cmd) > 1 else cmd[0]} rc={r.returncode} (0x{r.returncode & 0xFFFFFFFF:08X})")
     return r.returncode
 
 
