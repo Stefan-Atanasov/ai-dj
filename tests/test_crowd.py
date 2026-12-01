@@ -4,7 +4,7 @@ switch off the candidates are exactly as before (no 'applause' key, same scores)
 test doesn't depend on data/crowd_map.json."""
 import sys
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import plan  # noqa: E402
 from djcore import load_library  # noqa: E402
 

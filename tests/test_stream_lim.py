@@ -1,7 +1,7 @@
 """StreamLimiter in 0.5 s chunks == whole-signal limiter() (no edge artefacts), on a real loud song."""
 import sys
 import numpy as np
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import render_mix as rm
 from djcore import load_library
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

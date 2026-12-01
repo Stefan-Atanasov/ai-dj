@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 from djcore import update_json
 
 f = Path(tempfile.mkdtemp()) / "big.json"
@@ -30,7 +30,7 @@ small.write_text(json.dumps({"a": 1, "b": 2}), encoding="utf-8")
 update_json(small, {}, lambda h: {})                         # small state files may still be cleared
 assert json.loads(small.read_text(encoding="utf-8")) == {}
 
-root = Path(r"C:\AI-DJ")
+root = Path(__file__).resolve().parents[1]
 bad = []
 for p in [*(root / "scripts").glob("*.py"), root / "app" / "server.py"]:
     for m in re.finditer(r"update_json\([^\n]*lambda [^:\n]*:\s*\w+\.(pop|setdefault)\(", p.read_text(encoding="utf-8")):

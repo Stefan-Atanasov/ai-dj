@@ -3,7 +3,7 @@
 import sys
 import time
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import chooser  # noqa: E402
 
 calls = []

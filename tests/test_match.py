@@ -1,7 +1,7 @@
 """find_on_youtube title matching on real request cases: only the right song is accepted (no network)."""
 import sys
-sys.path.insert(0, r"C:\AI-DJ\app")
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "app"))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import server as S
 
 cases = [  # (query, result title, should match)

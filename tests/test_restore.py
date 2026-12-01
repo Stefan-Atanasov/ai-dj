@@ -1,7 +1,7 @@
 """plan_next puts tried-but-unused guest requests back into their queue lane, with their votes."""
 import sys, tempfile, json, types
 from pathlib import Path
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import player as P
 from djcore import update_json, read_json, DEFAULT_QUEUE
 P.QUEUE = Path(tempfile.mkdtemp()) / "queue.json"

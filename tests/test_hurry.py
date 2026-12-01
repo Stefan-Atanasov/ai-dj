@@ -1,7 +1,7 @@
 """Hurry mode: with < 75 s left in a song, the next transition is planned without DeepSeek in about a second."""
 import sys, shutil, tempfile, time
 from pathlib import Path
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import player as P
 tmp = Path(tempfile.mkdtemp()) / "queue.json"; shutil.copy(P.QUEUE, tmp); P.QUEUE = tmp

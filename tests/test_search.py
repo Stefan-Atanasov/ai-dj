@@ -1,7 +1,7 @@
 """Guest search: Cyrillic, Latin and shlyokavitsa spellings find the same songs (prints the hits)."""
 import sys
-sys.path.insert(0, r"C:\AI-DJ\app")
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "app"))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import server as S
 from djcore import load_library
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

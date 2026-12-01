@@ -49,7 +49,8 @@ if ($Mixxx) {
 
 # request server + booth in its own window (once)
 if (-not (Test-Running '*server.py*')) {
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$env:PYTHONIOENCODING='utf-8'; & '$py' '$root\app\server.py'"
+    # its window AND data\server_live.log (UTF-8, as the watchdog's restarts write it)
+    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUNBUFFERED='1'; `$u = New-Object System.Text.UTF8Encoding `$false; & '$py' '$root\app\server.py' 2>&1 | ForEach-Object { `$l = `"`$_`"; `$l; [IO.File]::AppendAllText('$root\data\server_live.log', `$l + `"``r``n`", `$u) }"
     Start-Sleep -Seconds 3
 }
 
@@ -79,8 +80,11 @@ if (-not $Mixxx -and -not (Test-Running '*watchdog.py*')) {
 Write-Host "DJ running ($dj) + watchdog. Ctrl+C twice to stop." -ForegroundColor Green
 Set-Location "$root\scripts"
 try {
+    # the console AND data\<dj>_live.log (UTF-8, like the watchdog's restarts): a normal start wrote no log (12-01 review)
+    $logf = "$root\data\" + ($dj -replace '\.py$', '') + "_live.log"
+    $utf8 = New-Object System.Text.UTF8Encoding $false
     while ($true) {
-        & $py "$root\scripts\$dj"
+        & $py "$root\scripts\$dj" 2>&1 | ForEach-Object { $l = "$_"; $l; [IO.File]::AppendAllText($logf, $l + "`r`n", $utf8) }
         # stop_party.ps1 sets party_off and kills the player: don't bring it back 2 s later (12-01 review)
         if (Test-Path "$root\data\party_off") { Write-Host 'party_off set - not restarting.' -ForegroundColor Green; break }
         Write-Host "$dj exited ($LASTEXITCODE) - restarting in 2 s (Ctrl+C to stop)" -ForegroundColor Yellow

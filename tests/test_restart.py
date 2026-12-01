@@ -1,7 +1,7 @@
 """Restart resume: a request that was planned as next goes back to its queue lane after a restart."""
 import sys, tempfile, json, types
 from pathlib import Path
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import player as P
 from djcore import read_json
 P.QUEUE = Path(tempfile.mkdtemp()) / "queue.json"

@@ -8,7 +8,7 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 from scipy.ndimage import median_filter
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import plan  # noqa: E402
 import render_mix as rm  # noqa: E402
 from djcore import load_library  # noqa: E402

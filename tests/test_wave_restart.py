@@ -1,7 +1,7 @@
 """A restart never changes the style block or its song count (11-30 23:20: back to Close with 18 songs)."""
 import sys
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import autopilot as ap
 
 names = [b[0] for b in ap.BLOCKS]

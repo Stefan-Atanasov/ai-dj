@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import player as P  # noqa: E402
 import plan  # noqa: E402

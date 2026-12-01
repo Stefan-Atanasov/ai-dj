@@ -6,8 +6,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
-sys.path.insert(0, r"C:\AI-DJ\app")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "app"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import autopilot as ap  # noqa: E402
 import dj_brief as B  # noqa: E402

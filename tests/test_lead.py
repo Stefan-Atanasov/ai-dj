@@ -3,7 +3,7 @@ of `a` only, so 'Galin, Lidia' could follow 'Lidia', a '(feat. Lidia)' title was
 import random
 import sys
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import autopilot as ap
 from djcore import load_library
 

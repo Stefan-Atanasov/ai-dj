@@ -759,7 +759,14 @@ def _endpoint_new():
     import comtypes
     comtypes.CoInitialize()
     from pycaw.pycaw import AudioUtilities
-    dev = AudioUtilities.GetSpeakers()
+    dev = None
+    try:   # the device the player plays on (player.usb_device: "USB-C" first), else the Windows default (12-01 review:
+        # the slider moved the default device while the music played on the USB-C adapter)
+        dev = next((d for d in AudioUtilities.GetAllDevices(data_flow=0, device_state=1)
+                    if "USB-C" in (d.FriendlyName or "") and getattr(d, "EndpointVolume", None) is not None), None)
+    except Exception:  # noqa: BLE001
+        dev = None
+    dev = dev or AudioUtilities.GetSpeakers()
     ev = getattr(dev, "EndpointVolume", None)
     if ev is None:                      # older pycaw API
         from ctypes import POINTER, cast
@@ -1456,7 +1463,7 @@ const KIND={intro_under_line:'new intro slides in under the last line',outro_int
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2800)};
-async function api(p,b){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
+async function api(p,b,ms){/* 12-01 review: chat waits on DeepSeek up to ~50 s and POSTs on the file lock: an 8 s abort showed an error for an action that went through */const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||(b!==undefined?20000:8000));
  try{const r=await fetch(p+(p.includes('?')?'&':'?')+'k='+encodeURIComponent(K),b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:ac.signal}:{signal:ac.signal});
   if(r.status===403&&!K){location.href='/dj';throw new Error('log in again')}
   if(!r.ok){let d='';try{d=(await r.json()).detail}catch(e){}throw new Error(d||r.status)}return r.json()}
@@ -1549,7 +1556,7 @@ function renderBrief(){const b=S.brief||{rules:[],chat:[]};
  $('chat').innerHTML=ex.map(x=>`<div class="ex"><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}</div>${(x.done||[]).length?'<div class="d">'+x.done.map(esc).join(' · ')+'</div>':''}</div>`).join('')}
 async function sendChat(){const v=$('cq').value.trim();if(v.length<2||PEND)return;
  PEND={q:v,a:'… thinking',done:[]};$('cq').value='';$('cs').disabled=true;renderBrief();
- try{const j=await api('/api/booth/chat',{text:v});PEND=null;S.brief=S.brief||{rules:[],chat:[]};(S.brief.chat=S.brief.chat||[]).push({q:v,a:j.reply,done:j.done||[]})}
+ try{const j=await api('/api/booth/chat',{text:v},60000);PEND=null;S.brief=S.brief||{rules:[],chat:[]};(S.brief.chat=S.brief.chat||[]).push({q:v,a:j.reply,done:j.done||[]})}
  catch(e){PEND=null;toast('⚠ '+(e.message||'chat failed'))}
  $('cs').disabled=false;renderBrief();load(true)}
 $('cs').onclick=sendChat;$('cq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendChat()}};

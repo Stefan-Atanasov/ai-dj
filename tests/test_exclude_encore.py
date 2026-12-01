@@ -5,7 +5,7 @@ must never pick an excluded / recent song or the same song twice in one retry lo
 import copy
 import sys
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import autopilot as ap
 from djcore import load_library
 

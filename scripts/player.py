@@ -493,7 +493,7 @@ class Player:
                 continue
             try:
                 cs = plan.candidates(cur, b, start, target, self.last_types[-2:], self.planner.block_name(self.mood),
-                                    early=earliest)
+                                    early=earliest, min_h=not_before + LEAD)   # exits the clip can still reach
             except Exception as e:  # noqa: BLE001
                 print(f"! candidates failed {b['i']}: {e}", flush=True)
                 continue

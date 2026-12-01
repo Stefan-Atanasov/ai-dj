@@ -5,7 +5,7 @@ import json
 import random
 import sys
 
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import autopilot as ap  # noqa: E402
 from djcore import load_library  # noqa: E402
 

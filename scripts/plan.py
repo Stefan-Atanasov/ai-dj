@@ -445,7 +445,7 @@ def body_level(an: dict) -> float:
 
 
 # ---------------------------------------------------------------- candidates
-def exits(a: dict, an: dict, start: float, target: float, early: bool = False) -> list[dict]:
+def exits(a: dict, an: dict, start: float, target: float, early: bool = False, min_h: float = 0.0) -> list[dict]:
     """early=True (booth "Mix out soon"): no first-chorus / 50 s minimum, keep the earliest exits."""
     g, bar = bar_grid(a)
     dbs = downbeats(a["i"])
@@ -474,9 +474,12 @@ def exits(a: dict, an: dict, start: float, target: float, early: bool = False) -
         kind = "outro" if k + 1 == len(ls) else ("break" if gap >= 2 * bar else "line")
         out.append({"h": round(h, 2), "line_end": round(e, 2), "gap": round(gap, 2), "kind": kind,
                     "text": l["text"], "chorus": l["chorus"], "play": round(h - start, 1)})
-    # keep the ones near the play target (plus the outro)
+    # keep the ones near the play target (plus the outro). 12-01 review (verified): drop the exits the player can no
+    # longer reach (min_h) BEFORE keeping 6, or a late plan lost every exit while later clean ones existed; and keep
+    # up to 3 more instrumental breaks (the cleanest exits) beyond the 6
+    out = [x for x in out if x["h"] >= min_h] or out
     out.sort(key=(lambda x: x["h"]) if early else (lambda x: abs(x["play"] - target)))
-    keep = out[:6] + [x for x in out[6:] if x["kind"] == "outro"]
+    keep = out[:6] + [x for x in out[6:] if x["kind"] == "break"][:3] + [x for x in out[6:] if x["kind"] == "outro"]
     return keep
 
 
@@ -507,7 +510,11 @@ def entries(b: dict, bn: dict) -> list[dict]:
     first_voice = next((s_ for s_, e_ in (bn.get("voice") or []) if e_ - s_ > 0.25), ls[0]["t"])
     if ls[0]["t"] >= 8.0:
         dbs = downbeats(b["i"])
-        d0 = next((d for d in dbs if d >= 0.0), 0.0) if dbs else 0.0
+        # the first downbeat where B is audible: not deep inside a fade-in (12-01 review, verified: 19.5 % of songs
+        # start > 15 dB under their body; song 394 is -39 dB at its first downbeat, 2.1 s)
+        d0 = next((d for d in dbs if d >= 0.0 and level_at(bn, d, d + 1.0) >= body - 15), None) if dbs else 0.0
+        if d0 is None or d0 > ls[0]["t"] - 4.0:
+            d0 = next((d for d in dbs if d >= 0.0), 0.0) if dbs else 0.0
         pre_b = min(max(first_voice - d0 - 0.4, 0.0), 2 * bar)
         n_pre = min(4, int((first_voice - d0) / bar - 0.15) - 2) if TX2 else 0
         if n_pre >= 1:
@@ -686,8 +693,11 @@ def reach_ok(b: dict, bn: dict, b_start: float) -> bool:
     return math.ceil(b_start) <= reach_limit(b, bn)
 
 
+VARIETY_MAX_COST = 2.5   # 'never 3 of a kind' switches type only if the best other type is this close
+
+
 def candidates(a: dict, b: dict, start: float, target: float, last_types: list[str], block: str = "",
-               early: bool = False) -> list[dict]:
+               early: bool = False, min_h: float = 0.0) -> list[dict]:
     a_an, b_an = load_analysis(a["i"]), load_analysis(b["i"])
     if not a_an or not b_an:
         return []
@@ -702,7 +712,7 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
     rp_a, rp_b = replay(a["i"]), replay(b["i"])
     crowd_a, crowd_b = (crowd_segs(a["i"]), crowd_segs(b["i"])) if CROWD else ([], [])
     res = []
-    exs = exits(a, a_an, start, target, early)
+    exs = exits(a, a_an, start, target, early, min_h)
     # TX2 "vocal-out blend" (host 11-30: I Kissed A Girl -> Freed From Desire was cut): A has no instrumental
     # break, so leave right after a sung line, drop A's VOCAL stem there and blend A's band under B's intro
     vocal_out_ok = TX2 and match and not any(x["kind"] != "line" for x in exs)
@@ -838,7 +848,10 @@ def candidates(a: dict, b: dict, start: float, target: float, last_types: list[s
                 c["score"] = round(c["score"] - 0.1 * (c["b_body"] - first), 2)
     if len(last_types) >= 2 and last_types[-1] == last_types[-2]:   # hard rule: never 3 of a kind in a row
         other = [c for c in res if c["type"] != last_types[-1] and c["type"] != "phrase_cut"]
-        res = other or res                                          # ...but variety never forces a cut (user: cuts = "zero vibe")
+        # ...but variety never forces a cut (user: cuts = "zero vibe"), nor a much worse transition (12-01 review,
+        # verified: ANY other type won, even 10 points worse)
+        if other and max(c["score"] for c in other) >= max(c["score"] for c in res) - VARIETY_MAX_COST:
+            res = other
     res.sort(key=lambda c: -c["score"])
     # one per (type, exit) to give the chooser real alternatives
     seen, top = set(), []

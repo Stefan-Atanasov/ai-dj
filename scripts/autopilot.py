@@ -559,6 +559,10 @@ class Planner:
             if ce is not None:
                 anchors = [t for t in anchors if feats(t).get("energy") is None
                            or abs(feats(t)["energy"] - ce) <= 0.35]
+        if want_anchor and not anchors:
+            # no anthem left that fits (Build/Peak have ~26): an ordinary slot. 12-01 review (verified): the 3x
+            # popularity weight stayed on for every pick, since since_anchor only resets when an anthem plays
+            want_anchor = False
         if want_anchor:
             pool = anchors or pool
         else:  # keep the anthems for anthem slots, or they're all burnt in the first hour

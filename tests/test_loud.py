@@ -1,7 +1,7 @@
 """Limiter correctness + level of a real render at the new target, vs the old -14 LUFS level."""
 import sys
 import numpy as np
-sys.path.insert(0, r"C:\AI-DJ\scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
 import render_mix as rm
 import pyloudnorm as pyln
 from djcore import load_library

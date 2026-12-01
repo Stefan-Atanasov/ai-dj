@@ -1,6 +1,6 @@
 """premium_version finds the 256k YouTube Music upload for a fan re-upload (network: YouTube)."""
 import sys, time
-sys.path.insert(0, r"C:\AI-DJ\app")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "app"))
 import server as S
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
