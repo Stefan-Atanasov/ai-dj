@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
 import tempfile
 import time
@@ -23,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from build_tiers import ANCHORS, PARSED, anchor_matches  # noqa: E402
-from djcore import DATA, MUSIC, load_library_raw  # noqa: E402
+from djcore import DATA, MUSIC, load_library_raw, move_in  # noqa: E402
 from upgrade_lowq import download, norm, premium_format, similar  # noqa: E402
 
 OUT_DIR = MUSIC / "Anchors"
@@ -110,7 +109,7 @@ def main() -> int:
             with tempfile.TemporaryDirectory() as tmp:
                 src = download(hit["vid"], fmt, Path(tmp))
                 dst = OUT_DIR / f"{name}{src.suffix}"
-                shutil.move(str(src), dst)
+                move_in(src, dst)               # not shutil.move: keeps the temp folder's ACL
             set_tags(dst, hit["artist"], hit["title"])
             log[titles] = {**hit, "tier": tier, "file": str(dst), "fmt": fmt}
             got.append(str(dst))

@@ -78,6 +78,17 @@ def write_json(path: Path, obj: Any, compact: bool = False) -> None:
     os.replace(tmp, path)
 
 
+def move_in(src: str | Path, dest: str | Path) -> Path:
+    """Move a downloaded file from a temp folder into the music folder as a NEW file there, so it gets the
+    music folder's permissions. shutil.move renames on the same drive and keeps the temp folder's ACL: an
+    elevated run's temp is admin-only, and on 11-30 18 swapped songs became unreadable to every non-elevated
+    process (GPU import, tests, test renders: ffmpeg 'No such file', a NaN render). 2026-12-01."""
+    import shutil
+    shutil.copyfile(str(src), str(dest))
+    os.remove(str(src))
+    return Path(dest)
+
+
 @contextmanager
 def file_lock(path: Path, timeout: float = 45.0):
     # timeout 45 s (was 5): the player holds queue.json while Planner.pick runs, which can include a DeepSeek

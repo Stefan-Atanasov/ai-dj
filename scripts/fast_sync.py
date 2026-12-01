@@ -28,6 +28,8 @@ import threading
 import time
 from pathlib import Path
 
+from djcore import move_in
+
 
 class _Tee:
     """Counts YouTube rate-limit messages written by yt-dlp/spotdl (they go to stderr)."""
@@ -127,7 +129,7 @@ def fetch(url: str, song, out: Path, cookies: str | None, fmt: str = FORMAT_CHAI
             got = opus
         tag(got, song)
         dest = out / f"{safe_name(song)}{got.suffix.lower()}"
-        shutil.move(str(got), str(dest))
+        move_in(got, dest)              # not shutil.move: keeps the temp folder's ACL (djcore.move_in)
         return dest, itag
 
 
@@ -210,7 +212,7 @@ def main() -> int:
                 BACKUP.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(old), str(BACKUP / old.name))
                 final = out / dest.name
-                shutil.move(str(dest), str(final))
+                move_in(dest, final)
             say(f"  opus256  {final.name}")
             return "opus256"
         except Exception as e:  # noqa: BLE001

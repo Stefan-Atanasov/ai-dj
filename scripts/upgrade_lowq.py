@@ -24,6 +24,7 @@ import unicodedata
 from pathlib import Path
 
 import yt_dlp
+from djcore import move_in
 from mutagen import File as MFile
 from ytmusicapi import YTMusic
 
@@ -162,7 +163,7 @@ def upgrade(f: Path, song: dict | None, yt: YTMusic, dry: bool) -> str:
             copy_tags(f, new)
             BACKUP.mkdir(parents=True, exist_ok=True)
             shutil.move(str(f), str(BACKUP / f.name))
-            shutil.move(str(new), str(f.with_suffix(new.suffix)))
+            move_in(new, f.with_suffix(new.suffix))   # not shutil.move: keeps the temp folder's ACL
         return f"UP {old_bps // 1000}k -> {nb // 1000}k {'aac' if fmt.startswith('141') else 'opus'}"
     return f"keep {old_bps // 1000}k (no premium upload found)"
 

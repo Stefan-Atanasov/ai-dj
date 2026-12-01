@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, r"C:\AI-DJ\app")
 import quality_scan as Q  # noqa: E402
 Q_MUFFLED = 14500   # Hz, as autopilot.MUFFLED_CUT
-from djcore import DATA, LIBRARY, LIBRARY_EDIT, file_lock, read_json, save_library, update_json, write_json  # noqa: E402
+from djcore import DATA, LIBRARY, LIBRARY_EDIT, file_lock, move_in, read_json, save_library, update_json, write_json  # noqa: E402
 import server as S  # noqa: E402   (yt-dlp helpers + title matching of the request server)
 
 BACKUP = DATA / "lowq_backup"
@@ -231,7 +231,7 @@ def main() -> int:
                     stats["busy"] += 1
                     done = True
                     break
-                shutil.move(new, dest)
+                move_in(new, dest)              # not shutil.move: keeps the (admin-only) temp ACL
                 with file_lock(LIBRARY_EDIT, timeout=900):      # not while tag_library is mid-save
                     raw = json.loads(LIBRARY.read_text(encoding="utf-8"))
                     for x in raw["tracks"]:
