@@ -53,6 +53,11 @@ A switch file in `data\` does the same as its env var, survives watchdog restart
 - After a good party, tag it: `git tag party-YYYY-MM-DD && git push --tags`. That gives a known-good state to go back to.
 - Library data (library.json, tiers, bpm_fix, heatmap, quality_scan…) is in git, so library changes show up as diffs. Live state (state/queue/control/requests/feed/brief) is not.
 
+## LLMs for offline jobs
+- **Bulk jobs (per-song lookups, tagging, checks): M365 Copilot `gpt-6.1-sol`** via `scripts/copilot_llm.py` (host 12-01). The proxy lives outside the repo (`C:\Users\stefa\src\m365-copilot-proxy`, `start-proxy.ps1`, signed in with the host's work account). It paces itself: the account allows ~100 turns, refilled ~1.6/min, and overrunning it blocks the account for ~1 h. `claude-sonnet-5` is the unmetered backup; never gpt-6.2-sol / Sonnet 5.5 / Opus in bulk (small daily quotas).
+- Answers can drift to another song by the same artist: make the model echo the title and compare. Discogs is blocked. Web sites say "поп-фолк / чалга" for nearly everything: no style or kyuchek tags from the web.
+- DeepSeek: live playing only (small balance).
+
 ## Dependencies
 `requirements.txt` (.venv) and `requirements-gpu.txt` (.venv-gpu) pin the top-level packages. Refresh both after installing or upgrading anything: `python -m pip list --not-required --format=freeze`. yt-dlp needs updating every few weeks (`pip install -U yt-dlp`) when YouTube changes; run `tests\run_all.py --net` afterwards.
 

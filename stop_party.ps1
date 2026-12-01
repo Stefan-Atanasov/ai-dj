@@ -4,7 +4,7 @@
 param([switch]$All)
 $root = 'C:\AI-DJ'
 New-Item -ItemType File -Force "$root\data\party_off" | Out-Null
-$names = @('watchdog.py', 'player.py', 'colab_pull.py')
+$names = @('watchdog.py', 'player.py', 'autopilot.py', 'colab_pull.py')
 if ($All) { $names += 'server.py' }
 Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
     $cl = $_.CommandLine; $names | Where-Object { $cl -like "*$_*" }

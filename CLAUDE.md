@@ -87,4 +87,4 @@ Load the `dj-ops` skill. Quick check: if `dj status` is stale (the booth shows "
 **Read `docs/NEXT.md` first:** what may still be running or half-finished, the host's open wishes, and which switches are on. Keep it up to date and remove finished items.
 - **Uncommitted changes in `scripts\` may be unfinished agent work.** Don't discard or commit them unreviewed.
 - **Git:** public repo https://github.com/Stefan-Atanasov/ai-dj (MIT). Commits are under the host's name only (repo-local git config), with **no Claude co-author or session lines** (host's rule). The pre-push hook blocks secrets, emails, lyrics and audio. `gh` is not installed; pushing uses Git Credential Manager.
-- **DeepSeek is for live playing only** (host, 11-30): no bulk jobs on it.
+- **DeepSeek is for live playing only** (host, 11-30): no bulk jobs on it. **Bulk LLM work goes to M365 Copilot `gpt-6.1-sol`** (host, 12-01) through the local proxy: `scripts/copilot_llm.py` (needs `C:\Users\stefa\src\m365-copilot-proxy\start-proxy.ps1` running). Unmetered, searches the web itself; ~95 turns/hour. Use it for checkable facts, not style/kyuchek.

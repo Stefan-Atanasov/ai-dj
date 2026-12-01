@@ -86,10 +86,11 @@ def check(y: np.ndarray, info: dict, c: dict, local: bool | None = None) -> tupl
         ref = min(a_lv, b_lv)
         w0, w1 = max(0, int((t0 - 1) / 0.05)), max(int((t0 - 1) / 0.05) + 1, int((t1 + 1) / 0.05) - k)
         hole = ref - float(st[w0:min(w1, len(st))].min())
-        # a SHORT dropout inside the transition: the 3 s average above smooths it away and -45 dB is absolute.
-        # 12-01 host: "st05on has silence" - Рана -> Не ме заслужаваш, B entered at 2.1 s inside its fade-in
-        # (-38 dB) while A's stems were already out: 0.7 s at -40 dB, 25 dB under the music, passed as 'hole 4.6'.
-        z0, z1 = max(0, int((t0 - float(info.get("pre") or 0) - 1) / 0.05)), min(len(db), int((t1 + 1) / 0.05))
+        # a SHORT dropout in or just before the transition: the 3 s average above smooths it away and -45 dB is
+        # absolute. 12-01 host: "st05on has silence" - Рана -> Не ме заслужаваш: Рана's OWN stop-time (189.2-189.85 s,
+        # -40 dB) sat 0.4 s before the mix started (t0 = transition_at = the START of the mix, h - pre). Heard as a
+        # hole in the transition, so the window deliberately starts 3 s before the mix (exits right after a stop).
+        z0, z1 = max(0, int((t0 - 3.0) / 0.05)), min(len(db), int((t1 + 1) / 0.05))
         run = best = 0
         for v in db[z0:z1]:
             run = run + 1 if v < ref - DROP_DB else 0
@@ -169,6 +170,16 @@ def usb_device() -> int | None:
 
 
 # ------------------------------------------------------------------ the DJ
+def new_night_reset() -> None:
+    """A new party (state.json older than NEW_NIGHT_AFTER): last night's booth Pause and ✕ "not tonight" list go.
+    12-01 review (Gemini, verified): control.json was still paused from 11-30 and nothing reset it, so the next
+    party would have started with no new plans; queue.json skip (54 songs) carried over to every later party.
+    Requests (up_next / soon / cooldown) are left alone: the host may queue songs before the party starts."""
+    update_json(CONTROL, DEFAULT_CONTROL, lambda c: c.update(paused=False, skip=False))
+    update_json(QUEUE, DEFAULT_QUEUE, lambda q: q.update(skip=[]))
+    ap.feed("new night: booth Pause and the ✕ skip list reset", "sys")
+
+
 class Player:
     def __init__(self, dry: bool = False, device: int | None = None):
         self.dry = dry
@@ -177,6 +188,8 @@ class Player:
         st = read_json(STATE, {}) or {}
         if time.time() - float(st.get("epoch") or 0) > ap.NEW_NIGHT_AFTER:
             st = {}
+            if not dry:
+                new_night_reset()
         self.s = {k: st.get(k) for k in ("history", "wave_i", "wave_left", "since_anchor", "cur_block", "n_played")
                   if st.get(k) is not None}
         self.s.setdefault("wave_i", 0)
@@ -1301,11 +1314,17 @@ def main() -> int:
     args = a.parse_args()
     if not args.dry and sys.platform == "win32":
         import ctypes
-        k32 = ctypes.windll.kernel32
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.CreateMutexW.restype = wintypes.HANDLE
+        k32.CreateMutexW.argtypes = (ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR)
         # one live player only: the watchdog's own start racing the start_party loop could run two (review).
-        # A named mutex is released by Windows when the process dies, even on a kill.
-        globals()["_MUTEX"] = k32.CreateMutexW(None, False, "Local\\AIDJ_player_live")
-        if k32.GetLastError() == 183:                    # ERROR_ALREADY_EXISTS
+        # A named mutex is released by Windows when the process dies, even on a kill. 12-01 review (Gemini,
+        # verified): windll's GetLastError is unreliable (ctypes calls in between overwrite it), and a mutex held by
+        # an ELEVATED player gives a normal process NULL + ERROR_ACCESS_DENIED (5), not 183: two players at once.
+        h = k32.CreateMutexW(None, False, "Local\\AIDJ_player_live")
+        globals()["_MUTEX"] = h
+        if not h or ctypes.get_last_error() in (183, 5):  # ERROR_ALREADY_EXISTS / ACCESS_DENIED
             print("another live player is running - exiting", flush=True)
             return 0
         from djcore import set_priority

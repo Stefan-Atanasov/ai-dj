@@ -81,6 +81,8 @@ Set-Location "$root\scripts"
 try {
     while ($true) {
         & $py "$root\scripts\$dj"
+        # stop_party.ps1 sets party_off and kills the player: don't bring it back 2 s later (12-01 review)
+        if (Test-Path "$root\data\party_off") { Write-Host 'party_off set - not restarting.' -ForegroundColor Green; break }
         Write-Host "$dj exited ($LASTEXITCODE) - restarting in 2 s (Ctrl+C to stop)" -ForegroundColor Yellow
         Start-Sleep 2
     }
