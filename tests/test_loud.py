@@ -17,6 +17,7 @@ print(f"limiter: in peak {np.abs(y).max():.2f} -> out peak {np.abs(o).max():.4f}
       f"untouched bed ratio {np.abs(o[SR//4:SR//4+100]).max() / np.abs(y[SR//4:SR//4+100]).max():.3f}")
 quiet = (0.3 * y / 2).astype(np.float32)
 print("below ceil returns input unchanged:", rm.limiter(quiet) is quiet)
+assert np.abs(o).max() <= rm.PEAK_CEIL + 1e-3 and rm.limiter(quiet) is quiet   # 12-01 review: no asserts before
 # 2) real songs: gain, resulting LUFS/peak, old vs new
 lib = {t["i"]: t for t in load_library()}
 meter = pyln.Meter(SR)

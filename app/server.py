@@ -1197,8 +1197,12 @@ def _brief_view() -> dict:
             "chat": dj_brief.load()["chat"][-4:]}
 
 
-_STYLE_WORDS = {"slow": "L", "emotional": "L", "ballad": "L", "retro": "R", "old": "R", "kyuchek": "K", "kuchek": "K",
-                "club": "C", "banger": "C", "party": "C", "warm": "W", "pop": "P", "foreign": "P"}
+# first match wins (substring): the specific words come before "pop". 12-01 review (verified): "foreign" mapped to
+# P (English WhiteGirl Pop) instead of F (Serbian / Balkan / Greek), and serbian/balkan/greek made no rule at all.
+_STYLE_WORDS = {"foreign": "F", "serbian": "F", "srpsk": "F", "balkan": "F", "greek": "F", "turkish": "F",
+                "english": "P", "whitegirl": "P", "white girl": "P", "pop-folk": "W", "popfolk": "W", "pop folk": "W",
+                "slow": "L", "emotional": "L", "ballad": "L", "retro": "R", "old": "R", "kyuchek": "K", "kuchek": "K",
+                "club": "C", "banger": "C", "party": "C", "warm": "W", "pop": "P"}
 
 
 def _ready(i: int) -> bool:

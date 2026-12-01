@@ -135,10 +135,30 @@ def update_json(path: Path, default: Any, fn: Callable[[Any], Any]) -> Any:
                 if obj is not None:
                     break
             else:
-                try:
-                    os.replace(path, path.with_suffix(path.suffix + f".bad-{int(time.time())}"))
-                except OSError:
-                    pass
+                # 12-01 review (verified): read_json returns None for a LOCKED file too (PermissionError: antivirus,
+                # a backup tool, an editor), and a healthy queue.json was renamed to .bad and reset = guest
+                # requests gone. Only a file that really doesn't parse is set aside; a locked one is waited for
+                # (~10 s), then the update fails loudly and the file stays as it is.
+                broken = False
+                for _ in range(100):
+                    try:
+                        with open(path, encoding="utf-8") as f:
+                            obj = json.load(f)
+                        break
+                    except PermissionError:
+                        time.sleep(0.1)
+                    except (json.JSONDecodeError, UnicodeDecodeError):
+                        broken = True
+                        break
+                    except FileNotFoundError:
+                        break
+                else:
+                    raise OSError(f"{path.name} stays locked by another process: update skipped (file unchanged)")
+                if broken:
+                    try:
+                        os.replace(path, path.with_suffix(path.suffix + f".bad-{int(time.time())}"))
+                    except OSError:
+                        pass
         if obj is None:
             obj = json.loads(json.dumps(default))
         n0 = len(obj) if isinstance(obj, dict) else 0

@@ -14,7 +14,11 @@ for mood in ("K", "C", "P", "R"):
     t0 = time.time(); p.refill_forecast(); dt = time.time() - t0
     ms = [p.all[x["i"]].get("m") for x in p.forecast]
     print(f"mood {mood}: queue rebuilt in {dt:.1f}s, buckets {ms} {'OK' if set(ms) == {mood} else 'WRONG'}")
+    # the rule is ap.mood_fits (e.g. K = kyuchek bucket OR kyuchek feel: W songs like "По, по, по" fit), not the letter
+    unfit = [P.ap.label(p.all[x["i"]]) for x in p.forecast if not P.ap.mood_fits(p.all[x["i"]], mood)]
+    assert not unfit, f"mood {mood}: AI queue has songs that do not fit: {unfit}"
 # stale queue: built for R, mood switched to C -> pick() must not take an R song
 p.mood = "C"
 b, why = p.pick(p.cur, set(), fast=True)
 print(f"stale R queue, mood C -> pick: [{b.get('m')}] {P.ap.label(b)} {'OK' if b.get('m') == 'C' else 'WRONG'}")
+assert P.ap.mood_fits(b, "C"), "a stale queue's song was picked after the mood switch"

@@ -33,3 +33,4 @@ for q, title, want in cases:
     bad += not ok
     print(f"{'ok ' if ok else 'BAD'} {s:.2f} want={'match' if want else 'no   '}  {q!r:28} vs {title[:60]!r}")
 print("failures:", bad)
+assert bad == 0, f"{bad} title-match cases wrong"   # 12-01 review: it used to exit 0 on failures

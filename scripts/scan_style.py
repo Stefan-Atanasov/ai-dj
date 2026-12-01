@@ -17,7 +17,6 @@ Resumable (saves every 20 songs), below-normal priority, one song per hold of th
 from __future__ import annotations
 
 import argparse
-import ctypes
 import json
 import subprocess
 import sys
@@ -35,10 +34,10 @@ SINGING = ("Singing", "Male singing", "Female singing", "Rapping", "Choir", "Spe
 
 
 def below_normal():
-    try:
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-    except Exception:  # noqa: BLE001
-        pass
+    """djcore.set_priority: a raw windll SetPriorityClass fails silently on 64-bit (12-01 review)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    from djcore import set_priority
+    set_priority(0x4000)   # BELOW_NORMAL
 
 
 def load(path: str) -> np.ndarray:

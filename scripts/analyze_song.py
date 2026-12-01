@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from djcore import DATA, load_library, norm, write_json  # noqa: E402
+from djcore import DATA, load_library, norm, set_priority, write_json  # noqa: E402
 
 AN = DATA / "analysis"
 STEMS = DATA / "stems"
@@ -195,8 +195,9 @@ def main() -> int:
     ap.add_argument("--gpu", action="store_true", help="Demucs on the AMD GPU (run with .venv-gpu)")
     args = ap.parse_args()
     if os.name == "nt":
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(),
-                                                0x40 if os.environ.get("AIDJ_PRIORITY") == "idle" else 0x4000)
+        # djcore.set_priority: the raw windll call fails silently on 64-bit, so request analysis during a party
+        # ran at NORMAL priority next to the player (12-01 review)
+        set_priority(0x40 if os.environ.get("AIDJ_PRIORITY") == "idle" else 0x4000)
     AN.mkdir(parents=True, exist_ok=True)
     lib = {t["i"]: t for t in load_library()}
     if args.threads:

@@ -18,3 +18,4 @@ for i in (129, 1208, 1):
     gr = 20 * np.log10(np.maximum(np.abs(st).max(1), 1e-9) / np.maximum(np.abs(y).max(1), 1e-9))
     print(f"{t['a'][:15]:15s} gain {20*np.log10(g):+5.1f} dB  stream vs whole max diff {np.abs(st - whole).max():.2e}  "
           f"out peak {np.abs(st).max():.3f}  limited {100*np.mean(gr < -0.1):.1f}% of samples, max GR {-gr.min():.1f} dB")
+    assert np.abs(st - whole).max() < 1e-3 and np.abs(st).max() <= 1.0, "stream limiter differs from the whole-signal one"

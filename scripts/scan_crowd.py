@@ -13,7 +13,6 @@ min per song). Default device: the GPU via DirectML, one song per hold of the sh
 from __future__ import annotations
 
 import argparse
-import ctypes
 import json
 import subprocess
 import sys
@@ -31,11 +30,10 @@ THRESH = 0.15          # Hajde's break (3 s windows): 0.25-0.48; studio music: 0
 
 
 def below_normal():
-    try:
-        h = ctypes.windll.kernel32.OpenProcess(0x0200 | 0x0400, False, ctypes.windll.kernel32.GetCurrentProcessId())
-        ctypes.windll.kernel32.SetPriorityClass(h, 0x4000)   # BELOW_NORMAL
-    except Exception:  # noqa: BLE001
-        pass
+    """djcore.set_priority: a raw windll SetPriorityClass fails silently on 64-bit (12-01 review)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    from djcore import set_priority
+    set_priority(0x4000)   # BELOW_NORMAL
 
 
 def load(path: str) -> np.ndarray:
